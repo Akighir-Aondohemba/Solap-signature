@@ -65,6 +65,10 @@ function settings(): array
     }
     $cache = [
         'usd_rate'        => USD_RATE,
+        'gbp_rate'        => GBP_RATE,
+        'eur_rate'        => EUR_RATE,
+        'cad_rate'        => CAD_RATE,
+        'booking_url'     => BOOKING_URL,
         'whatsapp_number' => WHATSAPP_NUMBER,
         'sales_phone'     => SALES_PHONE,
         'sales_email'     => SALES_EMAIL,
@@ -78,12 +82,16 @@ function settings(): array
     } catch (Throwable $e) {
         error_log('settings(): ' . $e->getMessage());
     }
-    $cache['usd_rate'] = (float) $cache['usd_rate'];
+    foreach (['usd_rate', 'gbp_rate', 'eur_rate', 'cad_rate'] as $rate) {
+        $cache[$rate] = (float) $cache[$rate];
+    }
     $cache['whatsapp_number'] = preg_replace('/\D+/', '', (string) $cache['whatsapp_number']);
     return $cache;
 }
 
-const PROPERTY_JSON_FIELDS = ['features', 'payment_plans', 'landmarks', 'gallery'];
+const PROPERTY_JSON_FIELDS = ['features', 'payment_plans', 'landmarks', 'gallery', 'documents'];
+
+const LEAD_TYPES = ['inspection', 'brochure', 'callback', 'diaspora', 'enquiry', 'documents', 'alerts', 'newsletter'];
 
 /** Convert a properties row into the API shape (typed numbers, decoded JSON). */
 function present_property(array $row): array

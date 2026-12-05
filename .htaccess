@@ -62,7 +62,11 @@ AddDefaultCharset UTF-8
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # ---- 6. Pre-rendered static routes: /properties → properties.html
+  # ---- 6. Pre-rendered static routes
+  # District pages: /areas/guzape → area-guzape.html (flat files, so no folder clashes with /areas)
+  RewriteCond %{DOCUMENT_ROOT}/area-$1.html -f
+  RewriteRule ^areas/([a-z0-9-]+)$ area-$1.html [L]
+  # /properties → properties.html, /areas → areas.html, /compare → compare.html
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^([a-z0-9-]+)$ $1.html [L]
 

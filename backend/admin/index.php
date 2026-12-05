@@ -29,6 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             case 'settings':
                 $rate = post_float('usd_rate');
+                $booking = post_str('booking_url', 255);
+                if ($booking !== '' && !preg_match('#^https://#i', $booking)) {
+                    flash('error', 'The booking link must start with https://');
+                    redirect('index.php#settings');
+                }
                 $whatsapp = preg_replace('/\D+/', '', post_str('whatsapp_number', 20));
                 $email = post_str('sales_email', 190);
                 if ($rate <= 0 || strlen($whatsapp) < 10 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -39,6 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                        ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)');
                 foreach ([
                     'usd_rate'        => (string) $rate,
+                    'gbp_rate'        => (string) (post_float('gbp_rate') ?: GBP_RATE),
+                    'eur_rate'        => (string) (post_float('eur_rate') ?: EUR_RATE),
+                    'cad_rate'        => (string) (post_float('cad_rate') ?: CAD_RATE),
+                    'booking_url'     => $booking,
                     'whatsapp_number' => $whatsapp,
                     'sales_phone'     => post_str('sales_phone', 40),
                     'sales_email'     => $email,
@@ -111,7 +120,7 @@ admin_header('Dashboard', 'dashboard');
   <?php endforeach; ?>
 </div>
 <p class="hint">Last 30 days by type:
-  <?php foreach (['inspection', 'brochure', 'callback', 'diaspora', 'enquiry'] as $t): ?>
+  <?php foreach (LEAD_TYPES as $t): ?>
     <span class="badge"><?= e($t) ?>: <?= (int) ($leadTypes[$t] ?? 0) ?></span>
   <?php endforeach; ?>
 </p>
@@ -127,9 +136,11 @@ admin_header('Dashboard', 'dashboard');
       <td><?= e(date('j M, H:i', strtotime($l['created_at']))) ?></td>
       <td><span class="badge <?= $l['status'] === 'new' ? 'new' : '' ?>"><?= e($l['lead_type']) ?></span></td>
       <td>
-        <strong><?= e($l['name']) ?></strong><br>
+        <strong><?= e($l['name']) ?></strong>
+        <?php if ($l['phone']): ?><br>
         <a href="tel:<?= e(preg_replace('/[^\d+]/', '', $l['phone'])) ?>"><?= e($l['phone']) ?></a> ·
         <a href="https://wa.me/<?= e(preg_replace('/\D+/', '', $l['phone'])) ?>" target="_blank" rel="noopener">WhatsApp</a>
+        <?php endif; ?>
         <?php if ($l['email']): ?><br><a href="mailto:<?= e($l['email']) ?>"><?= e($l['email']) ?></a><?php endif; ?>
         <?php if ($l['country']): ?><br><span class="hint"><?= e($l['country']) ?></span><?php endif; ?>
       </td>
@@ -180,10 +191,16 @@ admin_header('Dashboard', 'dashboard');
   <form method="post">
     <?= csrf_field() ?><input type="hidden" name="action" value="settings">
     <div class="row">
-      <div><label>USD exchange rate <span class="hint">₦ per US$1, drives the ₦/$ toggle</span></label><input type="text" name="usd_rate" value="<?= e((string) $s['usd_rate']) ?>" required></div>
+      <div><label>₦ per US$1</label><input type="text" name="usd_rate" value="<?= e((string) $s['usd_rate']) ?>" required></div>
+      <div><label>₦ per £1</label><input type="text" name="gbp_rate" value="<?= e((string) $s['gbp_rate']) ?>"></div>
+      <div><label>₦ per €1</label><input type="text" name="eur_rate" value="<?= e((string) $s['eur_rate']) ?>"></div>
+      <div><label>₦ per C$1</label><input type="text" name="cad_rate" value="<?= e((string) $s['cad_rate']) ?>"></div>
+    </div>
+    <div class="row">
       <div><label>WhatsApp number <span class="hint">country code, digits only</span></label><input type="text" name="whatsapp_number" value="<?= e($s['whatsapp_number']) ?>" required></div>
       <div><label>Sales phone</label><input type="text" name="sales_phone" value="<?= e($s['sales_phone']) ?>"></div>
       <div><label>Lead notification email</label><input type="email" name="sales_email" value="<?= e($s['sales_email']) ?>" required></div>
+      <div><label>Booking link <span class="hint">Calendly / Cal.com, optional</span></label><input type="url" name="booking_url" value="<?= e($s['booking_url']) ?>" placeholder="https://calendly.com/…"></div>
     </div>
     <button class="btn">Save settings</button>
   </form>

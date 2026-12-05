@@ -62,6 +62,7 @@ CREATE TABLE \`properties\` (
   \`features\`          JSON NULL COMMENT '["Swimming pool", ...]',
   \`payment_plans\`     JSON NULL COMMENT '[{name, deposit_pct, duration_months, total_price_ngn, note}]',
   \`landmarks\`         JSON NULL COMMENT '[{name, category, distance_km, drive_minutes}]',
+  \`documents\`         JSON NULL COMMENT 'Verification pack: [{name, status, url}]',
   \`latitude\`          DECIMAL(10,7) NULL,
   \`longitude\`         DECIMAL(10,7) NULL,
   \`featured_image\`    VARCHAR(255) NOT NULL DEFAULT '',
@@ -126,10 +127,10 @@ CREATE TABLE \`insights\` (
 
 CREATE TABLE \`leads\` (
   \`id\`              INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  \`lead_type\`       ENUM('inspection','brochure','callback','diaspora','enquiry') NOT NULL,
+  \`lead_type\`       ENUM('inspection','brochure','callback','diaspora','enquiry','documents','alerts','newsletter') NOT NULL,
   \`name\`            VARCHAR(120) NOT NULL,
   \`email\`           VARCHAR(190) NOT NULL DEFAULT '',
-  \`phone\`           VARCHAR(40)  NOT NULL,
+  \`phone\`           VARCHAR(40)  NOT NULL DEFAULT '',
   \`country\`         VARCHAR(80)  NOT NULL DEFAULT '',
   \`property_id\`     INT UNSIGNED NULL,
   \`preferred_date\`  DATE NULL,
@@ -176,7 +177,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 const propertyCols = [
   'id', 'slug', 'title', 'area', 'city', 'state', 'address', 'property_type', 'status', 'price_ngn',
   'bedrooms', 'bathrooms', 'size_sqm', 'title_document', 'short_description', 'description', 'features',
-  'payment_plans', 'landmarks', 'latitude', 'longitude', 'featured_image', 'gallery', 'brochure_url',
+  'payment_plans', 'landmarks', 'documents', 'latitude', 'longitude', 'featured_image', 'gallery', 'brochure_url',
   'video_url', 'appreciation_pct', 'rental_yield_pct', 'completion_date', 'is_featured', 'is_active',
   'sort_order', 'meta_title', 'meta_description', 'focus_keyword', 'updated_at',
 ];

@@ -34,6 +34,18 @@ export const SITE = {
   },
 };
 
+/**
+ * Real testimonials only, with the buyer's written permission. Sections stay hidden while empty.
+ * Example: { quote: '…', name: 'Ada O.', detail: 'Diaspora buyer, London · Guzape Hills Terraces', video_url: '' }
+ */
+export const TESTIMONIALS = [];
+
+/**
+ * Leadership / team shown on the About page (hidden while empty).
+ * Example: { name: 'Full Name', role: 'Managing Director', photo: '/images/team/name.jpg', bio: '…' }
+ */
+export const TEAM = [];
+
 export const CITIES = {
   Abuja: ['Maitama', 'Guzape', 'Katampe Extension', 'Kaura', 'Dakwo', 'Lugbe', 'Apo', 'Kuje'],
   Lagos: ['Lekki Phase 1', 'Ikoyi', 'Epe'],

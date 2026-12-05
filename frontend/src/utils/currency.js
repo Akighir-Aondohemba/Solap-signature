@@ -56,21 +56,39 @@ export function parseAmount(input) {
   return Math.round(parseFloat(match[1]) * mult);
 }
 
+/** Display currencies. Rates come from settings as ₦ per 1 unit (usd_rate, gbp_rate, …). */
+export const CURRENCIES = {
+  NGN: { symbol: '₦', label: 'Naira', rateKey: null },
+  USD: { symbol: '$', label: 'US dollar', rateKey: 'usd_rate' },
+  GBP: { symbol: '£', label: 'British pound', rateKey: 'gbp_rate' },
+  EUR: { symbol: '€', label: 'Euro', rateKey: 'eur_rate' },
+  CAD: { symbol: 'C$', label: 'Canadian dollar', rateKey: 'cad_rate' },
+};
+
+export function formatIn(code, ngn, settings, opts = {}) {
+  const cur = CURRENCIES[code] || CURRENCIES.NGN;
+  const rate = cur.rateKey ? Number(settings[cur.rateKey]) || 0 : 1;
+  const value = cur.rateKey ? (rate > 0 ? (Number(ngn) || 0) / rate : 0) : Number(ngn) || 0;
+  return cur.symbol + (opts.compact ? compact(value) : groupThousands(value));
+}
+
 const CurrencyContext = createContext(null);
 
 export function CurrencyProvider({ children }) {
-  const { usd_rate: rate } = useSettings();
+  const settings = useSettings();
   const [currency, setCurrencyState] = useState('NGN'); // NGN on first render = matches pre-rendered HTML
 
   useEffect(() => {
     try {
-      if (localStorage.getItem(STORAGE_KEY) === 'USD') setCurrencyState('USD');
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && CURRENCIES[saved]) setCurrencyState(saved);
     } catch {
       /* storage unavailable */
     }
   }, []);
 
   const setCurrency = useCallback((next) => {
+    if (!CURRENCIES[next]) return;
     setCurrencyState(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
@@ -80,21 +98,21 @@ export function CurrencyProvider({ children }) {
   }, []);
 
   const value = useMemo(() => {
-    const format = (ngn, opts = {}) =>
-      currency === 'USD' ? formatUSD(toUSD(ngn, rate), opts) : formatNGN(ngn, opts);
+    const format = (ngn, opts = {}) => formatIn(currency, ngn, settings, opts);
+    const cur = CURRENCIES[currency];
     return {
       currency,
-      rate,
+      rate: cur.rateKey ? Number(settings[cur.rateKey]) || 0 : 1,
+      usdRate: Number(settings.usd_rate) || 0,
       setCurrency,
-      toggle: () => setCurrency(currency === 'NGN' ? 'USD' : 'NGN'),
       format,
-      /** Primary price in the chosen currency plus the other one as a hint. */
+      /** Primary price in the chosen currency plus a hint in another one. */
       formatBoth: (ngn, opts = {}) =>
-        currency === 'USD'
-          ? { primary: formatUSD(toUSD(ngn, rate), opts), secondary: formatNGN(ngn, opts) }
-          : { primary: formatNGN(ngn, opts), secondary: '≈ ' + formatUSD(toUSD(ngn, rate), opts) },
+        currency === 'NGN'
+          ? { primary: formatIn('NGN', ngn, settings, opts), secondary: '≈ ' + formatIn('USD', ngn, settings, opts) }
+          : { primary: format(ngn, opts), secondary: formatIn('NGN', ngn, settings, opts) },
     };
-  }, [currency, rate, setCurrency]);
+  }, [currency, settings, setCurrency]);
 
   return createElement(CurrencyContext.Provider, { value }, children);
 }

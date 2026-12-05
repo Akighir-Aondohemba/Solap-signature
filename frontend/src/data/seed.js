@@ -35,6 +35,14 @@ const plans = (price, { outrightDiscount = 0.05, twelve = 0.3, twentyFour = 0.4 
   },
 ];
 
+/** Verification pack shown on each listing. Add a url (redacted scan) in /admin when ready. */
+const docs = (title, extra = []) => [
+  { name: title, status: 'Available for inspection', url: '' },
+  { name: 'Registered survey plan', status: 'Available for inspection', url: '' },
+  ...extra,
+];
+const BUILD_DOCS = [{ name: 'Approved building plan', status: 'Available for inspection', url: '' }];
+
 export const SEED_PROPERTIES = [
   {
     id: 1,
@@ -51,6 +59,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 6,
     size_sqm: 650,
     title_document: 'FCDA C of O',
+    documents: docs('FCDA C of O', BUILD_DOCS),
     short_description:
       'Five-bedroom fully detached mansion with BQ, cinema room and private pool in the heart of Maitama.',
     description:
@@ -103,6 +112,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 5,
     size_sqm: 320,
     title_document: 'FCDA C of O',
+    documents: docs('FCDA C of O', BUILD_DOCS),
     short_description:
       'Four-bedroom terrace duplexes with BQ and city views on the Guzape hillside, with 24-month payment plans.',
     description:
@@ -146,6 +156,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 5,
     size_sqm: 300,
     title_document: 'FCDA C of O',
+    documents: docs('FCDA C of O', BUILD_DOCS),
     short_description:
       'Off-plan four-bedroom semi-detached duplexes with BQ near Maitama, with early-bird pricing.',
     description:
@@ -188,6 +199,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 4,
     size_sqm: 210,
     title_document: 'FCDA R of O',
+    documents: docs('FCDA R of O', BUILD_DOCS),
     short_description: 'Three-bedroom terrace duplexes around a landscaped courtyard in Kaura, close to Games Village.',
     description:
       '<p>Kaura Courtyard Homes are three-bedroom terrace duplexes arranged around a shared landscaped courtyard, a short drive from Games Village and the airport road.</p>',
@@ -228,6 +240,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 0,
     size_sqm: 450,
     title_document: 'FCDA R of O',
+    documents: docs('FCDA R of O'),
     short_description: 'Serviced 450 sqm residential plots with roads and drainage in Dakwo, ready for immediate allocation.',
     description:
       '<p>Serviced residential plots in a gated estate in Dakwo, with internal roads, drainage and perimeter fencing in place. Build immediately or hold for appreciation.</p>',
@@ -268,6 +281,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 3,
     size_sqm: 140,
     title_document: 'FCDA R of O',
+    documents: docs('FCDA R of O', BUILD_DOCS),
     short_description: 'Affordable three-bedroom terrace bungalows off the Airport Road for first-time buyers and landlords.',
     description:
       '<p>Entry-level three-bedroom terrace bungalows off the Airport Road, designed for first-time buyers and rental investors targeting Abuja\'s strong demand for mid-market homes.</p>',
@@ -307,6 +321,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 4,
     size_sqm: 240,
     title_document: 'FCDA C of O',
+    documents: docs('FCDA C of O', BUILD_DOCS),
     short_description: 'Four-bedroom family terraces in Apo with quick access to Garki, Asokoro and Lokogoma.',
     description: '<p>Spacious four-bedroom terrace duplexes for growing families in Apo, close to schools, Garki and Asokoro.</p>',
     features: ['Family lounge', 'Fitted kitchen', 'Ample parking', 'Estate security'],
@@ -345,6 +360,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 0,
     size_sqm: 600,
     title_document: 'Area Council R of O',
+    documents: docs('Area Council R of O'),
     short_description: 'Low-entry 600 sqm plots in Kuje for land banking, with 12-month instalments.',
     description: '<p>Affordable 600 sqm plots in Kuje for buyers who want to land-bank at an early stage of the area\'s growth.</p>',
     features: ['Survey plan provided', 'Graded roads', 'Instant allocation'],
@@ -383,6 +399,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 4,
     size_sqm: 210,
     title_document: "Governor's Consent",
+    documents: docs("Governor's Consent", BUILD_DOCS),
     short_description: 'Three-bedroom smart apartments with gym, pool and 24/7 power off Admiralty Way.',
     description:
       '<p>Three-bedroom smart apartments off Admiralty Way, built for short-let and long-let investors who want strong rental demand in Lekki Phase 1.</p>',
@@ -423,6 +440,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 5,
     size_sqm: 480,
     title_document: "Governor's Consent",
+    documents: docs("Governor's Consent", BUILD_DOCS),
     short_description: 'Four-bedroom duplex penthouse with private terrace and lagoon views in Ikoyi.',
     description: '<p>A limited collection of four-bedroom duplex penthouses with private rooftop terraces and lagoon views on the Bourdillon axis.</p>',
     features: ['Private terrace', 'Lagoon view', 'Private elevator lobby', 'Concierge', 'Infinity pool', '24/7 power'],
@@ -462,6 +480,7 @@ export const SEED_PROPERTIES = [
     bathrooms: 0,
     size_sqm: 500,
     title_document: 'Gazette (Excision)',
+    documents: docs('Gazette (Excision)'),
     short_description: '500 sqm dry plots on the Lekki–Epe corridor for long-term capital appreciation.',
     description: '<p>Dry, gazetted 500 sqm plots on the Lekki–Epe corridor, positioned for long-term appreciation as infrastructure on the axis expands.</p>',
     features: ['Dry land', 'Survey plan provided', 'Estate gate & fence', 'Instant allocation'],
@@ -593,13 +612,64 @@ export const SEED_INSIGHTS = [
       '<h2>Clauses to look for</h2><ul><li>A fixed price that cannot change once you sign.</li><li>A delivery date and what happens if it slips.</li><li>A clear specification of finishes.</li><li>Refund and resale terms if your circumstances change.</li></ul>' +
       '<h2>Track progress against payments</h2><p>Your payments should match visible progress on site. That is why we publish dated construction milestones for every Solap Signature development.</p>',
   },
+  {
+    id: 5,
+    slug: 'costs-of-buying-property-in-nigeria',
+    title: 'Beyond the Price Tag: The Costs of Buying Property in Nigeria',
+    excerpt: 'The fees and charges that usually come on top of the purchase price, and how to budget for them before you commit.',
+    category: 'Buying Guide',
+    keywords: 'cost of buying property Nigeria, legal fees property Abuja, Governor\'s Consent fees, agency fees Lagos',
+    meta_title: 'Costs of Buying Property in Nigeria: Fees to Budget For',
+    meta_description: 'Legal fees, agency fees, survey, registration and consent charges: what to budget for on top of the price when buying property in Nigeria.',
+    featured_image: '/images/placeholders/article.svg',
+    author: 'Solap Signature Research Desk',
+    related_property_id: 7,
+    published_at: '2026-12-01 09:00:00',
+    updated_at: '2026-12-01 09:00:00',
+    content:
+      '<p>The listed price is rarely the full cost of a property purchase. Ask for a written breakdown of every charge before you pay, and budget for the items below. Amounts vary by state, property and professional, so get current figures from your lawyer.</p>' +
+      '<h2>Legal fees</h2><p>Your own lawyer carries out searches, reviews the contract and prepares or checks the transfer documents. Instruct a lawyer who acts only for you.</p>' +
+      '<h2>Agency or sales fees</h2><p>Some sales include an agency fee. Confirm in writing whether one applies and who pays it.</p>' +
+      '<h2>Survey and documentation</h2><p>A registered survey plan, the deed of assignment or contract of sale, and other documents may carry charges.</p>' +
+      "<h2>Registration and consent</h2><p>Perfecting your title, for example obtaining Governor's Consent in Lagos or Minister's Consent in the FCT and registering the transfer, involves government fees and charges.</p>" +
+      '<h2>Estate and development charges</h2><p>In estates, ask about infrastructure or development levies, service charges and utility connection costs.</p>' +
+      '<h2>How to protect yourself</h2><ul><li>Get every charge in writing before you pay.</li><li>Pay only into the developer\'s corporate account and keep every receipt.</li><li>Ask which costs are included in the price and which are not.</li></ul>',
+  },
+  {
+    id: 6,
+    slug: 'lekki-phase-1-vs-ikoyi',
+    title: 'Lekki Phase 1 vs Ikoyi: Where Should You Invest in Lagos?',
+    excerpt: 'Comparing two of Lagos\'s most popular addresses on price, rental demand, lifestyle and long-term value.',
+    category: 'Market Insights',
+    keywords: 'Lekki Phase 1 property, Ikoyi property, best area to invest in Lagos, short let Lekki',
+    meta_title: 'Lekki Phase 1 vs Ikoyi: Best Area to Invest in Lagos',
+    meta_description: 'Compare Lekki Phase 1 and Ikoyi on price, rental demand, lifestyle and long-term value before you invest in Lagos property.',
+    featured_image: '/images/placeholders/article.svg',
+    author: 'Solap Signature Research Desk',
+    related_property_id: 9,
+    published_at: '2026-11-24 09:00:00',
+    updated_at: '2026-11-24 09:00:00',
+    content:
+      '<p>Lekki Phase 1 and Ikoyi are connected by the Lekki–Ikoyi Link Bridge but suit different buyers. Use this comparison as a starting point, then inspect both.</p>' +
+      '<h2>Ikoyi: established prestige</h2><p>Ikoyi is one of the most prestigious addresses in Lagos, close to Victoria Island and the lagoon. Prices are at the top of the market, and the appeal is stability, quality tenants and prestige.</p>' +
+      '<h2>Lekki Phase 1: lifestyle and rental demand</h2><p>Lekki Phase 1 combines residential streets with the shops, restaurants and offices of Admiralty Way. Entry prices are lower than Ikoyi, and demand from young professionals and short-let guests is strong.</p>' +
+      '<h2>How to decide</h2><ul><li>Investing for rental income on a smaller budget? Lekki Phase 1 usually offers more options.</li><li>Prioritising prestige and capital preservation? Look at Ikoyi.</li><li>In both, check drainage, access roads and service charges for the specific building.</li></ul>',
+  },
 ];
 
+// Build-time overrides (GitHub repository variables → VITE_*); undefined in plain Node.
+const ENV = (typeof import.meta !== 'undefined' && import.meta.env) || {};
+
 export const SEED_SETTINGS = {
+  // ₦ per 1 unit of each currency. Placeholders: set current rates in /admin (or here for GitHub Pages).
   usd_rate: 1500,
-  whatsapp_number: '2348000000000',
-  sales_phone: '+234 800 000 0000',
-  sales_email: 'sales@solapsignature.com',
+  gbp_rate: 1950,
+  eur_rate: 1700,
+  cad_rate: 1080,
+  booking_url: ENV.VITE_BOOKING_URL || '',
+  whatsapp_number: ENV.VITE_WHATSAPP_NUMBER || '2348000000000',
+  sales_phone: ENV.VITE_SALES_PHONE || '+234 800 000 0000',
+  sales_email: ENV.VITE_SALES_EMAIL || 'sales@solapsignature.com',
 };
 
 /** Shape used by the pre-renderer and the dev fallback. */

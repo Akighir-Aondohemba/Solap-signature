@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { formatNGN, useCurrency } from '../utils/currency.js';
+import { CURRENCIES, formatNGN, useCurrency } from '../utils/currency.js';
+import { useSettings } from '../utils/api.js';
 import { useInspection } from './InspectionModal.jsx';
 
 const LINKS = [
   ['/properties', 'Properties'],
+  ['/areas', 'Areas'],
   ['/diaspora-investors', 'Diaspora Investors'],
   ['/insights', 'Insights'],
   ['/about-solap-signature', 'About'],
@@ -28,27 +30,25 @@ export function Logo({ light = false }) {
 }
 
 export function CurrencyToggle({ className = '' }) {
-  const { currency, setCurrency, rate } = useCurrency();
+  const { currency, setCurrency } = useCurrency();
+  const settings = useSettings();
   return (
-    <div
-      role="group"
-      aria-label="Display prices in"
-      title={`Rate used: ${formatNGN(rate)} = $1`}
-      className={`inline-flex rounded-full border border-ink/15 bg-white p-0.5 text-xs font-semibold ${className}`}
-    >
-      {['NGN', 'USD'].map((c) => (
-        <button
-          key={c}
-          type="button"
-          onClick={() => setCurrency(c)}
-          aria-pressed={currency === c}
-          className={`whitespace-nowrap rounded-full px-3 py-1.5 transition ${currency === c ? 'bg-ink text-white' : 'text-ink/70 hover:text-ink'}`}
-        >
-          <span className="sm:hidden">{c === 'NGN' ? '₦' : '$'}</span>
-          <span className="hidden sm:inline">{c === 'NGN' ? '₦ NGN' : '$ USD'}</span>
-          <span className="sr-only sm:hidden">{c === 'NGN' ? ' Naira' : ' US dollars'}</span>
-        </button>
-      ))}
+    <div className={`relative ${className}`}>
+      <label htmlFor="currency-select" className="sr-only">Show prices in</label>
+      <select
+        id="currency-select"
+        value={currency}
+        onChange={(e) => setCurrency(e.target.value)}
+        title={currency === 'NGN' ? 'Show prices in another currency' : `Rate used: ${formatNGN(settings[CURRENCIES[currency].rateKey])} = 1 ${currency}`}
+        className="cursor-pointer appearance-none rounded-full border border-ink/15 bg-white py-1.5 pl-3 pr-7 text-xs font-semibold text-ink focus:border-gold focus:outline-none"
+      >
+        {Object.entries(CURRENCIES).map(([code, c]) => (
+          <option key={code} value={code}>{c.symbol} {code}</option>
+        ))}
+      </select>
+      <svg className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+        <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
     </div>
   );
 }

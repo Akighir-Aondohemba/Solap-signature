@@ -101,7 +101,7 @@ console.log('prerender: app shell              → dist/app-shell.html');
 
 if (STATIC) {
   const today = new Date().toISOString().slice(0, 10);
-  const urls = routes.filter((r) => !r.notFound).map((r) => `${SITE_URL}${r.path === '/' ? '/' : r.path + '/'}`);
+  const urls = routes.filter((r) => !r.notFound && r.path !== '/compare').map((r) => `${SITE_URL}${r.path === '/' ? '/' : r.path + '/'}`);
   fs.writeFileSync(
     path.join(dist, 'sitemap.xml'),
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -117,6 +117,14 @@ if (STATIC) {
   fs.writeFileSync(path.join(dist, '.nojekyll'), '');
   fs.rmSync(path.join(dist, 'app-shell.html'), { force: true });
   console.log(`prerender: ${routes.length} pages, sitemap.xml, robots.txt (${ALLOW_INDEXING ? 'indexable' : 'noindex'})`);
+}
+
+if (!STATIC) {
+  // cPanel: sitemap.xml is generated live by sitemap.php.
+  fs.writeFileSync(
+    path.join(dist, 'robots.txt'),
+    `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /app-shell.html\nDisallow: /compare\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+  );
 }
 
 fs.rmSync(ssrDir, { recursive: true, force: true });

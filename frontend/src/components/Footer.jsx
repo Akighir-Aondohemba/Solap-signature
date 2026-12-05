@@ -3,6 +3,8 @@ import { SITE, CITIES } from '../data/site.js';
 import { useSettings } from '../utils/api.js';
 import { trackCall, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
 import { Logo } from './Navbar.jsx';
+import LeadInlineForm from './LeadInlineForm.jsx';
+import { areaSlug } from '../data/areas.js';
 
 export default function Footer() {
   const settings = useSettings();
@@ -10,6 +12,13 @@ export default function Footer() {
 
   return (
     <footer className="bg-ink pb-24 pt-16 text-white/80 md:pb-10">
+      <div className="container-site mb-12 grid gap-6 rounded-2xl border border-white/10 p-6 md:grid-cols-[1fr_minmax(0,420px)] md:items-center md:p-8">
+        <div>
+          <h2 className="font-serif text-2xl font-semibold text-white">The Solap Signature investor update</h2>
+          <p className="mt-2 text-sm text-white/70">New launches, construction progress and market notes, once a month. Unsubscribe any time.</p>
+        </div>
+        <LeadInlineForm type="newsletter" fields={['email']} dark cta="Subscribe" />
+      </div>
       <div className="container-site grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo light />
@@ -25,6 +34,8 @@ export default function Footer() {
             <li><Link className="footer-link" to="/properties">All properties</Link></li>
             <li><Link className="footer-link" to="/properties?status=off-plan">Off-plan deals</Link></li>
             <li><Link className="footer-link" to="/properties?type=Land">Land for sale</Link></li>
+            <li><Link className="footer-link" to="/areas">Area guides</Link></li>
+            <li><Link className="footer-link" to="/compare">Compare properties</Link></li>
             <li><Link className="footer-link" to="/diaspora-investors">Diaspora investors</Link></li>
             <li><Link className="footer-link" to="/insights">Insights & guides</Link></li>
             <li><Link className="footer-link" to="/about-solap-signature">About Solap Signature</Link></li>
@@ -38,7 +49,7 @@ export default function Footer() {
               <span className="font-semibold text-white">{city}: </span>
               {areas.map((area, i) => (
                 <span key={area}>
-                  <Link className="footer-link" to={`/properties?area=${encodeURIComponent(area)}`}>{area}</Link>
+                  <Link className="footer-link" to={`/areas/${areaSlug(area)}`}>{area}</Link>
                   {i < areas.length - 1 ? ', ' : ''}
                 </span>
               ))}

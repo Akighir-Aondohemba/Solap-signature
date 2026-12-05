@@ -46,6 +46,13 @@ define('MAIL_FROM', $env('MAIL_FROM', 'no-reply@solapsignature.com'));    // mus
 
 // ---------------------------------------------------------------- Currency (default; editable in /admin)
 define('USD_RATE', (float) $env('USD_RATE', 1500));  // ₦ per 1 US$
+define('GBP_RATE', (float) $env('GBP_RATE', 1950));  // ₦ per £1
+define('EUR_RATE', (float) $env('EUR_RATE', 1700));  // ₦ per €1
+define('CAD_RATE', (float) $env('CAD_RATE', 1080));  // ₦ per C$1
+
+// ---------------------------------------------------------------- Booking (optional, editable in /admin)
+// A Calendly / Cal.com link where buyers pick a video-inspection slot. Leave empty to hide.
+define('BOOKING_URL', $env('BOOKING_URL', ''));
 
 // ---------------------------------------------------------------- Paths
 define('PUBLIC_ROOT', dirname(__DIR__));                  // public_html

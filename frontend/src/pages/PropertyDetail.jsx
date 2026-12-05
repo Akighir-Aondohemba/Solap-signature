@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
 import RoiCalculator from '../components/RoiCalculator.jsx';
@@ -13,6 +13,14 @@ import { formatNumber, useCurrency } from '../utils/currency.js';
 import { trackEvent, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
 import { formatDate } from '../components/MilestoneTracker.jsx';
 import NotFound from './NotFound.jsx';
+import Gallery from '../components/Gallery.jsx';
+import VideoTour from '../components/VideoTour.jsx';
+import DocumentPack from '../components/DocumentPack.jsx';
+import AffordabilityCalculator from '../components/AffordabilityCalculator.jsx';
+import RecentlyViewed from '../components/RecentlyViewed.jsx';
+import { useShortlist } from '../utils/compare.js';
+import { areaSlug } from '../data/areas.js';
+import { getProperties } from '../utils/api.js';
 
 /** Remount per slug so state never shows the previous property while the next one loads. */
 export default function PropertyDetail() {
@@ -29,10 +37,13 @@ function PropertyDetailView({ slug }) {
 
   const { data, loading, error } = useApiData((s) => getProperty(slug, s), [slug], cached ? { data: cached } : undefined);
   const p = data?.data;
-  const [activeImage, setActiveImage] = useState(0);
+  const { addRecent, isCompared, toggleCompare } = useShortlist();
+  const { data: allJson } = useApiData((s) => getProperties({}, s), [], initial.properties ? { data: initial.properties } : undefined);
+  const allProperties = allJson?.data || [];
   useEffect(() => {
     if (!p) return undefined;
     setPageProperty(p);
+    addRecent(p.slug);
     trackEvent('view_item', { item_id: p.id, item_name: p.title, item_category: p.property_type, price: p.price_ngn, currency: 'NGN' });
     return () => setPageProperty(null);
   }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -52,7 +63,7 @@ function PropertyDetailView({ slug }) {
   const url = absoluteUrl(path);
   const waText = `Hello Solap Signature, I'm interested in ${p.title} (${url}). Please share availability and the payment plan.`;
   const plans = p.payment_plans || [];
-  const related = (initial.properties || []).filter((x) => x.id !== p.id && (x.city === p.city)).slice(0, 3);
+  const related = allProperties.filter((x) => x.id !== p.id && (x.city === p.city)).slice(0, 3);
 
   const isLand = p.property_type === 'Land';
   const listingSchema = {
@@ -117,7 +128,7 @@ function PropertyDetailView({ slug }) {
           <ol className="flex flex-wrap gap-1.5">
             <li><Link to="/" className="hover:text-ink">Home</Link> /</li>
             <li><Link to="/properties" className="hover:text-ink">Properties</Link> /</li>
-            <li><Link to={`/properties?city=${p.city}&area=${encodeURIComponent(p.area)}`} className="hover:text-ink">{p.area}</Link> /</li>
+            <li><Link to={`/areas/${areaSlug(p.area)}`} className="hover:text-ink">{p.area}</Link> /</li>
             <li aria-current="page" className="text-ink">{p.title}</li>
           </ol>
         </nav>
@@ -125,25 +136,7 @@ function PropertyDetailView({ slug }) {
 
       <div className="container-site grid gap-10 py-8 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0 space-y-8">
-          {/* Gallery */}
-          <div>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-cream-dark">
-              <img src={assetUrl(images[activeImage] || '/images/placeholders/villa.svg')} alt={`${p.title}, ${p.area}, ${p.city}`}
-                width="1200" height="750" className="h-full w-full object-cover" fetchpriority="high" />
-              <span className="badge absolute left-4 top-4 bg-gold text-ink">{STATUS_LABELS[p.status]}</span>
-            </div>
-            {images.length > 1 ? (
-              <div className="mt-3 flex gap-3 overflow-x-auto pb-1">
-                {images.map((src, i) => (
-                  <button key={src} type="button" onClick={() => setActiveImage(i)} aria-label={`Show photo ${i + 1}`}
-                    aria-pressed={i === activeImage}
-                    className={`h-16 w-24 flex-none overflow-hidden rounded-lg border-2 ${i === activeImage ? 'border-gold' : 'border-transparent opacity-70'}`}>
-                    <img src={assetUrl(src)} alt="" className="h-full w-full object-cover" loading="lazy" />
-                  </button>
-                ))}
-              </div>
-            ) : null}
-          </div>
+          <Gallery images={images} alt={`${p.title}, ${p.area}, ${p.city}`} badge={STATUS_LABELS[p.status]} />
 
           <header>
             <p className="eyebrow">{p.property_type} · {p.area}, {p.city}</p>
@@ -172,10 +165,11 @@ function PropertyDetailView({ slug }) {
                 </ul>
               </>
             ) : null}
-            {p.video_url ? (
-              <a href={p.video_url} target="_blank" rel="noopener" className="btn-outline mt-6">Watch the video tour</a>
-            ) : null}
           </section>
+
+          {p.video_url ? <VideoTour url={p.video_url} title={p.title} /> : null}
+
+          <DocumentPack property={p} />
 
           {plans.length ? (
             <section aria-labelledby="plans-heading" className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
@@ -217,6 +211,8 @@ function PropertyDetailView({ slug }) {
             </section>
           ) : null}
 
+          <AffordabilityCalculator />
+
           {p.status !== 'ready' || p.property_type !== 'Land' ? <MilestoneTracker propertyId={p.id} status={p.status} /> : null}
 
           <LandmarkMap latitude={p.latitude} longitude={p.longitude} title={p.title} area={p.area} city={p.city} landmarks={p.landmarks} />
@@ -251,11 +247,23 @@ function PropertyDetailView({ slug }) {
               <button type="button" className="btn-outline w-full" onClick={() => openLead({ type: 'brochure', property: p })}>
                 Download brochure &amp; price list
               </button>
+              {settings.booking_url ? (
+                <a href={settings.booking_url} target="_blank" rel="noopener" className="btn-outline w-full"
+                  onClick={() => trackEvent('booking_link_click', { context: `property:${p.slug}` })}>
+                  Pick a video-inspection slot
+                </a>
+              ) : null}
+              <button type="button" onClick={() => toggleCompare(p.slug)} aria-pressed={isCompared(p.slug)}
+                className="w-full text-center text-sm font-semibold text-gold-dark underline">
+                {isCompared(p.slug) ? '✓ Added to comparison' : '+ Add to comparison'}
+              </button>
             </div>
             <p className="mt-4 text-center text-xs text-ink/50">On-site or live video inspection · No obligation</p>
           </div>
         </aside>
       </div>
+
+      <RecentlyViewed properties={allProperties} exclude={p.slug} className="!pb-0" />
 
       {related.length ? (
         <section className="section bg-white" aria-labelledby="related-heading">

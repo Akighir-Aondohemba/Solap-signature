@@ -5,7 +5,8 @@ import PropertyCard from '../components/PropertyCard.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
 import { getProperties, submitLead, useApiData, useInitialData, useSettings } from '../utils/api.js';
 import { formatNGN, useCurrency } from '../utils/currency.js';
-import { getUtm, trackLead, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
+import { getUtm, trackEvent, trackLead, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
+import Testimonials from '../components/Testimonials.jsx';
 
 const FAQS = [
   {
@@ -41,7 +42,7 @@ const STEPS = [
 export default function DiasporaHub() {
   const initial = useInitialData();
   const settings = useSettings();
-  const { rate, setCurrency, currency } = useCurrency();
+  const { usdRate, setCurrency, currency } = useCurrency();
   const { openLead } = useInspection();
   const { data } = useApiData((s) => getProperties({}, s), [], initial.properties ? { data: initial.properties } : undefined);
   const picks = (data?.data || []).filter((p) => p.status !== 'sold-out' && p.is_featured).slice(0, 3);
@@ -67,12 +68,24 @@ export default function DiasporaHub() {
               and watch your property being built.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button type="button" className="btn-gold" onClick={() => openLead({ type: 'inspection' })}>Book a video inspection</button>
-              <button type="button" className="btn-outline-light" onClick={() => setCurrency(currency === 'USD' ? 'NGN' : 'USD')}>
-                {currency === 'USD' ? 'Show prices in ₦' : 'Show prices in US$'}
-              </button>
+              {settings.booking_url ? (
+                <a href={settings.booking_url} target="_blank" rel="noopener" className="btn-gold"
+                  onClick={() => trackEvent('booking_link_click', { context: 'diaspora-hero' })}>
+                  Pick a video-call slot
+                </a>
+              ) : (
+                <button type="button" className="btn-gold" onClick={() => openLead({ type: 'inspection' })}>Book a video inspection</button>
+              )}
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Show prices in">
+                {['USD', 'GBP', 'EUR', 'CAD', 'NGN'].map((c) => (
+                  <button key={c} type="button" aria-pressed={currency === c} onClick={() => setCurrency(c)}
+                    className={`rounded-full border px-4 py-3 text-sm font-semibold transition ${currency === c ? 'border-gold bg-gold text-ink' : 'border-white/30 text-white hover:border-white'}`}>
+                    {c}
+                  </button>
+                ))}
+              </div>
             </div>
-            <p className="mt-4 text-xs text-white/50">USD prices use a reference rate of {formatNGN(rate)}/$1 and are indicative; final prices are confirmed in naira.</p>
+            <p className="mt-4 text-xs text-white/50">USD prices use a prices shown in foreign currencies use reference rates (e.g. {formatNGN(usdRate)} = $1) and are indicative; final prices are confirmed in naira.</p>
           </div>
           <DiasporaForm settings={settings} />
         </div>
@@ -120,6 +133,8 @@ export default function DiasporaHub() {
           </ul>
         </div>
       </section>
+
+      <Testimonials title="Diaspora buyers on buying with us" />
 
       {picks.length ? (
         <section className="section" aria-labelledby="picks-heading">

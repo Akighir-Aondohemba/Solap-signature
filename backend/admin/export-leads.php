@@ -19,7 +19,7 @@ foreach (['from' => '>=', 'to' => '<='] as $key => $op) {
     }
 }
 $type = is_string($_GET['type'] ?? null) ? $_GET['type'] : '';
-if (in_array($type, ['inspection', 'brochure', 'callback', 'diaspora', 'enquiry'], true)) {
+if (in_array($type, LEAD_TYPES, true)) {
     $where[] = 'l.lead_type = ?';
     $params[] = $type;
 }

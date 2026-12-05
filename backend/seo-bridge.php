@@ -185,6 +185,12 @@ function render_property(string $slug): void
       </table>
     </section>
     <?php endif; ?>
+    <?php if ($p['documents']): ?>
+    <section>
+      <h2>Verification pack</h2>
+      <ul><?php foreach ($p['documents'] as $d): ?><li><?= e((string) ($d['name'] ?? '')) ?> — <?= e((string) ($d['status'] ?? '')) ?></li><?php endforeach; ?></ul>
+    </section>
+    <?php endif; ?>
     <?php if ($p['landmarks']): ?>
     <section>
       <h2>Location &amp; nearby landmarks</h2>
@@ -328,7 +334,7 @@ function render_property_list(): void
       $items[] = ['@type' => 'ListItem', 'position' => $i + 1, 'url' => SITE_URL . '/properties/' . $p['slug'], 'name' => $p['title']]; ?>
     <li>
       <h2><a href="/properties/<?= e($p['slug']) ?>"><?= e($p['title']) ?></a></h2>
-      <p><?= e($p['property_type']) ?> in <?= e($p['area']) ?>, <?= e($p['city']) ?> · <?= e(format_naira($p['price_ngn'])) ?> · <?= e($p['title_document']) ?> · <?= e(PROPERTY_STATUS_LABELS[$p['status']] ?? $p['status']) ?></p>
+      <p><?= e($p['property_type']) ?> in <a href="/areas/<?= e(strtolower(trim((string) preg_replace('/[^a-z0-9]+/i', '-', $p['area']), '-'))) ?>"><?= e($p['area']) ?></a>, <?= e($p['city']) ?> · <?= e(format_naira($p['price_ngn'])) ?> · <?= e($p['title_document']) ?> · <?= e(PROPERTY_STATUS_LABELS[$p['status']] ?? $p['status']) ?></p>
       <p><?= e($p['short_description']) ?></p>
     </li>
   <?php endforeach; ?>

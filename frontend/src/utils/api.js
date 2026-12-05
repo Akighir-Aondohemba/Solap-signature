@@ -112,7 +112,40 @@ const LEAD_LABELS = {
   callback: 'Call-back request',
   diaspora: 'Diaspora call request',
   enquiry: 'Enquiry',
+  documents: 'Verification pack request',
+  alerts: 'Property alert sign-up',
+  newsletter: 'Newsletter sign-up',
 };
+
+// Static-edition lead destinations (set as GitHub repository variables, see README).
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '';
+const SHEETS_WEBHOOK = import.meta.env.VITE_SHEETS_WEBHOOK || '';
+
+async function sendToWeb3Forms(record, subject) {
+  if (!WEB3FORMS_KEY) return false;
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: 'Solap Signature website', ...record }),
+    });
+    const json = await res.json().catch(() => ({}));
+    return res.ok && json.success !== false;
+  } catch {
+    return false;
+  }
+}
+
+async function sendToSheets(record) {
+  if (!SHEETS_WEBHOOK) return false;
+  try {
+    // Apps Script web apps don't send CORS headers: post as text/plain in no-cors mode (response is opaque).
+    await fetch(SHEETS_WEBHOOK, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(record) });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Static edition: there is no server to store leads, so the request is handed to WhatsApp
@@ -120,9 +153,14 @@ const LEAD_LABELS = {
  */
 async function staticLead(payload) {
   const errors = {};
-  if (!payload.name || payload.name.trim().length < 2) errors.name = 'Please enter your full name.';
-  if (!/^\+?[0-9][0-9\s\-().]{6,24}$/.test(payload.phone || '')) errors.phone = 'Please enter a valid phone number, with country code if outside Nigeria.';
+  const type = payload.lead_type;
+  const phoneOptional = type === 'newsletter' || type === 'alerts';
+  if (!phoneOptional && (!payload.name || payload.name.trim().length < 2)) errors.name = 'Please enter your full name.';
+  if ((payload.phone || !phoneOptional) && !/^\+?[0-9][0-9\s\-().]{6,24}$/.test(payload.phone || ''))
+    errors.phone = 'Please enter a valid phone number, with country code if outside Nigeria.';
   if (payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) errors.email = 'Please enter a valid email address.';
+  if (['brochure', 'newsletter', 'documents'].includes(type) && !payload.email) errors.email = 'Please enter your email address.';
+  if (type === 'alerts' && !payload.phone && !payload.email) errors.email = 'Enter an email or a WhatsApp number for your alerts.';
   if (payload.lead_type === 'inspection' && !payload.preferred_date) errors.preferred_date = 'Please choose an inspection date.';
   if (Object.keys(errors).length) throw new ApiError('Please correct the highlighted fields.', 422, errors);
   if (payload.website) return { success: true, message: 'Thank you.' };
@@ -131,8 +169,8 @@ async function staticLead(payload) {
   const property = SEED.properties.find((p) => p.id === payload.property_id);
   const lines = [
     `Hello Solap Signature, ${LEAD_LABELS[payload.lead_type] || 'Enquiry'}:`,
-    `Name: ${payload.name}`,
-    `Phone: ${payload.phone}`,
+    payload.name && `Name: ${payload.name}`,
+    payload.phone && `Phone: ${payload.phone}`,
     payload.email && `Email: ${payload.email}`,
     payload.country && `Country: ${payload.country}`,
     property && `Property: ${property.title} (${absoluteUrl(`/properties/${property.slug}`)})`,
@@ -140,10 +178,42 @@ async function staticLead(payload) {
     payload.budget && `Budget: ${payload.budget}`,
     payload.message && `Note: ${payload.message}`,
   ].filter(Boolean);
+  const whatsapp_url = `https://wa.me/${String(SEED.settings.whatsapp_number).replace(/\D/g, '')}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+  const record = {
+    submitted_at: new Date().toISOString(),
+    lead_type: type,
+    name: payload.name || '',
+    phone: payload.phone || '',
+    email: payload.email || '',
+    country: payload.country || '',
+    property: property ? property.title : '',
+    preferred_date: payload.preferred_date || '',
+    inspection_mode: payload.inspection_mode || '',
+    budget: payload.budget || '',
+    message: payload.message || '',
+    utm_source: payload.utm_source || '',
+    utm_medium: payload.utm_medium || '',
+    utm_campaign: payload.utm_campaign || '',
+    page_url: payload.page_url || '',
+  };
+  const subject = `New ${LEAD_LABELS[type] || 'enquiry'}: ${record.name || record.email}${property ? ` (${property.title})` : ''}`;
+  const [mailed, sheeted] = await Promise.all([sendToWeb3Forms(record, subject), sendToSheets(record)]);
+
+  if (mailed || sheeted) {
+    const messages = {
+      inspection: 'Your inspection request has been received. Our team will contact you to confirm.',
+      documents: 'Thank you! We will email the verification pack and arrange access for your lawyer.',
+      alerts: 'You are on the list. We will tell you as soon as a matching property is released.',
+      newsletter: 'Thank you for subscribing. Look out for our next investor update.',
+    };
+    return { success: true, message: messages[type] || 'Thank you! Our team will be in touch shortly.', whatsapp_url, via_whatsapp: false };
+  }
+  // No lead destination configured (or it failed): hand the request to WhatsApp.
   return {
     success: true,
     message: 'Almost done: tap the button below to send your request to our sales team on WhatsApp.',
-    whatsapp_url: `https://wa.me/${String(SEED.settings.whatsapp_number).replace(/\D/g, '')}?text=${encodeURIComponent(lines.join('\n'))}`,
+    whatsapp_url,
     via_whatsapp: true,
   };
 }
@@ -164,19 +234,24 @@ export const useInitialData = () => useContext(DataContext);
 
 export const DEFAULT_SETTINGS = {
   usd_rate: 1500,
+  gbp_rate: 1950,
+  eur_rate: 1700,
+  cad_rate: 1080,
+  booking_url: '',
   whatsapp_number: import.meta.env.VITE_WHATSAPP_NUMBER || '2348000000000',
   sales_phone: '+234 800 000 0000',
   sales_email: 'sales@solapsignature.com',
 };
 
+const BOOKING_URL_ENV = import.meta.env.VITE_BOOKING_URL || '';
 const SettingsContext = createContext(DEFAULT_SETTINGS);
 
 export function SettingsProvider({ initial, children }) {
-  const [settings, setSettings] = useState({ ...DEFAULT_SETTINGS, ...(initial || {}) });
+  const [settings, setSettings] = useState({ ...DEFAULT_SETTINGS, ...(initial || {}), booking_url: initial?.booking_url || BOOKING_URL_ENV });
   useEffect(() => {
     const ctrl = new AbortController();
     getSettings(ctrl.signal)
-      .then((r) => r?.data && setSettings((prev) => ({ ...prev, ...r.data, usd_rate: Number(r.data.usd_rate) || prev.usd_rate })))
+      .then((r) => r?.data && setSettings((prev) => ({ ...prev, ...r.data, booking_url: r.data.booking_url || BOOKING_URL_ENV })))
       .catch(() => {});
     return () => ctrl.abort();
   }, []);

@@ -7,6 +7,11 @@ import { useInspection } from '../components/InspectionModal.jsx';
 import { CITIES, SITE, assetUrl, organizationSchema } from '../data/site.js';
 import { getInsights, getProperties, useApiData, useInitialData, useSettings } from '../utils/api.js';
 import { formatDate } from '../components/MilestoneTracker.jsx';
+import Testimonials from '../components/Testimonials.jsx';
+import RecentlyViewed from '../components/RecentlyViewed.jsx';
+import AffordabilityCalculator from '../components/AffordabilityCalculator.jsx';
+import AlertSignup from '../components/AlertSignup.jsx';
+import { AREAS } from '../data/areas.js';
 
 export const HOME_FAQS = [
   {
@@ -181,6 +186,28 @@ export default function Home() {
         </div>
       </section>
 
+      <RecentlyViewed properties={properties} className="!pt-0" />
+
+      {/* AREAS */}
+      <section className="section bg-white" aria-labelledby="areas-heading">
+        <div className="container-site">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Area guides</p>
+              <h2 id="areas-heading" className="section-title">Find the right district</h2>
+            </div>
+            <Link to="/areas" className="btn-outline">All area guides</Link>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {AREAS.map((a) => (
+              <Link key={a.slug} to={`/areas/${a.slug}`} className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium transition hover:border-gold hover:bg-gold/10">
+                {a.name} <span className="text-ink/50">· {a.city}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* PILLARS */}
       <section className="section bg-white" aria-labelledby="why-heading">
         <div className="container-site">
@@ -240,6 +267,15 @@ export default function Home() {
         </section>
       ) : null}
 
+      {/* AFFORDABILITY */}
+      <section className="section" aria-label="Affordability calculator">
+        <div className="container-site">
+          <AffordabilityCalculator onCta={(price) => navigate(`/properties?budget=0-${Math.round(price)}`)} />
+        </div>
+      </section>
+
+      <Testimonials className="bg-white" />
+
       {/* DIASPORA */}
       <section className="section bg-ink text-white" aria-labelledby="diaspora-heading">
         <div className="container-site grid gap-10 lg:grid-cols-2 lg:items-center">
@@ -289,6 +325,10 @@ export default function Home() {
           </div>
         </section>
       ) : null}
+
+      <section className="section !pt-0" aria-label="Property alerts">
+        <div className="container-site"><AlertSignup /></div>
+      </section>
 
       {/* FAQ */}
       <section className="section bg-white" aria-labelledby="faq-heading">

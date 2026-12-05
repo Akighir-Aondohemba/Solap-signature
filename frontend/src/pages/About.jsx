@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
-import { SITE, STATUS_LABELS, organizationSchema } from '../data/site.js';
+import { SITE, STATUS_LABELS, TEAM, assetUrl, organizationSchema } from '../data/site.js';
+import Testimonials from '../components/Testimonials.jsx';
 import { getProperties, useApiData, useInitialData, useSettings } from '../utils/api.js';
 
 const VALUES = [
@@ -59,6 +60,27 @@ export default function About() {
         </div>
       </section>
 
+      {TEAM.length ? (
+        <section className="section bg-white" aria-labelledby="team-heading">
+          <div className="container-site">
+            <p className="eyebrow">Leadership</p>
+            <h2 id="team-heading" className="section-title">The people accountable to you</h2>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {TEAM.map((m) => (
+                <figure key={m.name} className="rounded-2xl bg-cream p-5">
+                  {m.photo ? <img src={assetUrl(m.photo)} alt={m.name} className="aspect-square w-full rounded-xl object-cover" loading="lazy" /> : null}
+                  <figcaption className="mt-4">
+                    <span className="block font-semibold">{m.name}</span>
+                    <span className="block text-sm text-gold-dark">{m.role}</span>
+                    {m.bio ? <span className="mt-2 block text-sm text-ink/70">{m.bio}</span> : null}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section className="section bg-white" aria-labelledby="record-heading">
         <div className="container-site">
           <p className="eyebrow">Track record</p>
@@ -90,6 +112,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <Testimonials />
 
       <section className="section" aria-labelledby="verify-heading">
         <div className="container-site grid gap-10 lg:grid-cols-2">

@@ -70,6 +70,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
     }
 
+    $documents = [];
+    foreach (pipe_rows('documents') as $cells) {
+        if (($cells[0] ?? '') === '') {
+            continue;
+        }
+        $url = $cells[2] ?? '';
+        $documents[] = [
+            'name'   => $cells[0],
+            'status' => ($cells[1] ?? '') ?: 'Available for inspection',
+            'url'    => ($url === '' || str_starts_with($url, '/uploads/') || filter_var($url, FILTER_VALIDATE_URL)) ? $url : '',
+        ];
+    }
+
     // Uploads
     $featuredImage = $property['featured_image'] ?? '';
     $gallery = array_values(array_diff($property['gallery'] ?? [], (array) ($_POST['remove_gallery'] ?? [])));
@@ -85,6 +98,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($url = store_upload($_FILES['brochure'] ?? [], 'brochures', 'pdf')) {
             $brochure = $url;
+        }
+        // A redacted document scan (image or PDF) is appended to the verification pack.
+        if (!empty($_FILES['document_file']['name'])) {
+            $isPdf = (new finfo(FILEINFO_MIME_TYPE))->file($_FILES['document_file']['tmp_name']) === 'application/pdf';
+            if ($url = store_upload($_FILES['document_file'], 'documents', $isPdf ? 'pdf' : 'image')) {
+                $documents[] = [
+                    'name'   => post_str('document_file_name', 120) ?: 'Document preview',
+                    'status' => 'Redacted preview',
+                    'url'    => $url,
+                ];
+            }
         }
     } catch (RuntimeException $ex) {
         $errors[] = $ex->getMessage();
@@ -112,6 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'features'          => json_encode(text_lines('features'), JSON_UNESCAPED_UNICODE),
         'payment_plans'     => json_encode($plans, JSON_UNESCAPED_UNICODE),
         'landmarks'         => json_encode($landmarks, JSON_UNESCAPED_UNICODE),
+        'documents'         => json_encode($documents, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
         'latitude'          => post_str('latitude', 20) === '' ? null : post_float('latitude'),
         'longitude'         => post_str('longitude', 20) === '' ? null : post_float('longitude'),
         'featured_image'    => $featuredImage,
@@ -152,6 +177,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Re-display the form with what was submitted.
     $property = array_merge($property ?? [], $data, [
         'features' => text_lines('features'), 'payment_plans' => $plans, 'landmarks' => $landmarks, 'gallery' => $gallery,
+        'documents' => $documents,
     ]);
     foreach ($errors as $err) {
         flash('error', $err);
@@ -161,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $p = $property ?? [
     'title' => '', 'slug' => '', 'area' => '', 'city' => 'Abuja', 'state' => 'FCT', 'address' => '', 'property_type' => 'Terrace Duplex',
     'status' => 'off-plan', 'price_ngn' => '', 'bedrooms' => 4, 'bathrooms' => 4, 'size_sqm' => '', 'title_document' => 'FCDA C of O',
-    'short_description' => '', 'description' => '', 'features' => [], 'payment_plans' => [], 'landmarks' => [], 'latitude' => '',
+    'short_description' => '', 'description' => '', 'features' => [], 'payment_plans' => [], 'landmarks' => [], 'documents' => [], 'latitude' => '',
     'longitude' => '', 'featured_image' => '', 'gallery' => [], 'brochure_url' => '', 'video_url' => '', 'appreciation_pct' => 12,
     'rental_yield_pct' => 6, 'completion_date' => '', 'is_featured' => 0, 'is_active' => 1, 'sort_order' => 0,
     'meta_title' => '', 'meta_description' => '', 'focus_keyword' => '',
@@ -169,6 +195,9 @@ $p = $property ?? [
 $plansText = implode("\n", array_map(fn($pl) => implode(' | ', [
     $pl['name'] ?? '', $pl['deposit_pct'] ?? 0, $pl['duration_months'] ?? 0, $pl['total_price_ngn'] ?? '', $pl['note'] ?? '',
 ]), $p['payment_plans']));
+$documentsText = implode("\n", array_map(fn($d) => implode(' | ', [
+    $d['name'] ?? '', $d['status'] ?? '', $d['url'] ?? '',
+]), $p['documents'] ?? []));
 $landmarksText = implode("\n", array_map(fn($l) => implode(' | ', [
     $l['name'] ?? '', $l['category'] ?? '', $l['distance_km'] ?? '', $l['drive_minutes'] ?? '',
 ]), $p['landmarks']));
@@ -257,6 +286,17 @@ admin_header($property ? 'Edit property' : 'Add property', 'properties');
         <?php if ($p['brochure_url']): ?><p><a href="<?= e($p['brochure_url']) ?>" target="_blank" rel="noopener">Current brochure</a> <label class="inline"><input type="checkbox" name="remove_brochure" value="1"> remove</label></p><?php endif; ?>
         <input type="file" name="brochure" accept="application/pdf"></div>
       <div><label>Video tour URL <span class="hint">YouTube / Vimeo</span></label><input type="url" name="video_url" value="<?= e((string) $p['video_url']) ?>"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Verification pack</h2>
+    <p class="hint">Shown on the listing so buyers see which documents exist. Only upload <strong>redacted</strong> scans (hide file numbers, signatures and personal details); full copies go to the buyer's lawyer on request.</p>
+    <div class="row"><div><label>Documents <span class="hint">one per line: Name | status | link to redacted preview (optional)</span></label>
+      <textarea name="documents" placeholder="FCDA Certificate of Occupancy | Available for inspection | "><?= e($documentsText) ?></textarea></div></div>
+    <div class="row">
+      <div><label>Upload a redacted preview <span class="hint">JPG/PNG/WebP or PDF</span></label><input type="file" name="document_file" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+      <div><label>Name for the uploaded document</label><input type="text" name="document_file_name" placeholder="Survey plan (redacted)"></div>
     </div>
   </div>
 

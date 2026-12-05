@@ -5,6 +5,8 @@ import PropertyCard from '../components/PropertyCard.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
 import { CITIES, STATUS_LABELS, absoluteUrl } from '../data/site.js';
 import { getProperties, useApiData, useInitialData } from '../utils/api.js';
+import AlertSignup from '../components/AlertSignup.jsx';
+import { formatNGN } from '../utils/currency.js';
 
 const BUDGETS = [
   ['', 'Any budget'],
@@ -124,7 +126,10 @@ export default function AllProperties() {
               options={[['', 'All districts'], ...areas.map((a) => [a, a])]} />
             <Select id="f-type" label="Property type" value={filters.type} onChange={(v) => setFilter('type', v)}
               options={[['', 'Any type'], ...types.map((t) => [t, t])]} />
-            <Select id="f-budget" label="Budget" value={filters.budget} onChange={(v) => setFilter('budget', v)} options={BUDGETS} />
+            <Select id="f-budget" label="Budget" value={filters.budget} onChange={(v) => setFilter('budget', v)}
+              options={filters.budget && !BUDGETS.some(([v]) => v === filters.budget)
+                ? [...BUDGETS, [filters.budget, `Up to ${formatNGN(Number(filters.budget.split('-')[1]) || 0, { compact: true })}`]]
+                : BUDGETS} />
             <Select id="f-beds" label="Bedrooms" value={filters.bedrooms} onChange={(v) => setFilter('bedrooms', v)}
               options={[['', 'Any'], ['2', '2+'], ['3', '3+'], ['4', '4+'], ['5', '5+']]} />
             <Select id="f-status" label="Status" value={filters.status} onChange={(v) => setFilter('status', v)}
@@ -152,6 +157,7 @@ export default function AllProperties() {
           ) : !loading ? (
             <EmptyState title="No properties match these filters yet." onCta={() => openLead({ type: 'callback' })} onClear={clearAll} />
           ) : null}
+          <div className="mt-10"><AlertSignup area={filters.area} city={filters.city} /></div>
         </section>
       </div>
     </>

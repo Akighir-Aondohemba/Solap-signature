@@ -14,7 +14,12 @@ $static = [
     ['/diaspora-investors', 'monthly', '0.8'],
     ['/insights', 'weekly', '0.7'],
     ['/about-solap-signature', 'monthly', '0.6'],
+    ['/areas', 'monthly', '0.7'],
 ];
+// District landing pages (pre-rendered by the frontend build from src/data/areas.js).
+foreach (['maitama', 'guzape', 'katampe-extension', 'kaura', 'dakwo', 'lugbe', 'apo', 'kuje', 'lekki-phase-1', 'ikoyi', 'epe'] as $areaSlug) {
+    $static[] = ['/areas/' . $areaSlug, 'weekly', '0.7'];
+}
 
 $urls = [];
 $latest = null;

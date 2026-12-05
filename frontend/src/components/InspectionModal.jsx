@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { submitLead, useSettings } from '../utils/api.js';
-import { getUtm, trackLead, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
+import { getUtm, trackEvent, trackLead, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
 import { absoluteUrl } from '../data/site.js';
 
 /**
@@ -19,6 +19,11 @@ const COPY = {
     title: 'Get the brochure & price list',
     intro: 'Floor plans, finishes, payment plans and title documents summary, sent to your inbox.',
     cta: 'Send me the brochure',
+  },
+  documents: {
+    title: 'Request the verification pack',
+    intro: 'We will email the document list and arrange for your lawyer to inspect the full copies before you pay anything.',
+    cta: 'Request the documents',
   },
   callback: {
     title: 'Request a call back',
@@ -166,6 +171,12 @@ export default function InspectionModal({ type = 'inspection', property, onClose
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <p className="text-sm text-ink/70">{copy.intro}</p>
+            {type === 'inspection' && settings.booking_url ? (
+              <a href={settings.booking_url} target="_blank" rel="noopener" className="btn-outline w-full"
+                onClick={() => trackEvent('booking_link_click', { context: 'lead-modal' })}>
+                Pick a time in our calendar instead
+              </a>
+            ) : null}
 
             {type === 'inspection' ? (
               <fieldset>
@@ -212,9 +223,9 @@ export default function InspectionModal({ type = 'inspection', property, onClose
               </div>
               <div>
                 <label htmlFor="lead-email" className="label">
-                  Email {type === 'brochure' ? '' : <span className="font-normal text-ink/50">(optional)</span>}
+                  Email {type === 'brochure' || type === 'documents' ? '' : <span className="font-normal text-ink/50">(optional)</span>}
                 </label>
-                <input id="lead-email" className="input" type="email" autoComplete="email" required={type === 'brochure'}
+                <input id="lead-email" className="input" type="email" autoComplete="email" required={type === 'brochure' || type === 'documents'}
                   value={form.email} onChange={update('email')} aria-invalid={!!status.errors?.email}
                   aria-describedby={status.errors?.email ? 'email-error' : undefined} />
                 {fieldError('email')}

@@ -1,5 +1,6 @@
 # Builds the static (GitHub Pages) edition of the site and publishes it on every push to main.
 # One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Custom domain: Settings → Pages → Custom domain. The base path and canonical URLs follow automatically.
 name: Deploy to GitHub Pages
 
 on:
@@ -43,6 +44,13 @@ jobs:
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
           # Set to 'true' (repository variable) once real listings replace the samples.
           VITE_ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING || 'false' }}
+          # Lead capture & contact details (Settings → Secrets and variables → Actions → Variables)
+          VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+          VITE_SHEETS_WEBHOOK: ${{ vars.SHEETS_WEBHOOK }}
+          VITE_WHATSAPP_NUMBER: ${{ vars.WHATSAPP_NUMBER }}
+          VITE_SALES_PHONE: ${{ vars.SALES_PHONE }}
+          VITE_SALES_EMAIL: ${{ vars.SALES_EMAIL }}
+          VITE_BOOKING_URL: ${{ vars.BOOKING_URL }}
           VITE_GA_ID: ${{ vars.GA_ID }}
           VITE_META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
         run: npm run build

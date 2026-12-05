@@ -3,7 +3,8 @@
  * POST /api/leads.php  (JSON or form-encoded)
  *
  * {
- *   "lead_type": "inspection" | "brochure" | "callback" | "diaspora" | "enquiry",
+ *   "lead_type": "inspection" | "brochure" | "callback" | "diaspora" | "enquiry"
+ *                | "documents" (verification pack) | "alerts" (new listings) | "newsletter",
  *   "name": "Ada Obi", "phone": "+2348012345678", "email": "ada@example.com",
  *   "country": "United Kingdom", "property_id": 2,
  *   "preferred_date": "2026-12-12", "inspection_mode": "physical" | "virtual",
@@ -47,26 +48,35 @@ run_api(function (): void {
 
     $errors = [];
     $leadType = $field('lead_type', 20);
-    if (!in_array($leadType, ['inspection', 'brochure', 'callback', 'diaspora', 'enquiry'], true)) {
+    if (!in_array($leadType, LEAD_TYPES, true)) {
         $errors['lead_type'] = 'Unknown request type.';
     }
 
     $name = $field('name', 120);
+    if ($name === '' && in_array($leadType, ['newsletter', 'alerts'], true)) {
+        $name = $leadType === 'newsletter' ? 'Newsletter subscriber' : 'Alert subscriber';
+    }
     if (mb_strlen($name) < 2) {
         $errors['name'] = 'Please enter your full name.';
     }
 
+    // Newsletter needs only an email; alerts need a phone or an email; everything else needs a phone.
     $phone = $field('phone', 40);
-    if (!preg_match('/^\+?[0-9][0-9\s\-().]{6,24}$/', $phone)) {
-        $errors['phone'] = 'Please enter a valid phone number, with country code if outside Nigeria.';
-    }
-
     $email = $field('email', 190);
+    $phoneOptional = in_array($leadType, ['newsletter', 'alerts'], true);
+    if ($phone !== '' || !$phoneOptional) {
+        if (!preg_match('/^\+?[0-9][0-9\s\-().]{6,24}$/', $phone)) {
+            $errors['phone'] = 'Please enter a valid phone number, with country code if outside Nigeria.';
+        }
+    }
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Please enter a valid email address.';
     }
-    if ($leadType === 'brochure' && $email === '') {
-        $errors['email'] = 'We need your email to send the brochure.';
+    if (in_array($leadType, ['brochure', 'newsletter', 'documents'], true) && $email === '') {
+        $errors['email'] = 'Please enter your email address.';
+    }
+    if ($leadType === 'alerts' && $phone === '' && $email === '') {
+        $errors['email'] = 'Enter an email or a WhatsApp number for your alerts.';
     }
 
     $propertyId = filter_var($input['property_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: null;
@@ -127,7 +137,8 @@ run_api(function (): void {
         'Hello Solap Signature, I just submitted %s (ref #%d)%s.',
         [
             'inspection' => 'an inspection request', 'brochure' => 'a brochure request', 'callback' => 'a call-back request',
-            'diaspora' => 'a diaspora call request', 'enquiry' => 'an enquiry',
+            'diaspora' => 'a diaspora call request', 'enquiry' => 'an enquiry', 'documents' => 'a document pack request',
+            'alerts' => 'a property alert sign-up', 'newsletter' => 'a newsletter sign-up',
         ][$leadType],
         $leadId,
         $property ? ' for ' . $property['title'] : ''
@@ -139,6 +150,9 @@ run_api(function (): void {
         'callback'   => 'Thank you! A property advisor will call you shortly.',
         'diaspora'   => 'Thank you! A diaspora desk advisor will contact you at your preferred time.',
         'enquiry'    => 'Thank you! We have received your enquiry and will respond shortly.',
+        'documents'  => 'Thank you! We will email the verification pack and arrange access for your lawyer.',
+        'alerts'     => 'You are on the list. We will tell you as soon as a matching property is released.',
+        'newsletter' => 'Thank you for subscribing. Look out for our next investor update.',
     ];
 
     json_response([
@@ -160,8 +174,8 @@ function notify_sales(int $id, string $type, string $name, string $phone, string
     $lines = [
         "Lead #$id ($type)",
         "Name: $name",
-        "Phone: $phone",
-        'WhatsApp: https://wa.me/' . preg_replace('/\D+/', '', $phone),
+        'Phone: ' . ($phone ?: '—'),
+        'WhatsApp: ' . ($phone ? 'https://wa.me/' . preg_replace('/\D+/', '', $phone) : '—'),
         'Email: ' . ($email ?: '—'),
         'Country: ' . ($country ?: '—'),
         'Property: ' . ($property ? $property['title'] . ' (' . SITE_URL . '/properties/' . $property['slug'] . ')' : '—'),

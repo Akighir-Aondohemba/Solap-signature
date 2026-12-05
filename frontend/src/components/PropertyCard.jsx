@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { STATUS_LABELS, assetUrl } from '../data/site.js';
 import { formatNumber, useCurrency } from '../utils/currency.js';
+import { useShortlist } from '../utils/compare.js';
 
 const STATUS_STYLES = {
   'off-plan': 'bg-gold text-ink',
@@ -11,6 +12,8 @@ const STATUS_STYLES = {
 
 export default function PropertyCard({ property: p, priority = false }) {
   const { formatBoth } = useCurrency();
+  const { isCompared, toggleCompare } = useShortlist();
+  const compared = isCompared(p.slug);
   const price = formatBoth(p.price_ngn, { compact: true });
   const hasPlan = (p.payment_plans || []).some((plan) => plan.duration_months > 0);
 
@@ -30,6 +33,17 @@ export default function PropertyCard({ property: p, priority = false }) {
           <span className={`badge ${STATUS_STYLES[p.status] || 'bg-white text-ink'}`}>{STATUS_LABELS[p.status] || p.status}</span>
           {hasPlan && p.status !== 'sold-out' ? <span className="badge bg-white/95 text-ink">Payment plan</span> : null}
         </div>
+        <button
+          type="button"
+          onClick={() => toggleCompare(p.slug)}
+          aria-pressed={compared}
+          aria-label={compared ? `Remove ${p.title} from comparison` : `Add ${p.title} to comparison`}
+          className={`absolute right-3 top-3 z-10 rounded-full px-3 py-1.5 text-[11px] font-semibold shadow transition ${
+            compared ? 'bg-gold text-ink' : 'bg-white/95 text-ink hover:bg-white'
+          }`}
+        >
+          {compared ? '✓ Comparing' : '+ Compare'}
+        </button>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
