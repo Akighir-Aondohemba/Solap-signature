@@ -489,7 +489,7 @@ function organization_schema(): array
         'name'      => SITE_NAME,
         'legalName' => LEGAL_NAME,
         'url'       => SITE_URL . '/',
-        'logo'      => absolute_url('/images/logo.svg'),
+        'logo'      => absolute_url('/images/logo-solap-large.png'),
         'telephone' => $s['sales_phone'],
         'email'     => $s['sales_email'],
         'areaServed' => ['Abuja', 'Lagos'],

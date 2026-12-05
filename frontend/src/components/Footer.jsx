@@ -21,7 +21,7 @@ export default function Footer() {
       </div>
       <div className="container-site grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo light />
+          <span className="inline-block rounded-xl bg-cream px-4 py-3"><Logo className="h-12" /></span>
           <p className="mt-5 text-sm leading-relaxed text-white/70">
             Verified luxury homes and land in Abuja and Lagos. Title documents open for inspection, flexible payment plans and
             dated construction updates on every development.

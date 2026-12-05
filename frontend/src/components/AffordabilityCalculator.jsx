@@ -54,7 +54,7 @@ export default function AffordabilityCalculator({ onCta }) {
           {mode === 'plan' ? (
             <div>
               <label className="label" htmlFor={`${id}-mo`}>Plan length: {months} months</label>
-              <input id={`${id}-mo`} type="range" min={6} max={36} step={6} value={months} onChange={(e) => setMonths(Number(e.target.value))} className="w-full accent-[#C8A45D]" />
+              <input id={`${id}-mo`} type="range" min={6} max={36} step={6} value={months} onChange={(e) => setMonths(Number(e.target.value))} className="w-full accent-[#F85200]" />
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4">

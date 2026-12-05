@@ -15,7 +15,7 @@
   .container-site { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
   .section { @apply py-16 sm:py-20; }
   .section-title { @apply mt-2 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-leaf; }
   .label { @apply mb-1.5 block text-sm font-medium text-ink/80; }
   .input { @apply block w-full rounded-lg border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/40 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30; }
   .badge { @apply inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide; }

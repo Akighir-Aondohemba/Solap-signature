@@ -259,7 +259,7 @@ function admin_header(string $title, string $active = ''): void
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title) ?> · <?= e(SITE_NAME) ?> Admin</title>
 <style>
-  :root { --ink:#0E1B2C; --gold:#C8A45D; --cream:#F7F3EA; --line:#e4dfd3; --danger:#b42318; --ok:#067647; }
+  :root { --ink:#111111; --gold:#F85200; --cream:#F7F7F3; --line:#e4dfd3; --danger:#b42318; --ok:#067647; }
   * { box-sizing: border-box; }
   body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--cream); color:#1d2433; }
   a { color:var(--ink); }

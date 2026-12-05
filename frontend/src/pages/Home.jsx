@@ -216,7 +216,7 @@ export default function Home() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PILLARS.map(([title, text, icon]) => (
               <div key={title} className="rounded-2xl border border-ink/10 p-6">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#9E7E3C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C24000" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={icon} />
                 </svg>
                 <h3 className="mt-4 text-lg font-semibold">{title}</h3>

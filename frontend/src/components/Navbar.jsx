@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CURRENCIES, formatNGN, useCurrency } from '../utils/currency.js';
 import { useSettings } from '../utils/api.js';
+import { assetUrl } from '../data/site.js';
 import { useInspection } from './InspectionModal.jsx';
 
 const LINKS = [
@@ -12,20 +13,15 @@ const LINKS = [
   ['/about-solap-signature', 'About'],
 ];
 
-export function Logo({ light = false }) {
+export function Logo({ className = 'h-10 sm:h-12' }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="8" fill={light ? '#C8A45D' : '#0E1B2C'} />
-        <path d="M12 26c1.6 1.6 3.9 2.4 6.3 2.4 3.3 0 5.5-1.6 5.5-4.1 0-5.4-11.2-3.4-11.2-9.3 0-2.6 2.4-4.6 5.8-4.6 2.1 0 4 .6 5.4 1.8"
-          fill="none" stroke={light ? '#0E1B2C' : '#C8A45D'} strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M27 13.5v13" stroke={light ? '#0E1B2C' : '#C8A45D'} strokeWidth="2.4" strokeLinecap="round" />
-      </svg>
-      <span className="leading-none">
-        <span className={`block font-serif text-lg font-semibold tracking-wide ${light ? 'text-white' : 'text-ink'}`}>Solap Signature</span>
-        <span className={`hidden text-[10px] uppercase sm:block tracking-[0.28em] ${light ? 'text-gold-light' : 'text-gold-dark'}`}>Properties Limited</span>
-      </span>
-    </span>
+    <img
+      src={assetUrl('/images/logo-solap.png')}
+      alt="Solap Group Limited"
+      width="299"
+      height="96"
+      className={`w-auto ${className}`}
+    />
   );
 }
 
@@ -77,7 +73,7 @@ export default function Navbar() {
         Skip to content
       </a>
       <nav className="container-site flex h-16 items-center justify-between gap-4 lg:h-20" aria-label="Main">
-        <Link to="/" aria-label="Solap Signature home">
+        <Link to="/" aria-label="Solap Group home" className="shrink-0">
           <Logo />
         </Link>
 

@@ -77,7 +77,7 @@ export const organizationSchema = (settings = {}) => ({
   name: SITE.name,
   legalName: SITE.legalName,
   url: `${SITE.url}/`,
-  logo: absoluteUrl('/images/logo.svg'),
+  logo: absoluteUrl('/images/logo-solap-large.png'),
   image: absoluteUrl(SITE.defaultOgImage),
   description: SITE.defaultDescription,
   telephone: settings.sales_phone,
