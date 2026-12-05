@@ -10,7 +10,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
-    base: '/',
+    // '/' on cPanel; '/Solap-signature/' on GitHub Pages (set by the deploy workflow).
+    base: env.VITE_BASE || '/',
     server: {
       port: 5173,
       proxy: {

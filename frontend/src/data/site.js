@@ -2,6 +2,15 @@
  * Brand constants. Items marked TODO must be confirmed by Solap Signature before launch:
  * nothing here should be published as fact until it has been checked.
  */
+/** GitHub Pages edition: no PHP backend, sample data bundled, enquiries go to WhatsApp. */
+export const STATIC_MODE = import.meta.env.VITE_STATIC === 'true';
+/** The static preview carries sample listings, so it stays out of search engines unless enabled. */
+export const ALLOW_INDEXING = !STATIC_MODE || import.meta.env.VITE_ALLOW_INDEXING === 'true';
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
+/** Prefix root-relative asset paths ("/images/x.svg") with the deploy base path (e.g. /Solap-signature). */
+export const assetUrl = (path) => (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') ? BASE + path : path);
+
 export const SITE = {
   name: 'Solap Signature',
   legalName: 'Solap Signature Properties Limited',

@@ -15,6 +15,7 @@ import NotFound from './pages/NotFound.jsx';
 import { DataProvider, SettingsProvider } from './utils/api.js';
 import { CurrencyProvider } from './utils/currency.js';
 import { trackPageView } from './utils/tracking.js';
+import { STATIC_MODE } from './data/site.js';
 
 /** Static routes pre-rendered to HTML at build time (see prerender.js). */
 export const PRERENDER_ROUTES = [
@@ -44,6 +45,11 @@ export default function App({ initialData = {} }) {
           <InspectionProvider>
             <RouteEffects />
             <div className="flex min-h-screen flex-col">
+              {STATIC_MODE ? (
+                <p className="bg-gold px-4 py-2 text-center text-xs font-medium text-ink">
+                  Preview site: listings, prices and progress updates are samples. Enquiries are sent through WhatsApp.
+                </p>
+              ) : null}
               <Navbar />
               <main id="main" className="flex-1">
                 <Routes>

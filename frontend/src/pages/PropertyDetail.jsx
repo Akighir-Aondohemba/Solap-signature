@@ -7,7 +7,7 @@ import LandmarkMap from '../components/LandmarkMap.jsx';
 import PropertyCard from '../components/PropertyCard.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
 import { WhatsAppIcon } from '../components/StickyMobileBar.jsx';
-import { STATUS_LABELS, absoluteUrl } from '../data/site.js';
+import { STATUS_LABELS, absoluteUrl, assetUrl } from '../data/site.js';
 import { getProperty, useApiData, useInitialData, useSettings } from '../utils/api.js';
 import { formatNumber, useCurrency } from '../utils/currency.js';
 import { trackEvent, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
@@ -128,7 +128,7 @@ function PropertyDetailView({ slug }) {
           {/* Gallery */}
           <div>
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-cream-dark">
-              <img src={images[activeImage] || '/images/placeholders/villa.svg'} alt={`${p.title}, ${p.area}, ${p.city}`}
+              <img src={assetUrl(images[activeImage] || '/images/placeholders/villa.svg')} alt={`${p.title}, ${p.area}, ${p.city}`}
                 width="1200" height="750" className="h-full w-full object-cover" fetchpriority="high" />
               <span className="badge absolute left-4 top-4 bg-gold text-ink">{STATUS_LABELS[p.status]}</span>
             </div>
@@ -138,7 +138,7 @@ function PropertyDetailView({ slug }) {
                   <button key={src} type="button" onClick={() => setActiveImage(i)} aria-label={`Show photo ${i + 1}`}
                     aria-pressed={i === activeImage}
                     className={`h-16 w-24 flex-none overflow-hidden rounded-lg border-2 ${i === activeImage ? 'border-gold' : 'border-transparent opacity-70'}`}>
-                    <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
+                    <img src={assetUrl(src)} alt="" className="h-full w-full object-cover" loading="lazy" />
                   </button>
                 ))}
               </div>

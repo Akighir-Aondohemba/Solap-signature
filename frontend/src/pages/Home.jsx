@@ -4,7 +4,7 @@ import SeoHead, { faqSchema } from '../components/SeoHead.jsx';
 import PropertyCard from '../components/PropertyCard.jsx';
 import RoiCalculator from '../components/RoiCalculator.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
-import { CITIES, SITE, organizationSchema } from '../data/site.js';
+import { CITIES, SITE, assetUrl, organizationSchema } from '../data/site.js';
 import { getInsights, getProperties, useApiData, useInitialData, useSettings } from '../utils/api.js';
 import { formatDate } from '../components/MilestoneTracker.jsx';
 
@@ -93,7 +93,7 @@ export default function Home() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink text-white">
         <div className="absolute inset-0 opacity-30" aria-hidden="true">
-          <img src="/images/placeholders/hero.svg" alt="" className="h-full w-full object-cover" fetchpriority="high" />
+          <img src={assetUrl('/images/placeholders/hero.svg')} alt="" className="h-full w-full object-cover" fetchpriority="high" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" aria-hidden="true" />
         <div className="container-site relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-28">

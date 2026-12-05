@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { STATUS_LABELS } from '../data/site.js';
+import { STATUS_LABELS, assetUrl } from '../data/site.js';
 import { formatNumber, useCurrency } from '../utils/currency.js';
 
 const STATUS_STYLES = {
@@ -18,7 +18,7 @@ export default function PropertyCard({ property: p, priority = false }) {
     <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-card transition hover:-translate-y-1 hover:shadow-xl focus-within:ring-2 focus-within:ring-gold">
       <div className="relative aspect-[4/3] overflow-hidden bg-cream-dark">
         <img
-          src={p.featured_image || '/images/placeholders/villa.svg'}
+          src={assetUrl(p.featured_image || '/images/placeholders/villa.svg')}
           alt=""
           width="640"
           height="480"

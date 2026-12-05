@@ -6,6 +6,7 @@ import App, { PRERENDER_ROUTES } from './App.jsx';
 import { SEED } from './data/seed.js';
 
 export { PRERENDER_ROUTES, SEED };
+const BASENAME = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 
 /** Render one route to HTML plus its <head> tags (used by prerender.js at build time). */
 export function render(url, initialData) {
@@ -13,7 +14,7 @@ export function render(url, initialData) {
   const html = renderToString(
     <React.StrictMode>
       <HelmetProvider context={helmetContext}>
-        <StaticRouter location={url}>
+        <StaticRouter location={BASENAME + (url === '/' ? '/' : url)} basename={BASENAME || '/'}>
           <App initialData={initialData} />
         </StaticRouter>
       </HelmetProvider>

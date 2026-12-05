@@ -12,7 +12,7 @@ const initialData = window.__INITIAL_DATA__ || {};
 const app = (
   <React.StrictMode>
     <HelmetProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
         <App initialData={initialData} />
       </BrowserRouter>
     </HelmetProvider>

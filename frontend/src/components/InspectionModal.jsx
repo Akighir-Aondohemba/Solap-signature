@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { submitLead, useSettings } from '../utils/api.js';
 import { getUtm, trackLead, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
+import { absoluteUrl } from '../data/site.js';
 
 /**
  * Global lead-capture modal (inspection booking, brochure download, callback request).
@@ -109,7 +110,7 @@ export default function InspectionModal({ type = 'inspection', property, onClose
   }
 
   const waText = `Hello Solap Signature, I'm interested in ${property ? property.title : 'your properties'}${
-    property ? ` (${window.location.origin}/properties/${property.slug})` : ''
+    property ? ` (${absoluteUrl(`/properties/${property.slug}`)})` : ''
   }.`;
   const fieldError = (k) =>
     status.errors?.[k] ? (
@@ -156,7 +157,7 @@ export default function InspectionModal({ type = 'inspection', property, onClose
               onClick={() => trackWhatsApp('lead-success')}
               className="btn-whatsapp w-full"
             >
-              Continue on WhatsApp
+              {result?.via_whatsapp ? 'Send my request on WhatsApp' : 'Continue on WhatsApp'}
             </a>
             <button type="button" onClick={onClose} className="btn-outline w-full">
               Close

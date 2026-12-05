@@ -182,7 +182,7 @@ function DiasporaForm({ settings }) {
         ...getUtm(),
       });
       trackLead({ leadType: 'diaspora' });
-      setStatus({ state: 'success', message: res.message, errors: {} });
+      setStatus({ state: 'success', message: res.message, errors: {}, whatsapp: res.via_whatsapp ? res.whatsapp_url : null });
     } catch (err) {
       setStatus({ state: 'error', message: err.message, errors: err.details || {} });
     }
@@ -193,8 +193,8 @@ function DiasporaForm({ settings }) {
       <div className="rounded-2xl bg-white p-6 text-ink shadow-2xl" role="status">
         <h2 className="font-serif text-2xl font-semibold">Thank you</h2>
         <p className="mt-2 text-ink/70">{status.message}</p>
-        <a href={whatsappUrl(settings.whatsapp_number, `Hello, I just requested a diaspora call (${form.name}).`)} target="_blank" rel="noopener"
-          className="btn-whatsapp mt-6 w-full">Continue on WhatsApp</a>
+        <a href={status.whatsapp || whatsappUrl(settings.whatsapp_number, `Hello, I just requested a diaspora call (${form.name}).`)} target="_blank" rel="noopener"
+          className="btn-whatsapp mt-6 w-full">{status.whatsapp ? 'Send my request on WhatsApp' : 'Continue on WhatsApp'}</a>
       </div>
     );
   }

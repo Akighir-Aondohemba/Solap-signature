@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { SITE, absoluteUrl } from '../data/site.js';
+import { ALLOW_INDEXING, SITE, STATIC_MODE, absoluteUrl } from '../data/site.js';
 
 /**
  * Per-page <head>: title, description, canonical, robots, Open Graph, Twitter and JSON-LD.
@@ -19,7 +19,8 @@ export default function SeoHead({
   children,
 }) {
   const fullTitle = title ? (rawTitle || title.includes(SITE.name) ? title : `${title} | ${SITE.name}`) : `${SITE.name} | ${SITE.tagline}`;
-  const canonical = absoluteUrl(path);
+  // GitHub Pages serves folder URLs with a trailing slash, so the canonical must match.
+  const canonical = absoluteUrl(STATIC_MODE && path !== '/' ? `${path}/` : path);
   const ogImage = absoluteUrl(image || SITE.defaultOgImage);
   const desc = String(description || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const schemas = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean);
@@ -29,7 +30,7 @@ export default function SeoHead({
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
       <link rel="canonical" href={canonical} />
-      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+      <meta name="robots" content={noindex || !ALLOW_INDEXING ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
       {keywords ? <meta name="keywords" content={keywords} /> : null}
       <meta property="og:site_name" content={SITE.name} />
       <meta property="og:locale" content="en_NG" />

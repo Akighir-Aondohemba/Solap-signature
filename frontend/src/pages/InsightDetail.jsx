@@ -4,7 +4,7 @@ import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
 import PropertyCard from '../components/PropertyCard.jsx';
 import { formatDate } from '../components/MilestoneTracker.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
-import { SITE, absoluteUrl } from '../data/site.js';
+import { SITE, absoluteUrl, assetUrl } from '../data/site.js';
 import { getInsight, useApiData, useInitialData } from '../utils/api.js';
 import { trackEvent } from '../utils/tracking.js';
 import NotFound from './NotFound.jsx';
@@ -110,7 +110,7 @@ function InsightDetailView({ slug }) {
 
         <div className="container-site max-w-3xl">
           {a.featured_image ? (
-            <img src={a.featured_image} alt={a.title} width="1200" height="675" className="mt-10 aspect-video w-full rounded-2xl object-cover" />
+            <img src={assetUrl(a.featured_image)} alt={a.title} width="1200" height="675" className="mt-10 aspect-video w-full rounded-2xl object-cover" />
           ) : null}
           <div className="prose-article mt-10" dangerouslySetInnerHTML={{ __html: firstHalf }} />
           {inlineCta}
