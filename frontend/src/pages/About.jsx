@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
-import { SITE, STATUS_LABELS, TEAM, assetUrl, organizationSchema } from '../data/site.js';
+import { SITE, STATUS_LABELS, TEAM, assetUrl, organizationSchema, visible } from '../data/site.js';
+import { SocialLinks } from '../components/SocialIcons.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import { getProperties, useApiData, useInitialData, useSettings } from '../utils/api.js';
 
@@ -18,6 +19,7 @@ export default function About() {
   const { openLead } = useInspection();
   const { data } = useApiData((s) => getProperties({}, s), [], initial.properties ? { data: initial.properties } : undefined);
   const portfolio = data?.data || [];
+  const team = visible(TEAM);
   const byStatus = portfolio.reduce((acc, p) => ({ ...acc, [p.status]: (acc[p.status] || 0) + 1 }), {});
 
   return (
@@ -60,14 +62,15 @@ export default function About() {
         </div>
       </section>
 
-      {TEAM.length ? (
+      {team.length ? (
         <section className="section bg-white" aria-labelledby="team-heading">
           <div className="container-site">
             <p className="eyebrow">Leadership</p>
             <h2 id="team-heading" className="section-title">The people accountable to you</h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {TEAM.map((m) => (
-                <figure key={m.name} className="rounded-2xl bg-cream p-5">
+              {team.map((m, i) => (
+                <figure key={`${m.name}-${i}`} className="relative rounded-2xl bg-cream p-5">
+                  {m.sample ? <span className="badge absolute right-7 top-7 z-10 bg-white text-gold-dark">Sample</span> : null}
                   {m.photo ? <img src={assetUrl(m.photo)} alt={m.name} className="aspect-square w-full rounded-xl object-cover" loading="lazy" /> : null}
                   <figcaption className="mt-4">
                     <span className="block font-semibold">{m.name}</span>
@@ -126,7 +129,9 @@ export default function About() {
             </p>
             {SITE.rcNumber ? <p className="mt-4 font-semibold">CAC registration: RC {SITE.rcNumber}</p> : null}
           </div>
-          <div className="rounded-2xl bg-white p-6 shadow-card">
+          <div className="overflow-hidden rounded-2xl bg-white shadow-card">
+            <img src={assetUrl(SITE.officePhoto)} alt={`${SITE.name} office`} width="1200" height="800" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+            <div className="p-6">
             <h3 className="font-semibold">Visit or call us</h3>
             <ul className="mt-3 space-y-2 text-sm text-ink/80">
               {SITE.offices.map((o) => <li key={o.city}><strong>{o.city}:</strong> {o.address}</li>)}
@@ -134,7 +139,9 @@ export default function About() {
               <li><strong>Email:</strong> {settings.sales_email}</li>
               <li><strong>Hours:</strong> {SITE.hours}</li>
             </ul>
+            <SocialLinks className="mt-5" />
             <button type="button" className="btn-primary mt-6 w-full" onClick={() => openLead({ type: 'callback' })}>Request a call back</button>
+            </div>
           </div>
         </div>
       </section>

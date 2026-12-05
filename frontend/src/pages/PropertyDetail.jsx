@@ -19,6 +19,7 @@ import DocumentPack from '../components/DocumentPack.jsx';
 import AffordabilityCalculator from '../components/AffordabilityCalculator.jsx';
 import RecentlyViewed from '../components/RecentlyViewed.jsx';
 import { useShortlist } from '../utils/compare.js';
+import { ShareButtons } from '../components/SocialIcons.jsx';
 import { areaSlug } from '../data/areas.js';
 import { getProperties } from '../utils/api.js';
 
@@ -167,7 +168,7 @@ function PropertyDetailView({ slug }) {
             ) : null}
           </section>
 
-          {p.video_url ? <VideoTour url={p.video_url} title={p.title} /> : null}
+          <VideoTour url={p.video_url} title={p.title} />
 
           <DocumentPack property={p} />
 
@@ -259,6 +260,7 @@ function PropertyDetailView({ slug }) {
               </button>
             </div>
             <p className="mt-4 text-center text-xs text-ink/50">On-site or live video inspection · No obligation</p>
+            <ShareButtons url={url} title={p.title} className="mt-6 border-t border-ink/10 pt-5" />
           </div>
         </aside>
       </div>

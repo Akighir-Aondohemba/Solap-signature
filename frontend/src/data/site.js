@@ -7,6 +7,12 @@ export const STATIC_MODE = import.meta.env.VITE_STATIC === 'true';
 /** The static preview carries sample listings, so it stays out of search engines unless enabled. */
 export const ALLOW_INDEXING = !STATIC_MODE || import.meta.env.VITE_ALLOW_INDEXING === 'true';
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+/**
+ * Sample content (team, testimonials, unset social links) shows on the preview site so you can
+ * see where real content goes. It is hidden on the live, indexed site until replaced.
+ */
+export const SHOW_SAMPLES = import.meta.env.VITE_SHOW_SAMPLES ? import.meta.env.VITE_SHOW_SAMPLES === 'true' : !ALLOW_INDEXING;
+const ENV = import.meta.env;
 
 /** Prefix root-relative asset paths ("/images/x.svg") with the deploy base path (e.g. /Solap-signature). */
 export const assetUrl = (path) => (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') ? BASE + path : path);
@@ -26,25 +32,50 @@ export const SITE = {
   ],
   rcNumber: '',
   hours: 'Mon–Sat, 8:00am – 6:00pm WAT',
+  officePhoto: '/images/placeholders/office.svg', // replace with a real photo of your office
+  // Social profiles. Placeholders contain "your-handle"; set real URLs here or, on GitHub Pages,
+  // as repository variables (INSTAGRAM_URL, FACEBOOK_URL, X_URL, LINKEDIN_URL, YOUTUBE_URL, TIKTOK_URL).
   social: {
-    instagram: '',
-    facebook: '',
-    linkedin: '',
-    youtube: '',
+    instagram: ENV.VITE_INSTAGRAM_URL || 'https://www.instagram.com/your-handle',
+    facebook: ENV.VITE_FACEBOOK_URL || 'https://www.facebook.com/your-handle',
+    x: ENV.VITE_X_URL || 'https://x.com/your-handle',
+    linkedin: ENV.VITE_LINKEDIN_URL || 'https://www.linkedin.com/company/your-handle',
+    youtube: ENV.VITE_YOUTUBE_URL || 'https://www.youtube.com/@your-handle',
+    tiktok: ENV.VITE_TIKTOK_URL || 'https://www.tiktok.com/@your-handle',
   },
 };
+
+export const SOCIAL_LABELS = { instagram: 'Instagram', facebook: 'Facebook', x: 'X (Twitter)', linkedin: 'LinkedIn', youtube: 'YouTube', tiktok: 'TikTok' };
+export const isPlaceholderUrl = (url) => !url || url.includes('your-handle');
+/** [key, url] pairs to display: real links always, placeholders only while samples are shown. */
+export const socialLinks = () =>
+  Object.entries(SITE.social).filter(([, url]) => url && (SHOW_SAMPLES || !isPlaceholderUrl(url)));
 
 /**
  * Real testimonials only, with the buyer's written permission. Sections stay hidden while empty.
  * Example: { quote: '…', name: 'Ada O.', detail: 'Diaspora buyer, London · Guzape Hills Terraces', video_url: '' }
  */
-export const TESTIMONIALS = [];
+export const TESTIMONIALS = [
+  // SAMPLES (sample: true) — shown on the preview only. Replace with real, permitted testimonials and delete these.
+  { sample: true, quote: 'Your buyer’s testimonial goes here: what they bought, why they trusted Solap, and how the process went.', name: 'Buyer name', detail: 'Diaspora buyer, London · Property name', photo: '/images/placeholders/avatar.svg' },
+  { sample: true, quote: 'A second testimonial, ideally about the inspection, documentation or handover experience.', name: 'Buyer name', detail: 'Investor, Abuja · Property name', photo: '/images/placeholders/avatar.svg' },
+  { sample: true, quote: 'A third testimonial. Short video testimonials work even better: add a YouTube link as video_url.', name: 'Buyer name', detail: 'Home owner, Lagos · Property name', photo: '/images/placeholders/avatar.svg' },
+];
 
 /**
  * Leadership / team shown on the About page (hidden while empty).
  * Example: { name: 'Full Name', role: 'Managing Director', photo: '/images/team/name.jpg', bio: '…' }
  */
-export const TEAM = [];
+export const TEAM = [
+  // SAMPLES (sample: true) — shown on the preview only. Replace with your real leadership and delete these.
+  { sample: true, name: 'Full name', role: 'Managing Director / CEO', photo: '/images/placeholders/avatar.svg', bio: 'Short bio: background, years in real estate, what they oversee.' },
+  { sample: true, name: 'Full name', role: 'Head of Sales', photo: '/images/placeholders/avatar.svg', bio: 'Short bio and the buyers they look after.' },
+  { sample: true, name: 'Full name', role: 'Head of Projects / Engineering', photo: '/images/placeholders/avatar.svg', bio: 'Short bio: qualifications and projects delivered.' },
+  { sample: true, name: 'Full name', role: 'Legal & Documentation', photo: '/images/placeholders/avatar.svg', bio: 'Short bio: how they handle titles and documentation.' },
+];
+
+/** Entries to display: real ones always, samples only on the preview site. */
+export const visible = (list) => list.filter((x) => !x.sample || SHOW_SAMPLES);
 
 export const CITIES = {
   Abuja: ['Maitama', 'Guzape', 'Katampe Extension', 'Kaura', 'Dakwo', 'Lugbe', 'Apo', 'Kuje'],
@@ -87,5 +118,5 @@ export const organizationSchema = (settings = {}) => ({
     { '@type': 'City', name: 'Lagos' },
   ],
   address: { '@type': 'PostalAddress', addressLocality: 'Abuja', addressRegion: 'FCT', addressCountry: 'NG' },
-  sameAs: Object.values(SITE.social).filter(Boolean),
+  sameAs: Object.values(SITE.social).filter((u) => !isPlaceholderUrl(u)),
 });

@@ -51,6 +51,14 @@ jobs:
           VITE_SALES_PHONE: ${{ vars.SALES_PHONE }}
           VITE_SALES_EMAIL: ${{ vars.SALES_EMAIL }}
           VITE_BOOKING_URL: ${{ vars.BOOKING_URL }}
+          VITE_INSTAGRAM_URL: ${{ vars.INSTAGRAM_URL }}
+          VITE_FACEBOOK_URL: ${{ vars.FACEBOOK_URL }}
+          VITE_X_URL: ${{ vars.X_URL }}
+          VITE_LINKEDIN_URL: ${{ vars.LINKEDIN_URL }}
+          VITE_YOUTUBE_URL: ${{ vars.YOUTUBE_URL }}
+          VITE_TIKTOK_URL: ${{ vars.TIKTOK_URL }}
+          # Optional: 'true' / 'false' to force sample team, testimonials and placeholder links on or off.
+          VITE_SHOW_SAMPLES: ${{ vars.SHOW_SAMPLES }}
           VITE_GA_ID: ${{ vars.GA_ID }}
           VITE_META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
         run: npm run build

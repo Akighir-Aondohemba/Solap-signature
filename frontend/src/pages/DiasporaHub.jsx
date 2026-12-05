@@ -7,6 +7,7 @@ import { getProperties, submitLead, useApiData, useInitialData, useSettings } fr
 import { formatNGN, useCurrency } from '../utils/currency.js';
 import { getUtm, trackEvent, trackLead, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
 import Testimonials from '../components/Testimonials.jsx';
+import { assetUrl } from '../data/site.js';
 
 const FAQS = [
   {
@@ -117,6 +118,8 @@ export default function DiasporaHub() {
               Our process closes each gap.
             </p>
             <Link to="/insights/diaspora-guide-to-buying-property-in-nigeria" className="btn-outline mt-6">Read the full diaspora guide</Link>
+            <img src={assetUrl('/images/placeholders/video-call.svg')} alt="A live video inspection on a phone" width="1200" height="800" loading="lazy"
+              className="mt-8 aspect-[3/2] w-full rounded-2xl object-cover" />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {[

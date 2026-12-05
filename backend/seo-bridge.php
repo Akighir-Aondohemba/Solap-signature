@@ -493,6 +493,7 @@ function organization_schema(): array
         'telephone' => $s['sales_phone'],
         'email'     => $s['sales_email'],
         'areaServed' => ['Abuja', 'Lagos'],
+        'sameAs'    => SOCIAL_LINKS,
         'address'   => ['@type' => 'PostalAddress', 'addressLocality' => 'Abuja', 'addressRegion' => 'FCT', 'addressCountry' => 'NG'],
     ];
 }

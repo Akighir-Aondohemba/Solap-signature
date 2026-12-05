@@ -4,6 +4,7 @@ import { useSettings } from '../utils/api.js';
 import { trackCall, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
 import { Logo } from './Navbar.jsx';
 import LeadInlineForm from './LeadInlineForm.jsx';
+import { SocialLinks } from './SocialIcons.jsx';
 import { areaSlug } from '../data/areas.js';
 
 export default function Footer() {
@@ -26,6 +27,7 @@ export default function Footer() {
             Verified luxury homes and land in Abuja and Lagos. Title documents open for inspection, flexible payment plans and
             dated construction updates on every development.
           </p>
+          <SocialLinks dark className="mt-6" />
         </div>
 
         <div>

@@ -44,6 +44,17 @@ define('SALES_PHONE', $env('SALES_PHONE', '+234 800 000 0000'));
 define('SALES_EMAIL', $env('SALES_EMAIL', 'sales@solapsignature.com'));   // receives lead notifications
 define('MAIL_FROM', $env('MAIL_FROM', 'no-reply@solapsignature.com'));    // must be a mailbox on your domain
 
+// ---------------------------------------------------------------- Social profiles (used in structured data)
+// Full URLs, e.g. 'https://www.instagram.com/yourhandle'. Leave empty to omit.
+define('SOCIAL_LINKS', array_values(array_filter([
+    $env('INSTAGRAM_URL', ''),
+    $env('FACEBOOK_URL', ''),
+    $env('X_URL', ''),
+    $env('LINKEDIN_URL', ''),
+    $env('YOUTUBE_URL', ''),
+    $env('TIKTOK_URL', ''),
+])));
+
 // ---------------------------------------------------------------- Currency (default; editable in /admin)
 define('USD_RATE', (float) $env('USD_RATE', 1500));  // ₦ per 1 US$
 define('GBP_RATE', (float) $env('GBP_RATE', 1950));  // ₦ per £1

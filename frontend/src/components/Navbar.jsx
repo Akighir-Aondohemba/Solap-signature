@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CURRENCIES, formatNGN, useCurrency } from '../utils/currency.js';
 import { useSettings } from '../utils/api.js';
 import { assetUrl } from '../data/site.js';
+import { SocialLinks } from './SocialIcons.jsx';
 import { useInspection } from './InspectionModal.jsx';
 
 const LINKS = [
@@ -126,6 +127,7 @@ export default function Navbar() {
                 </NavLink>
               </li>
             ))}
+            <li className="px-3 pt-4"><SocialLinks /></li>
           </ul>
         </div>
       ) : null}

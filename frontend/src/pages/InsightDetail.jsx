@@ -8,6 +8,7 @@ import { SITE, absoluteUrl, assetUrl } from '../data/site.js';
 import { getInsight, useApiData, useInitialData } from '../utils/api.js';
 import { trackEvent } from '../utils/tracking.js';
 import NotFound from './NotFound.jsx';
+import { ShareButtons } from '../components/SocialIcons.jsx';
 
 export default function InsightDetail() {
   const { slug } = useParams();
@@ -122,6 +123,8 @@ function InsightDetailView({ slug }) {
               <div className="max-w-sm"><PropertyCard property={related} /></div>
             </section>
           ) : null}
+
+          <ShareButtons url={absoluteUrl(path)} title={a.title} className="mt-10" />
 
           <p className="mt-12 rounded-xl bg-cream-dark/60 p-4 text-xs text-ink/60">
             This guide is general information, not legal or financial advice. Instruct your own lawyer before buying any property.

@@ -115,5 +115,8 @@ export const AREAS = [
   },
 ];
 
+/** Sample area photo (labelled); replace /images/placeholders/area-<slug>.svg or set `image` per area. */
+export const areaImage = (area) => area.image || `/images/placeholders/area-${area.slug}.svg`;
+
 export const areaSlug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const findArea = (slug) => AREAS.find((a) => a.slug === slug);

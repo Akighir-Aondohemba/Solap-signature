@@ -107,6 +107,8 @@ Pick one of the two hosting routes. Both are ready.
 | `SHEETS_WEBHOOK` | Google Apps Script URL: every enquiry becomes a row in a Google Sheet. Setup steps are in `tools/google-sheets-leads.gs`. |
 | `BOOKING_URL` | Calendly / Cal.com link; adds "Pick a video-inspection slot" buttons. |
 | `ALLOW_INDEXING` | `true` once the listings are real: removes the preview banner and lets Google index the site. |
+| `INSTAGRAM_URL`, `FACEBOOK_URL`, `X_URL`, `LINKEDIN_URL`, `YOUTUBE_URL`, `TIKTOK_URL` | Full links to your social profiles (footer, About page, mobile menu, structured data). |
+| `SHOW_SAMPLES` | Optional `true`/`false` to force sample team, testimonials and placeholder social links on or off. |
 | `GA_ID`, `META_PIXEL_ID` | Google Analytics 4 and Meta Pixel IDs. |
 
 Without `WEB3FORMS_KEY` or `SHEETS_WEBHOOK`, enquiries are handed to WhatsApp with the details pre-filled, so they only arrive if the visitor taps *Send*. Set at least one of the two.
@@ -123,6 +125,24 @@ Without `WEB3FORMS_KEY` or `SHEETS_WEBHOOK`, enquiries are handed to WhatsApp wi
 - **Calculators:** investment projection (ROI) and "What can I afford?" (instalment plan or mortgage).
 - **Testimonials and team:** add real ones to `TESTIMONIALS` and `TEAM` in `frontend/src/data/site.js`; the sections stay hidden while empty. Only publish testimonials you have permission to use.
 - **Recently viewed**, floating WhatsApp button on desktop, sticky contact bar on mobile.
+
+## Sample images and placeholders
+
+Every image slot has a labelled sample in `frontend/public/images/placeholders/` (each says what belongs there, e.g. "Kitchen", "Floor plan", "Survey plan"):
+
+| Where | Sample | Replace with |
+|---|---|---|
+| Property galleries | exterior, living room, kitchen, bedroom, bathroom, pool, floor plan; plot, estate layout, entrance for land | Real photos: upload in */admin* (cPanel) or set paths in `seed.js` (GitHub Pages) |
+| Verification pack | `document.svg` redacted preview | Real **redacted** scans |
+| Construction milestones | foundation, structure, roofing, finishing | Dated site photos |
+| Articles | one image per guide | Article featured images |
+| Area guides | `area-<district>.svg` | A photo of each district (same file name, or `image` in `areas.js`) |
+| Team, testimonials | `avatar.svg` with "Sample" badges | Real people, in `TEAM` / `TESTIMONIALS` in `site.js` |
+| About page office | `office.svg` | `SITE.officePhoto` in `site.js` |
+| Video tour | "Video tour coming soon" panel | A YouTube/Vimeo link in the property's *Video tour URL* |
+| Social links | `…/your-handle` | Real profile URLs (repository variables or `SITE.social`) |
+
+Sample team members, testimonials, placeholder social links and the video placeholder appear only on the preview site. On a live site (`ALLOW_INDEXING=true`, or any cPanel build) they are hidden automatically until replaced, so a placeholder never goes public.
 
 ## GitHub Pages edition (static preview)
 
@@ -185,7 +205,8 @@ Article and property descriptions accept HTML from the admin panel and are rende
 All content shipped in this repository is **sample content**. Before going live:
 
 - [ ] Replace every sample property, price, payment plan, milestone and landmark in `/admin` with real, verified data. Delete the ones that don't exist.
-- [ ] Upload real photos. Placeholder images are marked "Sample image".
+- [ ] Upload real photos. Placeholder images are marked "Sample image" (see *Sample images and placeholders*).
+- [ ] Replace the sample team and testimonials in `frontend/src/data/site.js`, and set your social profile links.
 - [ ] Set the real phone, WhatsApp number and sales email (*Site settings* on cPanel, repository variables on GitHub Pages), and the office addresses, RC number and social links in `frontend/src/data/site.js`.
 - [ ] Make sure enquiries reach you: Web3Forms key or Google Sheet on GitHub Pages; `MAIL_FROM`/`SALES_EMAIL` on cPanel. Send a test enquiry from each form.
 - [ ] Set current exchange rates (₦ per $, £, €, C$).

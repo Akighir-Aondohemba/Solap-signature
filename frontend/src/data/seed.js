@@ -36,12 +36,18 @@ const plans = (price, { outrightDiscount = 0.05, twelve = 0.3, twentyFour = 0.4 
 ];
 
 /** Verification pack shown on each listing. Add a url (redacted scan) in /admin when ready. */
+const DOC_PREVIEW = '/images/placeholders/document.svg'; // sample: replace with real redacted scans in /admin
 const docs = (title, extra = []) => [
-  { name: title, status: 'Available for inspection', url: '' },
-  { name: 'Registered survey plan', status: 'Available for inspection', url: '' },
+  { name: title, status: 'Available for inspection', url: DOC_PREVIEW },
+  { name: 'Registered survey plan', status: 'Available for inspection', url: DOC_PREVIEW },
   ...extra,
 ];
-const BUILD_DOCS = [{ name: 'Approved building plan', status: 'Available for inspection', url: '' }];
+const BUILD_DOCS = [{ name: 'Approved building plan', status: 'Available for inspection', url: DOC_PREVIEW }];
+
+// Sample galleries: every slot is labelled so it is clear which real photo goes where.
+const P = (n) => `/images/placeholders/${n}.svg`;
+const HOME_GALLERY = (front, extra = []) => [P(front), P('interior'), P('kitchen'), P('bedroom'), P('bathroom'), ...extra, P('floorplan')];
+const LAND_GALLERY = [P('land'), P('aerial'), P('gate')];
 
 export const SEED_PROPERTIES = [
   {
@@ -84,7 +90,7 @@ export const SEED_PROPERTIES = [
     latitude: 9.0882,
     longitude: 7.4934,
     featured_image: '/images/placeholders/villa.svg',
-    gallery: ['/images/placeholders/villa.svg', '/images/placeholders/interior.svg'],
+    gallery: HOME_GALLERY('villa', [P('pool')]),
     brochure_url: '',
     video_url: '',
     appreciation_pct: 10,
@@ -128,7 +134,7 @@ export const SEED_PROPERTIES = [
     latitude: 9.0255,
     longitude: 7.516,
     featured_image: '/images/placeholders/terrace.svg',
-    gallery: ['/images/placeholders/terrace.svg', '/images/placeholders/construction.svg'],
+    gallery: HOME_GALLERY('terrace'),
     brochure_url: '',
     video_url: '',
     appreciation_pct: 15,
@@ -171,7 +177,7 @@ export const SEED_PROPERTIES = [
     latitude: 9.118,
     longitude: 7.456,
     featured_image: '/images/placeholders/semi-detached.svg',
-    gallery: ['/images/placeholders/semi-detached.svg'],
+    gallery: HOME_GALLERY('semi-detached'),
     brochure_url: '',
     video_url: '',
     appreciation_pct: 18,
@@ -213,7 +219,7 @@ export const SEED_PROPERTIES = [
     latitude: 8.986,
     longitude: 7.45,
     featured_image: '/images/placeholders/terrace.svg',
-    gallery: ['/images/placeholders/terrace.svg', '/images/placeholders/construction.svg'],
+    gallery: HOME_GALLERY('terrace'),
     brochure_url: '',
     video_url: '',
     appreciation_pct: 14,
@@ -254,7 +260,7 @@ export const SEED_PROPERTIES = [
     latitude: 8.98,
     longitude: 7.431,
     featured_image: '/images/placeholders/land.svg',
-    gallery: ['/images/placeholders/land.svg'],
+    gallery: LAND_GALLERY,
     brochure_url: '',
     video_url: '',
     appreciation_pct: 20,
@@ -294,7 +300,7 @@ export const SEED_PROPERTIES = [
     latitude: 8.975,
     longitude: 7.37,
     featured_image: '/images/placeholders/terrace.svg',
-    gallery: ['/images/placeholders/terrace.svg'],
+    gallery: HOME_GALLERY('terrace'),
     brochure_url: '',
     video_url: '',
     appreciation_pct: 12,
@@ -333,7 +339,7 @@ export const SEED_PROPERTIES = [
     latitude: 8.978,
     longitude: 7.5,
     featured_image: '/images/placeholders/terrace.svg',
-    gallery: ['/images/placeholders/terrace.svg'],
+    gallery: HOME_GALLERY('terrace'),
     brochure_url: '',
     video_url: '',
     appreciation_pct: 13,
@@ -372,7 +378,7 @@ export const SEED_PROPERTIES = [
     latitude: 8.879,
     longitude: 7.227,
     featured_image: '/images/placeholders/land.svg',
-    gallery: ['/images/placeholders/land.svg'],
+    gallery: LAND_GALLERY,
     brochure_url: '',
     video_url: '',
     appreciation_pct: 15,
@@ -413,7 +419,7 @@ export const SEED_PROPERTIES = [
     latitude: 6.4474,
     longitude: 3.4725,
     featured_image: '/images/placeholders/apartment.svg',
-    gallery: ['/images/placeholders/apartment.svg', '/images/placeholders/interior.svg'],
+    gallery: HOME_GALLERY('apartment', [P('pool')]),
     brochure_url: '',
     video_url: '',
     appreciation_pct: 12,
@@ -453,7 +459,7 @@ export const SEED_PROPERTIES = [
     latitude: 6.452,
     longitude: 3.435,
     featured_image: '/images/placeholders/apartment.svg',
-    gallery: ['/images/placeholders/apartment.svg', '/images/placeholders/interior.svg'],
+    gallery: HOME_GALLERY('apartment', [P('pool')]),
     brochure_url: '',
     video_url: '',
     appreciation_pct: 10,
@@ -492,7 +498,7 @@ export const SEED_PROPERTIES = [
     latitude: 6.584,
     longitude: 3.983,
     featured_image: '/images/placeholders/land.svg',
-    gallery: ['/images/placeholders/land.svg'],
+    gallery: LAND_GALLERY,
     brochure_url: '',
     video_url: '',
     appreciation_pct: 20,
@@ -507,15 +513,15 @@ export const SEED_PROPERTIES = [
 ];
 
 export const SEED_MILESTONES = [
-  { id: 1, property_id: 2, title: 'Site clearing & setting out', description: 'Site cleared, survey beacons confirmed and building lines set out.', milestone_date: '2026-02-14', progress_pct: 5, image_url: '/images/placeholders/construction.svg' },
-  { id: 2, property_id: 2, title: 'Foundations completed', description: 'Foundations and German floor completed for all 14 units.', milestone_date: '2026-05-20', progress_pct: 25, image_url: '/images/placeholders/construction.svg' },
-  { id: 3, property_id: 2, title: 'Ground floor walls & first-floor slab', description: 'Blockwork to lintel level and first-floor slab cast on blocks A and B.', milestone_date: '2026-09-02', progress_pct: 45, image_url: '/images/placeholders/construction.svg' },
-  { id: 4, property_id: 2, title: 'Roofing in progress', description: 'Roof trusses installed on block A; block B in progress.', milestone_date: '2026-11-25', progress_pct: 60, image_url: '/images/placeholders/construction.svg' },
-  { id: 5, property_id: 4, title: 'Foundations completed', description: 'Foundations completed across the courtyard cluster.', milestone_date: '2026-06-10', progress_pct: 20, image_url: '/images/placeholders/construction.svg' },
-  { id: 6, property_id: 4, title: 'Blockwork to roof level', description: 'Blockwork completed to roof level on units 1–6.', milestone_date: '2026-10-28', progress_pct: 50, image_url: '/images/placeholders/construction.svg' },
-  { id: 7, property_id: 9, title: 'Piling completed', description: 'Piling and pile caps completed.', milestone_date: '2026-04-15', progress_pct: 15, image_url: '/images/placeholders/construction.svg' },
-  { id: 8, property_id: 9, title: 'Third-floor slab cast', description: 'Structural frame up to third-floor slab.', milestone_date: '2026-11-20', progress_pct: 40, image_url: '/images/placeholders/construction.svg' },
-  { id: 9, property_id: 7, title: 'Foundations completed', description: 'Foundations completed for all units.', milestone_date: '2026-08-12', progress_pct: 20, image_url: '/images/placeholders/construction.svg' },
+  { id: 1, property_id: 2, title: 'Site clearing & setting out', description: 'Site cleared, survey beacons confirmed and building lines set out.', milestone_date: '2026-02-14', progress_pct: 5, image_url: '/images/placeholders/foundation.svg' },
+  { id: 2, property_id: 2, title: 'Foundations completed', description: 'Foundations and German floor completed for all 14 units.', milestone_date: '2026-05-20', progress_pct: 25, image_url: '/images/placeholders/foundation.svg' },
+  { id: 3, property_id: 2, title: 'Ground floor walls & first-floor slab', description: 'Blockwork to lintel level and first-floor slab cast on blocks A and B.', milestone_date: '2026-09-02', progress_pct: 45, image_url: '/images/placeholders/structure.svg' },
+  { id: 4, property_id: 2, title: 'Roofing in progress', description: 'Roof trusses installed on block A; block B in progress.', milestone_date: '2026-11-25', progress_pct: 60, image_url: '/images/placeholders/roofing.svg' },
+  { id: 5, property_id: 4, title: 'Foundations completed', description: 'Foundations completed across the courtyard cluster.', milestone_date: '2026-06-10', progress_pct: 20, image_url: '/images/placeholders/foundation.svg' },
+  { id: 6, property_id: 4, title: 'Blockwork to roof level', description: 'Blockwork completed to roof level on units 1–6.', milestone_date: '2026-10-28', progress_pct: 50, image_url: '/images/placeholders/roofing.svg' },
+  { id: 7, property_id: 9, title: 'Piling completed', description: 'Piling and pile caps completed.', milestone_date: '2026-04-15', progress_pct: 15, image_url: '/images/placeholders/foundation.svg' },
+  { id: 8, property_id: 9, title: 'Third-floor slab cast', description: 'Structural frame up to third-floor slab.', milestone_date: '2026-11-20', progress_pct: 40, image_url: '/images/placeholders/structure.svg' },
+  { id: 9, property_id: 7, title: 'Foundations completed', description: 'Foundations completed for all units.', milestone_date: '2026-08-12', progress_pct: 20, image_url: '/images/placeholders/foundation.svg' },
 ];
 
 export const SEED_INSIGHTS = [
@@ -530,7 +536,7 @@ export const SEED_INSIGHTS = [
     meta_title: "C of O vs R of O vs Governor's Consent Explained | Solap Signature",
     meta_description:
       "Understand C of O, R of O and Governor's Consent before buying property in Abuja or Lagos, and the searches to run before you pay.",
-    featured_image: '/images/placeholders/article.svg',
+    featured_image: '/images/placeholders/article-titles.svg',
     author: 'Solap Signature Research Desk',
     related_property_id: 2,
     published_at: '2026-11-02 09:00:00',
@@ -558,7 +564,7 @@ export const SEED_INSIGHTS = [
     meta_title: 'How to Buy Property in Nigeria from Abroad Safely | Diaspora Guide',
     meta_description:
       'A step-by-step guide for Nigerians abroad: virtual inspections, title verification, safe payments and construction monitoring.',
-    featured_image: '/images/placeholders/article.svg',
+    featured_image: '/images/placeholders/article-diaspora.svg',
     author: 'Solap Signature Research Desk',
     related_property_id: 9,
     published_at: '2026-10-20 09:00:00',
@@ -580,7 +586,7 @@ export const SEED_INSIGHTS = [
     keywords: 'Maitama property, Guzape property, Katampe Extension, best area to buy property in Abuja',
     meta_title: 'Maitama vs Guzape vs Katampe Extension: Best Area to Buy in Abuja',
     meta_description: 'Compare Maitama, Guzape and Katampe Extension on lifestyle, access, price and growth to choose where to buy in Abuja.',
-    featured_image: '/images/placeholders/article.svg',
+    featured_image: '/images/placeholders/article-areas.svg',
     author: 'Solap Signature Research Desk',
     related_property_id: 3,
     published_at: '2026-09-15 09:00:00',
@@ -601,7 +607,7 @@ export const SEED_INSIGHTS = [
     keywords: 'off-plan property Nigeria, payment plan Abuja, buy house in instalments Lagos',
     meta_title: 'Off-Plan Payment Plans in Nigeria Explained | Solap Signature',
     meta_description: 'Learn how off-plan payment plans work in Nigeria, what a fair deposit looks like and the contract clauses that protect you.',
-    featured_image: '/images/placeholders/article.svg',
+    featured_image: '/images/placeholders/article-payment.svg',
     author: 'Solap Signature Research Desk',
     related_property_id: 6,
     published_at: '2026-08-28 09:00:00',
@@ -621,7 +627,7 @@ export const SEED_INSIGHTS = [
     keywords: 'cost of buying property Nigeria, legal fees property Abuja, Governor\'s Consent fees, agency fees Lagos',
     meta_title: 'Costs of Buying Property in Nigeria: Fees to Budget For',
     meta_description: 'Legal fees, agency fees, survey, registration and consent charges: what to budget for on top of the price when buying property in Nigeria.',
-    featured_image: '/images/placeholders/article.svg',
+    featured_image: '/images/placeholders/article-costs.svg',
     author: 'Solap Signature Research Desk',
     related_property_id: 7,
     published_at: '2026-12-01 09:00:00',
@@ -644,7 +650,7 @@ export const SEED_INSIGHTS = [
     keywords: 'Lekki Phase 1 property, Ikoyi property, best area to invest in Lagos, short let Lekki',
     meta_title: 'Lekki Phase 1 vs Ikoyi: Best Area to Invest in Lagos',
     meta_description: 'Compare Lekki Phase 1 and Ikoyi on price, rental demand, lifestyle and long-term value before you invest in Lagos property.',
-    featured_image: '/images/placeholders/article.svg',
+    featured_image: '/images/placeholders/article-lagos.svg',
     author: 'Solap Signature Research Desk',
     related_property_id: 9,
     published_at: '2026-11-24 09:00:00',

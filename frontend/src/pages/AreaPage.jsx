@@ -3,8 +3,8 @@ import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
 import PropertyCard from '../components/PropertyCard.jsx';
 import AlertSignup from '../components/AlertSignup.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
-import { AREAS, findArea } from '../data/areas.js';
-import { absoluteUrl } from '../data/site.js';
+import { AREAS, areaImage, findArea } from '../data/areas.js';
+import { absoluteUrl, assetUrl } from '../data/site.js';
 import { getInsights, getProperties, useApiData, useInitialData } from '../utils/api.js';
 import NotFound from './NotFound.jsx';
 
@@ -27,6 +27,7 @@ export default function AreaPage() {
   return (
     <>
       <SeoHead
+        image={areaImage(area)}
         title={`Property for Sale in ${area.name}, ${area.city}: Homes, Land & Area Guide`}
         description={`${area.summary} See verified homes and land for sale in ${area.name} with title documents and payment plans.`}
         path={path}
@@ -50,8 +51,10 @@ export default function AreaPage() {
         ]}
       />
 
-      <section className="bg-ink text-white">
-        <div className="container-site py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-ink text-white">
+        <img src={assetUrl(areaImage(area))} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-transparent" aria-hidden="true" />
+        <div className="container-site relative py-14 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-white/60">
             <Link to="/" className="hover:text-white">Home</Link> / <Link to="/areas" className="hover:text-white">Areas</Link> / <span className="text-white">{area.name}</span>
           </nav>

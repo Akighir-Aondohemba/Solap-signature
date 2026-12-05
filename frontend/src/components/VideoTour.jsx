@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { trackEvent } from '../utils/tracking.js';
+import { SHOW_SAMPLES, assetUrl } from '../data/site.js';
 
 function parseVideo(url) {
   if (!url) return null;
@@ -25,7 +26,18 @@ function parseVideo(url) {
 export default function VideoTour({ url, title }) {
   const [playing, setPlaying] = useState(false);
   const video = parseVideo(url);
-  if (!video) return null;
+  if (!video) {
+    if (!SHOW_SAMPLES) return null;
+    // Preview only: shows where the video tour will appear once a YouTube/Vimeo link is added.
+    return (
+      <section aria-labelledby="video-heading" className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
+        <p className="eyebrow">Video tour</p>
+        <h2 id="video-heading" className="mt-1 font-serif text-2xl font-semibold">Walk through {title}</h2>
+        <img src={assetUrl('/images/placeholders/video-tour.svg')} alt="Video tour coming soon (sample)" loading="lazy"
+          className="mt-5 aspect-video w-full rounded-xl object-cover" />
+      </section>
+    );
+  }
 
   if (video.kind === 'link') {
     return (

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
-import { AREAS } from '../data/areas.js';
+import { AREAS, areaImage } from '../data/areas.js';
+import { assetUrl } from '../data/site.js';
 import { getProperties, useApiData, useInitialData } from '../utils/api.js';
 
 export default function AreasIndex() {
@@ -30,7 +31,9 @@ export default function AreasIndex() {
             <h2 id={`city-${city}`} className="section-title">{city}</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {AREAS.filter((a) => a.city === city).map((a) => (
-                <article key={a.slug} className="relative rounded-2xl bg-white p-6 shadow-card transition hover:-translate-y-1">
+                <article key={a.slug} className="relative overflow-hidden rounded-2xl bg-white shadow-card transition hover:-translate-y-1">
+                  <img src={assetUrl(areaImage(a))} alt="" width="600" height="400" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                  <div className="p-6">
                   <h3 className="font-serif text-xl font-semibold">
                     <Link to={`/areas/${a.slug}`} className="after:absolute after:inset-0 after:content-['']">{a.name}</Link>
                   </h3>
@@ -38,6 +41,7 @@ export default function AreasIndex() {
                   <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-gold-dark">
                     {count(a.name) ? `${count(a.name)} ${count(a.name) === 1 ? 'property' : 'properties'} available` : 'Area guide'}
                   </p>
+                  </div>
                 </article>
               ))}
             </div>
