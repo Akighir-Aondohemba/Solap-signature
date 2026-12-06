@@ -9,6 +9,7 @@ import { getInsight, useApiData, useInitialData } from '../utils/api.js';
 import { trackEvent } from '../utils/tracking.js';
 import NotFound from './NotFound.jsx';
 import { ShareButtons } from '../components/SocialIcons.jsx';
+import IllustrativeTag from '../components/IllustrativeTag.jsx';
 
 export default function InsightDetail() {
   const { slug } = useParams();
@@ -111,7 +112,10 @@ function InsightDetailView({ slug }) {
 
         <div className="container-site max-w-3xl">
           {a.featured_image ? (
-            <img src={assetUrl(a.featured_image)} alt={a.title} width="1200" height="675" className="mt-10 aspect-video w-full rounded-2xl object-cover" />
+            <div className="relative mt-10">
+              <img src={assetUrl(a.featured_image)} alt={a.title} width="1200" height="675" className="aspect-video w-full rounded-2xl object-cover" />
+              <IllustrativeTag src={a.featured_image} className="bottom-3 left-3" />
+            </div>
           ) : null}
           <div className="prose-article mt-10" dangerouslySetInnerHTML={{ __html: firstHalf }} />
           {inlineCta}

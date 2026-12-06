@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { STATUS_LABELS, assetUrl } from '../data/site.js';
 import { formatNumber, useCurrency } from '../utils/currency.js';
 import { useShortlist } from '../utils/compare.js';
+import IllustrativeTag from './IllustrativeTag.jsx';
 
 const STATUS_STYLES = {
   'off-plan': 'bg-gold text-ink',
@@ -29,6 +30,7 @@ export default function PropertyCard({ property: p, priority = false }) {
           decoding="async"
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
+        <IllustrativeTag src={p.featured_image} />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           <span className={`badge ${STATUS_STYLES[p.status] || 'bg-white text-ink'}`}>{STATUS_LABELS[p.status] || p.status}</span>
           {hasPlan && p.status !== 'sold-out' ? <span className="badge bg-white/95 text-ink">Payment plan</span> : null}

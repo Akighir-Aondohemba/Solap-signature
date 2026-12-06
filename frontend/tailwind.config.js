@@ -1,13 +1,18 @@
 /** @type {import('tailwindcss').Config} */
-// Brand palette from the Solap Group logo: black, orange (#F85200) and green (#005200).
-// Token names are kept from the first theme: `ink` = black scale, `gold` = brand orange, `leaf` = brand green.
+// Brand palette from the Solap Group logo, balanced ~60% black/white, ~30% green, ~10% orange.
+//   ink    = black scale (base)
+//   gold   = brand GREEN for links, labels, badges, highlights (token name kept from the first theme)
+//            DEFAULT/light are bright greens for dark backgrounds; dark is the logo green for light backgrounds
+//   leaf   = logo green (#005200)
+//   accent = brand ORANGE (#F85200), reserved for main action buttons (.btn-gold / .btn-accent)
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
         ink: { DEFAULT: '#111111', 900: '#050505', 800: '#1A1A1A', 700: '#262626', 600: '#3A3A3A' },
-        gold: { DEFAULT: '#F85200', light: '#FF8A4C', dark: '#C24000' },
+        gold: { DEFAULT: '#5DBB63', light: '#8ED492', dark: '#005200' },
+        accent: { DEFAULT: '#F85200', light: '#FF7A33', dark: '#C24000' },
         leaf: { DEFAULT: '#005200', light: '#1E8C1E', dark: '#003A00' },
         cream: { DEFAULT: '#F7F7F3', dark: '#EAEAE2' },
       },

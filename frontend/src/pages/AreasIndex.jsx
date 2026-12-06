@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
 import { AREAS, areaImage } from '../data/areas.js';
 import { assetUrl } from '../data/site.js';
+import IllustrativeTag from '../components/IllustrativeTag.jsx';
 import { getProperties, useApiData, useInitialData } from '../utils/api.js';
 
 export default function AreasIndex() {
@@ -32,7 +33,10 @@ export default function AreasIndex() {
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {AREAS.filter((a) => a.city === city).map((a) => (
                 <article key={a.slug} className="relative overflow-hidden rounded-2xl bg-white shadow-card transition hover:-translate-y-1">
-                  <img src={assetUrl(areaImage(a))} alt="" width="600" height="400" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                  <div className="relative">
+                    <img src={assetUrl(areaImage(a))} alt="" width="600" height="400" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                    <IllustrativeTag src={areaImage(a)} />
+                  </div>
                   <div className="p-6">
                   <h3 className="font-serif text-xl font-semibold">
                     <Link to={`/areas/${a.slug}`} className="after:absolute after:inset-0 after:content-['']">{a.name}</Link>

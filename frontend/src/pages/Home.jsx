@@ -12,6 +12,7 @@ import RecentlyViewed from '../components/RecentlyViewed.jsx';
 import AffordabilityCalculator from '../components/AffordabilityCalculator.jsx';
 import AlertSignup from '../components/AlertSignup.jsx';
 import { AREAS } from '../data/areas.js';
+import IllustrativeTag from '../components/IllustrativeTag.jsx';
 
 export const HOME_FAQS = [
   {
@@ -97,9 +98,10 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink text-white">
-        <div className="absolute inset-0 opacity-30" aria-hidden="true">
-          <img src={assetUrl('/images/placeholders/hero.svg')} alt="" className="h-full w-full object-cover" fetchpriority="high" />
+        <div className="absolute inset-0 opacity-40" aria-hidden="true">
+          <img src={assetUrl('/images/stock/exterior-detached.jpg')} alt="" className="h-full w-full object-cover" fetchpriority="high" />
         </div>
+        <IllustrativeTag src="/images/stock/exterior-detached.jpg" className="bottom-3 left-3" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" aria-hidden="true" />
         <div className="container-site relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-28">
           <div>
@@ -216,7 +218,7 @@ export default function Home() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PILLARS.map(([title, text, icon]) => (
               <div key={title} className="rounded-2xl border border-ink/10 p-6">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C24000" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#005200" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={icon} />
                 </svg>
                 <h3 className="mt-4 text-lg font-semibold">{title}</h3>
@@ -235,7 +237,7 @@ export default function Home() {
           <ol className="mt-10 grid gap-4 md:grid-cols-5">
             {STEPS.map(([title, text], i) => (
               <li key={title} className="rounded-2xl bg-white p-5 shadow-card">
-                <span className="font-serif text-3xl font-semibold text-gold">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-serif text-3xl font-semibold text-gold-dark">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="mt-2 font-semibold">{title}</h3>
                 <p className="mt-1 text-sm text-ink/70">{text}</p>
               </li>

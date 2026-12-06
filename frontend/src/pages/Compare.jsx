@@ -7,6 +7,7 @@ import { getProperties, useApiData, useInitialData } from '../utils/api.js';
 import { MAX_COMPARE, useShortlist } from '../utils/compare.js';
 import { formatNumber, useCurrency } from '../utils/currency.js';
 import { formatDate } from '../components/MilestoneTracker.jsx';
+import IllustrativeTag from '../components/IllustrativeTag.jsx';
 
 export default function Compare() {
   const initial = useInitialData();
@@ -75,7 +76,10 @@ export default function Compare() {
                   <th className="w-44 p-4" scope="col"><span className="sr-only">Feature</span></th>
                   {items.map((p) => (
                     <th key={p.id} scope="col" className="p-4 align-top">
-                      <img src={assetUrl(p.featured_image)} alt="" className="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy" />
+                      <div className="relative">
+                        <img src={assetUrl(p.featured_image)} alt="" className="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy" />
+                        <IllustrativeTag src={p.featured_image} />
+                      </div>
                       <Link to={`/properties/${p.slug}`} className="mt-3 block font-serif text-lg font-semibold hover:text-gold-dark">{p.title}</Link>
                       {!fromLink.length ? (
                         <button type="button" onClick={() => toggleCompare(p.slug)} className="mt-1 text-xs font-normal text-ink/60 underline">Remove</button>

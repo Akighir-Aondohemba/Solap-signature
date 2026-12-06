@@ -4,6 +4,7 @@ import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
 import { formatDate } from '../components/MilestoneTracker.jsx';
 import { absoluteUrl, assetUrl } from '../data/site.js';
 import { getInsights, useApiData, useInitialData } from '../utils/api.js';
+import IllustrativeTag from '../components/IllustrativeTag.jsx';
 
 export default function InsightsList() {
   const initial = useInitialData();
@@ -82,7 +83,10 @@ export default function InsightsList() {
 
         {lead ? (
           <article className="group relative grid overflow-hidden rounded-3xl bg-white shadow-card md:grid-cols-2">
-            <img src={assetUrl(lead.featured_image || '/images/placeholders/article.svg')} alt="" className="aspect-[16/10] h-full w-full object-cover" width="800" height="500" />
+            <div className="relative">
+              <img src={assetUrl(lead.featured_image || '/images/placeholders/article.svg')} alt="" className="aspect-[16/10] h-full w-full object-cover" width="800" height="500" />
+              <IllustrativeTag src={lead.featured_image} />
+            </div>
             <div className="flex flex-col justify-center p-8">
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">{lead.category}</p>
               <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight">
@@ -98,7 +102,10 @@ export default function InsightsList() {
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((a) => (
               <article key={a.id} className="group relative overflow-hidden rounded-2xl bg-white shadow-card">
-                <img src={assetUrl(a.featured_image || '/images/placeholders/article.svg')} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" width="600" height="375" />
+                <div className="relative">
+                  <img src={assetUrl(a.featured_image || '/images/placeholders/article.svg')} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" width="600" height="375" />
+                  <IllustrativeTag src={a.featured_image} />
+                </div>
                 <div className="p-6">
                   <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">{a.category}</p>
                   <h2 className="mt-2 font-serif text-xl font-semibold leading-snug">

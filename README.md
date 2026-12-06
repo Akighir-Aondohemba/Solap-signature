@@ -126,6 +126,18 @@ Without `WEB3FORMS_KEY` or `SHEETS_WEBHOOK`, enquiries are handed to WhatsApp wi
 - **Testimonials and team:** add real ones to `TESTIMONIALS` and `TEAM` in `frontend/src/data/site.js`; the sections stay hidden while empty. Only publish testimonials you have permission to use.
 - **Recently viewed**, floating WhatsApp button on desktop, sticky contact bar on mobile.
 
+## Brand colours
+
+From the Solap Group logo, balanced roughly 60% black/white, 30% green, 10% orange (`frontend/tailwind.config.js`):
+
+- **Black / off-white**: backgrounds, text, secondary buttons.
+- **Green** (`#005200` logo green, `#5DBB63` on dark backgrounds): labels, links, badges, highlights, progress bars.
+- **Orange** (`#F85200`): main action buttons only (Book inspection, Browse properties, Subscribe). Use the `btn-gold` / `btn-accent` class for these and nothing else.
+
+## Illustrative photos
+
+`frontend/public/images/stock/` holds 21 **public-domain / CC0** photos from Wikimedia Commons (houses, interiors, land, construction stages, Abuja and Lagos), listed with their sources in `images/stock/CREDITS.md`. They are used for the sample listings, construction updates, area pages and some guides, and the site tags each one **"Illustrative image"** so buyers never take them for the actual property. The tag disappears automatically when a real photo (any path outside `/images/stock/`) replaces it.
+
 ## Sample images and placeholders
 
 Every image slot has a labelled sample in `frontend/public/images/placeholders/` (each says what belongs there, e.g. "Kitchen", "Floor plan", "Survey plan"):

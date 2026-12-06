@@ -95,7 +95,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <CurrencyToggle />
-          <button type="button" className="btn-primary !py-2.5" onClick={() => openLead({ type: 'inspection' })}>
+          <button type="button" className="btn-gold !py-2.5" onClick={() => openLead({ type: 'inspection' })}>
             Book Inspection
           </button>
         </div>

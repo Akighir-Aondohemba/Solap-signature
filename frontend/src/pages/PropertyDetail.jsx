@@ -238,7 +238,7 @@ function PropertyDetailView({ slug }) {
               ✓ {p.title_document}
             </p>
             <div className="mt-6 space-y-3">
-              <button type="button" className="btn-primary w-full" onClick={() => openLead({ type: 'inspection', property: p })}>
+              <button type="button" className="btn-gold w-full" onClick={() => openLead({ type: 'inspection', property: p })}>
                 Book a free inspection
               </button>
               <a href={whatsappUrl(settings.whatsapp_number, waText)} target="_blank" rel="noopener"

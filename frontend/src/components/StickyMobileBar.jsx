@@ -40,7 +40,7 @@ export default function StickyMobileBar() {
         <button
           type="button"
           onClick={() => openLead({ type: 'inspection' })}
-          className="rounded-xl bg-ink py-2 text-sm font-semibold text-white"
+          className="rounded-xl bg-accent py-2 text-sm font-semibold text-ink"
         >
           Book Inspection
         </button>

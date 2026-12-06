@@ -262,7 +262,7 @@ export default function InspectionModal({ type = 'inspection', property, onClose
               <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">{status.message}</p>
             ) : null}
 
-            <button type="submit" className="btn-primary w-full" disabled={status.state === 'loading'}>
+            <button type="submit" className="btn-gold w-full" disabled={status.state === 'loading'}>
               {status.state === 'loading' ? 'Sending…' : copy.cta}
             </button>
             <p className="text-center text-xs text-ink/60">

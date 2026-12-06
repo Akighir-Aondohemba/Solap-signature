@@ -7,6 +7,7 @@ import { AREAS, areaImage, findArea } from '../data/areas.js';
 import { absoluteUrl, assetUrl } from '../data/site.js';
 import { getInsights, getProperties, useApiData, useInitialData } from '../utils/api.js';
 import NotFound from './NotFound.jsx';
+import IllustrativeTag from '../components/IllustrativeTag.jsx';
 
 export default function AreaPage() {
   const { slug } = useParams();
@@ -52,8 +53,9 @@ export default function AreaPage() {
       />
 
       <section className="relative overflow-hidden bg-ink text-white">
-        <img src={assetUrl(areaImage(area))} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+        <img src={assetUrl(areaImage(area))} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-transparent" aria-hidden="true" />
+        <IllustrativeTag src={areaImage(area)} className="bottom-3 right-3" />
         <div className="container-site relative py-14 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-white/60">
             <Link to="/" className="hover:text-white">Home</Link> / <Link to="/areas" className="hover:text-white">Areas</Link> / <span className="text-white">{area.name}</span>

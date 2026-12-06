@@ -25,7 +25,7 @@ export default function DocumentPack({ property }) {
         {docs.map((d, i) => (
           <li key={`${d.name}-${i}`} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
             <span className="flex items-center gap-3">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C24000" strokeWidth="1.8" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005200" strokeWidth="1.8" aria-hidden="true">
                 <path d="M7 3h7l5 5v13H7zM14 3v5h5" />
               </svg>
               <span>

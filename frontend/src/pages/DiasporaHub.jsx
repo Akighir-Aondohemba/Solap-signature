@@ -99,7 +99,7 @@ export default function DiasporaHub() {
           <ol className="mt-10 grid gap-4 md:grid-cols-5">
             {STEPS.map(([title, text], i) => (
               <li key={title} className="rounded-2xl bg-white p-5 shadow-card">
-                <span className="font-serif text-3xl font-semibold text-gold">{i + 1}</span>
+                <span className="font-serif text-3xl font-semibold text-gold-dark">{i + 1}</span>
                 <h3 className="mt-2 font-semibold">{title}</h3>
                 <p className="mt-1 text-sm text-ink/70">{text}</p>
               </li>

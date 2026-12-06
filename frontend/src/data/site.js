@@ -15,6 +15,9 @@ export const SHOW_SAMPLES = import.meta.env.VITE_SHOW_SAMPLES ? import.meta.env.
 const ENV = import.meta.env;
 
 /** Prefix root-relative asset paths ("/images/x.svg") with the deploy base path (e.g. /Solap-signature). */
+/** True for the illustrative stock photos, which carry an "Illustrative image" tag on the site. */
+export const isStockImage = (src) => typeof src === 'string' && src.includes('/images/stock/');
+
 export const assetUrl = (path) => (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') ? BASE + path : path);
 
 export const SITE = {

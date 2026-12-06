@@ -58,7 +58,7 @@ export default function App({ initialData = {} }) {
             <RouteEffects />
             <div className="flex min-h-screen flex-col">
               {STATIC_MODE && !ALLOW_INDEXING ? (
-                <p className="bg-gold px-4 py-2 text-center text-xs font-medium text-ink">
+                <p className="bg-leaf px-4 py-2 text-center text-xs font-medium text-white">
                   Preview site: listings, prices and progress updates are samples. Enquiries are sent through WhatsApp.
                 </p>
               ) : null}

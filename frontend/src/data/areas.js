@@ -116,7 +116,10 @@ export const AREAS = [
 ];
 
 /** Sample area photo (labelled); replace /images/placeholders/area-<slug>.svg or set `image` per area. */
-export const areaImage = (area) => area.image || `/images/placeholders/area-${area.slug}.svg`;
+// Illustrative city photos until district photography is ready: Abuja City Gate, Lagos skylines.
+const CITY_PHOTO = { Abuja: '/images/stock/city-abuja.jpg', Lagos: '/images/stock/city-lagos.jpg' };
+export const areaImage = (area) =>
+  area.image || (area.slug === 'ikoyi' ? '/images/stock/city-lagos-2.jpg' : CITY_PHOTO[area.city]) || `/images/placeholders/area-${area.slug}.svg`;
 
 export const areaSlug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const findArea = (slug) => AREAS.find((a) => a.slug === slug);

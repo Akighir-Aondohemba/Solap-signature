@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { assetUrl } from '../data/site.js';
+import IllustrativeTag from './IllustrativeTag.jsx';
 
 /** Main image + thumbnails, with a full-screen lightbox (arrow keys, swipe and Esc supported). */
 export default function Gallery({ images, alt, badge }) {
@@ -35,6 +36,7 @@ export default function Gallery({ images, alt, badge }) {
       <button type="button" onClick={() => setOpen(true)} className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-cream-dark"
         aria-label={`Open photo ${active + 1} of ${count} full screen`}>
         <img src={src} alt={alt} width="1200" height="750" className="h-full w-full object-cover" fetchpriority="high" />
+        <IllustrativeTag src={images[active]} className="bottom-4 left-4" />
         {badge ? <span className="badge absolute left-4 top-4 bg-gold text-ink">{badge}</span> : null}
         {count > 1 ? (
           <span className="absolute bottom-4 right-4 rounded-full bg-ink/80 px-3 py-1 text-xs font-semibold text-white">
@@ -71,7 +73,10 @@ export default function Gallery({ images, alt, badge }) {
               </button>
             </div>
             <div className="relative flex flex-1 items-center justify-center px-4 pb-6">
-              <img src={src} alt={`${alt} (photo ${active + 1})`} className="max-h-full max-w-full rounded-lg object-contain" />
+              <span className="relative inline-flex max-h-full">
+                <img src={src} alt={`${alt} (photo ${active + 1})`} className="max-h-full max-w-full rounded-lg object-contain" />
+                <IllustrativeTag src={images[active]} className="bottom-3 left-3" />
+              </span>
               {count > 1 ? (
                 <>
                   <button type="button" onClick={() => go(-1)} className="absolute left-3 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="Previous photo">‹</button>
