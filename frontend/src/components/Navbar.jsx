@@ -18,7 +18,7 @@ export function Logo({ className = 'h-10 sm:h-12' }) {
   return (
     <img
       src={assetUrl('/images/logo-solap.png')}
-      alt="Solap Group Limited"
+      alt="Solap Signature"
       width="299"
       height="96"
       className={`w-auto ${className}`}
@@ -74,7 +74,7 @@ export default function Navbar() {
         Skip to content
       </a>
       <nav className="container-site flex h-16 items-center justify-between gap-4 lg:h-20" aria-label="Main">
-        <Link to="/" aria-label="Solap Group home" className="shrink-0">
+        <Link to="/" aria-label="Solap Signature home" className="shrink-0">
           <Logo />
         </Link>
 

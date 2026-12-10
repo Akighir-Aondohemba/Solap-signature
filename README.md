@@ -137,7 +137,7 @@ Without `WEB3FORMS_KEY` or `SHEETS_WEBHOOK`, enquiries are handed to WhatsApp wi
 
 ## Brand colours
 
-From the Solap Group logo, balanced roughly 60% black/white, 30% green, 10% orange (`frontend/tailwind.config.js`):
+From the Solap Signature logo, balanced roughly 60% black/white, 30% green, 10% orange (`frontend/tailwind.config.js`):
 
 - **Black / off-white**: backgrounds, text, secondary buttons.
 - **Green** (`#005200` logo green, `#5DBB63` on dark backgrounds): labels, links, badges, highlights, progress bars.

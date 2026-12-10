@@ -215,10 +215,10 @@ INSERT INTO `insights` (`id`, `slug`, `title`, `excerpt`, `content`, `category`,
 
 -- Sample group inspection days (manage in /admin → Inspection days).
 INSERT INTO `inspection_days` (`id`, `event_date`, `start_time`, `city`, `meeting_point`, `developments`, `capacity`, `notes`) VALUES
-  (1, '2027-01-09', '10:00', 'Abuja', 'Solap Group office, Abuja (address to be confirmed)', 'Guzape Hills Terraces, Katampe Extension Semi-Detached Homes', 20, 'Transport provided from the meeting point. Allow about 3 hours.'),
+  (1, '2027-01-09', '10:00', 'Abuja', 'Solap Signature office, Abuja (address to be confirmed)', 'Guzape Hills Terraces, Katampe Extension Semi-Detached Homes', 20, 'Transport provided from the meeting point. Allow about 3 hours.'),
   (2, '2027-01-16', '10:00', 'Lagos', 'Lekki Phase 1 site office (address to be confirmed)', 'Lekki Phase 1 Smart Apartments, Ikoyi Signature Penthouse', 15, 'Meet at the site office. Allow about 2 hours.'),
-  (3, '2027-02-06', '10:00', 'Abuja', 'Solap Group office, Abuja (address to be confirmed)', 'Kaura Courtyard Homes, Dakwo Garden Estate Plots, Lugbe Starter Homes', 20, 'Transport provided from the meeting point.'),
-  (4, '2027-03-06', '10:00', 'Abuja', 'Solap Group office, Abuja (address to be confirmed)', 'Maitama Signature Residences, Guzape Hills Terraces', 20, 'Transport provided from the meeting point.');
+  (3, '2027-02-06', '10:00', 'Abuja', 'Solap Signature office, Abuja (address to be confirmed)', 'Kaura Courtyard Homes, Dakwo Garden Estate Plots, Lugbe Starter Homes', 20, 'Transport provided from the meeting point.'),
+  (4, '2027-03-06', '10:00', 'Abuja', 'Solap Signature office, Abuja (address to be confirmed)', 'Maitama Signature Residences, Guzape Hills Terraces', 20, 'Transport provided from the meeting point.');
 
 -- Admin-editable overrides for config.php defaults (USD rate is NGN per 1 USD).
 INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES

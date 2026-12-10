@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Brand palette from the Solap Group logo, balanced ~60% black/white, ~30% green, ~10% orange.
+// Brand palette from the Solap Signature logo, balanced ~60% black/white, ~30% green, ~10% orange.
 //   ink    = black scale (base)
 //   gold   = brand GREEN for links, labels, badges, highlights (token name kept from the first theme)
 //            DEFAULT/light are bright greens for dark backgrounds; dark is the logo green for light backgrounds

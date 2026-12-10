@@ -693,10 +693,10 @@ export const SEED_SETTINGS = {
 
 /** Sample group inspection days ("Inspection Saturdays"). Past dates are hidden automatically. */
 export const SEED_INSPECTION_DAYS = [
-  { id: 1, event_date: '2027-01-09', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Group office, Abuja (address to be confirmed)', developments: 'Guzape Hills Terraces, Katampe Extension Semi-Detached Homes', capacity: 20, notes: 'Transport provided from the meeting point. Allow about 3 hours.' },
+  { id: 1, event_date: '2027-01-09', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, Abuja (address to be confirmed)', developments: 'Guzape Hills Terraces, Katampe Extension Semi-Detached Homes', capacity: 20, notes: 'Transport provided from the meeting point. Allow about 3 hours.' },
   { id: 2, event_date: '2027-01-16', start_time: '10:00', city: 'Lagos', meeting_point: 'Lekki Phase 1 site office (address to be confirmed)', developments: 'Lekki Phase 1 Smart Apartments, Ikoyi Signature Penthouse', capacity: 15, notes: 'Meet at the site office. Allow about 2 hours.' },
-  { id: 3, event_date: '2027-02-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Group office, Abuja (address to be confirmed)', developments: 'Kaura Courtyard Homes, Dakwo Garden Estate Plots, Lugbe Starter Homes', capacity: 20, notes: 'Transport provided from the meeting point.' },
-  { id: 4, event_date: '2027-03-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Group office, Abuja (address to be confirmed)', developments: 'Maitama Signature Residences, Guzape Hills Terraces', capacity: 20, notes: 'Transport provided from the meeting point.' },
+  { id: 3, event_date: '2027-02-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, Abuja (address to be confirmed)', developments: 'Kaura Courtyard Homes, Dakwo Garden Estate Plots, Lugbe Starter Homes', capacity: 20, notes: 'Transport provided from the meeting point.' },
+  { id: 4, event_date: '2027-03-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, Abuja (address to be confirmed)', developments: 'Maitama Signature Residences, Guzape Hills Terraces', capacity: 20, notes: 'Transport provided from the meeting point.' },
 ];
 
 /** Shape used by the pre-renderer and the dev fallback. */

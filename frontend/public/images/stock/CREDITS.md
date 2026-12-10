@@ -1,6 +1,6 @@
 # Stock photo credits
 
-Illustrative photos used while Solap Group's own photography is prepared. All are **public domain or CC0** (no attribution legally required), sourced from Wikimedia Commons. They are shown with an "Illustrative image" tag and must be replaced with real photos of each development before they could be taken as the actual property.
+Illustrative photos used while Solap Signature's own photography is prepared. All are **public domain or CC0** (no attribution legally required), sourced from Wikimedia Commons. They are shown with an "Illustrative image" tag and must be replaced with real photos of each development before they could be taken as the actual property.
 
 | File | Licence | Author | Source |
 |---|---|---|---|

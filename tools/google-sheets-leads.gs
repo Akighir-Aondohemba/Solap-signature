@@ -1,5 +1,5 @@
 /**
- * Solap Group website — save leads to a Google Sheet, confirm to the buyer, remind sales.
+ * Solap Signature website — save leads to a Google Sheet, confirm to the buyer, remind sales.
  * Free, no server needed (used by the GitHub Pages edition).
  *
  * Setup (about 5 minutes):
@@ -17,7 +17,7 @@
  */
 const SALES_EMAIL = '';          // e.g. 'sales@yourdomain.com' — gets a copy of every lead and the daily reminder
 const SEND_CONFIRMATION = true;  // email the buyer "we received your request" when they give an email address
-const COMPANY = 'Solap Group';
+const COMPANY = 'Solap Signature';
 const WHATSAPP = '';             // e.g. '2348031234567' — shown in the confirmation email
 
 const COLUMNS = [
