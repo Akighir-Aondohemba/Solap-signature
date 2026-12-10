@@ -91,7 +91,7 @@ function settings(): array
 
 const PROPERTY_JSON_FIELDS = ['features', 'payment_plans', 'landmarks', 'gallery', 'documents'];
 
-const LEAD_TYPES = ['inspection', 'brochure', 'callback', 'diaspora', 'enquiry', 'documents', 'alerts', 'newsletter'];
+const LEAD_TYPES = ['inspection', 'brochure', 'callback', 'diaspora', 'enquiry', 'documents', 'alerts', 'newsletter', 'quote', 'partner'];
 
 /** Convert a properties row into the API shape (typed numbers, decoded JSON). */
 function present_property(array $row): array
@@ -122,6 +122,27 @@ const PROPERTY_STATUS_LABELS = [
     'ready'              => 'Ready / Completed',
     'sold-out'           => 'Sold Out',
 ];
+
+/** Plain-text email through PHP mail() (cPanel's mailer). Returns false on failure, never throws. */
+function send_mail(string $to, string $subject, string $body, string $replyTo = ''): bool
+{
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
+    $headers = [
+        'From: ' . SITE_NAME . ' <' . MAIL_FROM . '>',
+        'Content-Type: text/plain; charset=UTF-8',
+    ];
+    if ($replyTo !== '' && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+        $headers[] = 'Reply-To: ' . $replyTo;
+    }
+    $subject = '=?UTF-8?B?' . base64_encode(str_replace(["\r", "\n"], ' ', $subject)) . '?=';
+    $ok = @mail($to, $subject, $body, implode("\r\n", $headers));
+    if (!$ok) {
+        error_log("send_mail to $to failed");
+    }
+    return $ok;
+}
 
 function format_naira(int|float $amount): string
 {

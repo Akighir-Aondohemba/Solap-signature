@@ -72,7 +72,7 @@ export function ShareButtons({ url, title, className = '' }) {
   };
   return (
     <div className={className}>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/50">Share</p>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/60">Share</p>
       <div className="flex flex-wrap gap-2">
         {targets.map(([key, label, href]) => (
           <a key={key} href={href} target="_blank" rel="noopener" aria-label={`Share on ${label}`}

@@ -15,6 +15,10 @@ $static = [
     ['/insights', 'weekly', '0.7'],
     ['/about-solap-signature', 'monthly', '0.6'],
     ['/areas', 'monthly', '0.7'],
+    ['/inspection-days', 'weekly', '0.6'],
+    ['/partners', 'monthly', '0.5'],
+    ['/privacy-policy', 'yearly', '0.2'],
+    ['/terms', 'yearly', '0.2'],
 ];
 // District landing pages (pre-rendered by the frontend build from src/data/areas.js).
 foreach (['maitama', 'guzape', 'katampe-extension', 'kaura', 'dakwo', 'lugbe', 'apo', 'kuje', 'lekki-phase-1', 'ikoyi', 'epe'] as $areaSlug) {

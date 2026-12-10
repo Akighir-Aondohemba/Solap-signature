@@ -223,7 +223,7 @@ export default function InspectionModal({ type = 'inspection', property, onClose
               </div>
               <div>
                 <label htmlFor="lead-email" className="label">
-                  Email {type === 'brochure' || type === 'documents' ? '' : <span className="font-normal text-ink/50">(optional)</span>}
+                  Email {type === 'brochure' || type === 'documents' ? '' : <span className="font-normal text-ink/60">(optional)</span>}
                 </label>
                 <input id="lead-email" className="input" type="email" autoComplete="email" required={type === 'brochure' || type === 'documents'}
                   value={form.email} onChange={update('email')} aria-invalid={!!status.errors?.email}
@@ -247,7 +247,7 @@ export default function InspectionModal({ type = 'inspection', property, onClose
             </div>
             <div>
               <label htmlFor="lead-message" className="label">
-                Anything we should know? <span className="font-normal text-ink/50">(optional)</span>
+                Anything we should know? <span className="font-normal text-ink/60">(optional)</span>
               </label>
               <textarea id="lead-message" className="input min-h-[80px]" value={form.message} onChange={update('message')}
                 placeholder="Budget, preferred payment plan, best time to call…" />

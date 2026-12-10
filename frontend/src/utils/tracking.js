@@ -4,9 +4,61 @@
  */
 
 const UTM_KEY = 'solap-utm';
+const REF_KEY = 'solap-ref';
+const REF_DAYS = 90; // a partner's referral is credited for 90 days after the visitor first opens their link
 const GA_ID = import.meta.env.VITE_GA_ID;
 const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID;
 const isBrowser = typeof window !== 'undefined';
+const CONSENT_KEY = 'solap-consent'; // 'granted' | 'denied'
+let analyticsLoaded = false;
+
+/** True when Google Analytics or the Meta Pixel is configured (only then is a cookie banner needed). */
+export const ANALYTICS_CONFIGURED = Boolean(GA_ID || PIXEL_ID);
+
+export function getConsent() {
+  if (!isBrowser) return null;
+  try {
+    return localStorage.getItem(CONSENT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Record the visitor's choice; analytics scripts load only after 'granted'. */
+export function setConsent(granted) {
+  try {
+    localStorage.setItem(CONSENT_KEY, granted ? 'granted' : 'denied');
+  } catch {
+    /* ignore */
+  }
+  if (granted) loadAnalytics();
+}
+
+function loadAnalytics() {
+  if (analyticsLoaded || !isBrowser) return;
+  analyticsLoaded = true;
+  if (GA_ID) {
+    loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`);
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments); // eslint-disable-line prefer-rest-params
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { send_page_view: false, anonymize_ip: true });
+  }
+  if (PIXEL_ID && !window.fbq) {
+    /* Meta Pixel base code (condensed) */
+    const fbq = function () {
+      fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); // eslint-disable-line prefer-rest-params
+    };
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = [];
+    window.fbq = window._fbq = fbq;
+    loadScript('https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', PIXEL_ID);
+  }
+}
 
 function loadScript(src) {
   const s = document.createElement('script');
@@ -19,6 +71,21 @@ function loadScript(src) {
 export function initTracking() {
   if (!isBrowser) return;
   window.dataLayer = window.dataLayer || [];
+
+  // Partner referral (?ref=CODE): first partner wins, kept for REF_DAYS.
+  try {
+    const ref = (new URLSearchParams(window.location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
+    const saved = JSON.parse(localStorage.getItem(REF_KEY) || 'null');
+    const valid = saved && Date.now() - saved.at < REF_DAYS * 864e5;
+    if (ref && !valid) {
+      localStorage.setItem(REF_KEY, JSON.stringify({ code: ref, at: Date.now() }));
+      trackEvent('referral_visit', { referral_code: ref });
+    } else if (!valid && saved) {
+      localStorage.removeItem(REF_KEY);
+    }
+  } catch {
+    /* ignore */
+  }
 
   // First-touch UTM attribution for the session.
   try {
@@ -41,37 +108,26 @@ export function initTracking() {
     /* ignore */
   }
 
-  if (GA_ID) {
-    loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`);
-    window.gtag = function gtag() {
-      window.dataLayer.push(arguments); // eslint-disable-line prefer-rest-params
-    };
-    window.gtag('js', new Date());
-    window.gtag('config', GA_ID, { send_page_view: false });
-  }
-
-  if (PIXEL_ID && !window.fbq) {
-    /* Meta Pixel base code (condensed) */
-    const fbq = function () {
-      fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); // eslint-disable-line prefer-rest-params
-    };
-    fbq.push = fbq;
-    fbq.loaded = true;
-    fbq.version = '2.0';
-    fbq.queue = [];
-    window.fbq = window._fbq = fbq;
-    loadScript('https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', PIXEL_ID);
-  }
+  // Analytics cookies load only with the visitor's consent (Nigeria Data Protection Act 2023).
+  if (getConsent() === 'granted') loadAnalytics();
 }
 
+/** Attribution sent with every lead: first-touch UTM tags plus the partner referral code, if any. */
 export function getUtm() {
   if (!isBrowser) return {};
+  let out = {};
   try {
-    return JSON.parse(sessionStorage.getItem(UTM_KEY) || '{}');
+    out = JSON.parse(sessionStorage.getItem(UTM_KEY) || '{}');
   } catch {
-    return {};
+    /* ignore */
   }
+  try {
+    const ref = JSON.parse(localStorage.getItem(REF_KEY) || 'null');
+    if (ref && Date.now() - ref.at < REF_DAYS * 864e5) out.referral_code = ref.code;
+  } catch {
+    /* ignore */
+  }
+  return out;
 }
 
 export function trackEvent(name, params = {}) {

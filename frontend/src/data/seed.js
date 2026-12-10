@@ -95,6 +95,7 @@ export const SEED_PROPERTIES = [
     gallery: HOME_GALLERY('exterior-detached', 'living', [S('pool')]),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 10,
     rental_yield_pct: 6,
     completion_date: '2025-11-30',
@@ -139,6 +140,7 @@ export const SEED_PROPERTIES = [
     gallery: HOME_GALLERY('exterior-terrace'),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 15,
     rental_yield_pct: 7,
     completion_date: '2027-09-30',
@@ -182,6 +184,7 @@ export const SEED_PROPERTIES = [
     gallery: HOME_GALLERY('exterior-semi'),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 18,
     rental_yield_pct: 6.5,
     completion_date: '2028-03-31',
@@ -224,6 +227,7 @@ export const SEED_PROPERTIES = [
     gallery: HOME_GALLERY('exterior-terrace', 'living-loft'),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 14,
     rental_yield_pct: 7.5,
     completion_date: '2027-06-30',
@@ -265,6 +269,7 @@ export const SEED_PROPERTIES = [
     gallery: LAND_GALLERY(),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 20,
     rental_yield_pct: 0,
     completion_date: null,
@@ -305,6 +310,7 @@ export const SEED_PROPERTIES = [
     gallery: HOME_GALLERY('exterior-bungalow'),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 12,
     rental_yield_pct: 8,
     completion_date: '2028-01-31',
@@ -344,6 +350,7 @@ export const SEED_PROPERTIES = [
     gallery: HOME_GALLERY('exterior-semi', 'living-loft'),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 13,
     rental_yield_pct: 7,
     completion_date: '2027-08-31',
@@ -383,6 +390,7 @@ export const SEED_PROPERTIES = [
     gallery: LAND_GALLERY('land-2', 'land'),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 15,
     rental_yield_pct: 0,
     completion_date: null,
@@ -424,6 +432,7 @@ export const SEED_PROPERTIES = [
     gallery: HOME_GALLERY('exterior-apartment', 'living-loft', [S('pool')]),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 12,
     rental_yield_pct: 8,
     completion_date: '2027-12-31',
@@ -464,6 +473,7 @@ export const SEED_PROPERTIES = [
     gallery: HOME_GALLERY('exterior-tower', 'living', [S('pool')]),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 10,
     rental_yield_pct: 6,
     completion_date: '2028-06-30',
@@ -503,6 +513,7 @@ export const SEED_PROPERTIES = [
     gallery: LAND_GALLERY(),
     brochure_url: '',
     video_url: '',
+    tour_url: '',
     appreciation_pct: 20,
     rental_yield_pct: 0,
     completion_date: null,
@@ -680,10 +691,19 @@ export const SEED_SETTINGS = {
   sales_email: ENV.VITE_SALES_EMAIL || 'sales@solapsignature.com',
 };
 
+/** Sample group inspection days ("Inspection Saturdays"). Past dates are hidden automatically. */
+export const SEED_INSPECTION_DAYS = [
+  { id: 1, event_date: '2027-01-09', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Group office, Abuja (address to be confirmed)', developments: 'Guzape Hills Terraces, Katampe Extension Semi-Detached Homes', capacity: 20, notes: 'Transport provided from the meeting point. Allow about 3 hours.' },
+  { id: 2, event_date: '2027-01-16', start_time: '10:00', city: 'Lagos', meeting_point: 'Lekki Phase 1 site office (address to be confirmed)', developments: 'Lekki Phase 1 Smart Apartments, Ikoyi Signature Penthouse', capacity: 15, notes: 'Meet at the site office. Allow about 2 hours.' },
+  { id: 3, event_date: '2027-02-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Group office, Abuja (address to be confirmed)', developments: 'Kaura Courtyard Homes, Dakwo Garden Estate Plots, Lugbe Starter Homes', capacity: 20, notes: 'Transport provided from the meeting point.' },
+  { id: 4, event_date: '2027-03-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Group office, Abuja (address to be confirmed)', developments: 'Maitama Signature Residences, Guzape Hills Terraces', capacity: 20, notes: 'Transport provided from the meeting point.' },
+];
+
 /** Shape used by the pre-renderer and the dev fallback. */
 export const SEED = {
   properties: SEED_PROPERTIES,
   milestones: SEED_MILESTONES,
   insights: SEED_INSIGHTS,
+  inspectionDays: SEED_INSPECTION_DAYS,
   settings: SEED_SETTINGS,
 };

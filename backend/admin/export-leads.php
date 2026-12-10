@@ -27,7 +27,7 @@ if (in_array($type, LEAD_TYPES, true)) {
 $stmt = db()->prepare(
     'SELECT l.id, l.created_at, l.lead_type, l.status, l.name, l.phone, l.email, l.country,
             p.title AS property, l.preferred_date, l.inspection_mode, l.budget, l.message,
-            l.utm_source, l.utm_medium, l.utm_campaign, l.page_url
+            l.utm_source, l.utm_medium, l.utm_campaign, l.referral_code, l.page_url
        FROM leads l LEFT JOIN properties p ON p.id = l.property_id'
     . ($where ? ' WHERE ' . implode(' AND ', $where) : '')
     . ' ORDER BY l.created_at DESC'
@@ -41,7 +41,7 @@ header('Content-Disposition: attachment; filename="' . $filename . '"');
 $out = fopen('php://output', 'wb');
 fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM so Excel shows ₦ and accents correctly
 fputcsv($out, ['ID', 'Created', 'Type', 'Status', 'Name', 'Phone', 'Email', 'Country', 'Property', 'Preferred date',
-    'Inspection mode', 'Budget', 'Message', 'UTM source', 'UTM medium', 'UTM campaign', 'Page URL'], ',', '"', '\\');
+    'Inspection mode', 'Budget', 'Message', 'UTM source', 'UTM medium', 'UTM campaign', 'Referral code', 'Page URL'], ',', '"', '\\');
 
 // Neutralise spreadsheet formula injection: cells starting with = @ tab CR, or + / - followed by
 // anything other than a plain phone/number (so "+44 7700 900123" stays readable).

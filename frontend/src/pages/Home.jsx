@@ -13,6 +13,7 @@ import AffordabilityCalculator from '../components/AffordabilityCalculator.jsx';
 import AlertSignup from '../components/AlertSignup.jsx';
 import { AREAS } from '../data/areas.js';
 import IllustrativeTag from '../components/IllustrativeTag.jsx';
+import Img from '../components/Img.jsx';
 
 export const HOME_FAQS = [
   {
@@ -94,12 +95,17 @@ export default function Home() {
           },
           faqSchema(HOME_FAQS),
         ]}
-      />
+      >
+        <link rel="preload" as="image" type="image/webp" fetchpriority="high" imageSizes="100vw"
+          imageSrcSet={['480', '720', '960', '1600'].map((w) => `${assetUrl(`/images/stock/exterior-detached-${w}.webp`)} ${w}w`).join(', ')} />
+        {import.meta.env.VITE_GOOGLE_SITE_VERIFICATION ? <meta name="google-site-verification" content={import.meta.env.VITE_GOOGLE_SITE_VERIFICATION} /> : null}
+        {import.meta.env.VITE_BING_SITE_VERIFICATION ? <meta name="msvalidate.01" content={import.meta.env.VITE_BING_SITE_VERIFICATION} /> : null}
+      </SeoHead>
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink text-white">
         <div className="absolute inset-0 opacity-40" aria-hidden="true">
-          <img src={assetUrl('/images/stock/exterior-detached.jpg')} alt="" className="h-full w-full object-cover" fetchpriority="high" />
+          <Img src="/images/stock/exterior-detached.jpg" sizes="100vw" alt="" className="h-full w-full object-cover" fetchpriority="high" />
         </div>
         <IllustrativeTag src="/images/stock/exterior-detached.jpg" className="bottom-3 left-3" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" aria-hidden="true" />
@@ -203,7 +209,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap gap-3">
             {AREAS.map((a) => (
               <Link key={a.slug} to={`/areas/${a.slug}`} className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium transition hover:border-gold hover:bg-gold/10">
-                {a.name} <span className="text-ink/50">· {a.city}</span>
+                {a.name} <span className="text-ink/60">· {a.city}</span>
               </Link>
             ))}
           </div>
@@ -320,13 +326,31 @@ export default function Home() {
                     <Link to={`/insights/${a.slug}`} className="after:absolute after:inset-0 after:content-['']">{a.title}</Link>
                   </h3>
                   <p className="mt-2 line-clamp-3 text-sm text-ink/70">{a.excerpt}</p>
-                  <p className="mt-4 text-xs text-ink/50">{formatDate(a.published_at)}</p>
+                  <p className="mt-4 text-xs text-ink/60">{formatDate(a.published_at)}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
       ) : null}
+
+      {/* INSPECTION DAYS + PARTNERS */}
+      <section className="section !pt-0" aria-label="Inspection days and partner programme">
+        <div className="container-site grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl bg-white p-8 shadow-card">
+            <p className="eyebrow">Inspection days</p>
+            <h2 className="mt-2 font-serif text-2xl font-semibold">See several developments in one morning</h2>
+            <p className="mt-2 text-ink/70">Join a free guided group inspection with our engineers and documentation team. Transport from the meeting point.</p>
+            <Link to="/inspection-days" className="btn-gold mt-6">See dates &amp; reserve a seat</Link>
+          </div>
+          <div className="rounded-2xl bg-white p-8 shadow-card">
+            <p className="eyebrow">For realtors</p>
+            <h2 className="mt-2 font-serif text-2xl font-semibold">Refer buyers, earn on completed sales</h2>
+            <p className="mt-2 text-ink/70">Join the partner programme: your own referral link, marketing material and a team that closes with you.</p>
+            <Link to="/partners" className="btn-outline mt-6">Become a partner</Link>
+          </div>
+        </div>
+      </section>
 
       <section className="section !pt-0" aria-label="Property alerts">
         <div className="container-site"><AlertSignup /></div>

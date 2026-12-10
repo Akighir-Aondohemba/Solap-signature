@@ -246,6 +246,8 @@ function admin_header(string $title, string $active = ''): void
         'dashboard'  => ['index.php', 'Dashboard'],
         'properties' => ['manage-property.php', 'Add property'],
         'insights'   => ['manage-insights.php', 'Insights'],
+        'partners'   => ['manage-partners.php', 'Partners'],
+        'days'       => ['manage-inspection-days.php', 'Inspection days'],
         'leads'      => ['export-leads.php', 'Export leads (CSV)'],
     ];
     $flashes = $_SESSION['flash'] ?? [];

@@ -5,6 +5,7 @@ import { formatDate } from '../components/MilestoneTracker.jsx';
 import { absoluteUrl, assetUrl } from '../data/site.js';
 import { getInsights, useApiData, useInitialData } from '../utils/api.js';
 import IllustrativeTag from '../components/IllustrativeTag.jsx';
+import Img from '../components/Img.jsx';
 
 export default function InsightsList() {
   const initial = useInitialData();
@@ -84,7 +85,7 @@ export default function InsightsList() {
         {lead ? (
           <article className="group relative grid overflow-hidden rounded-3xl bg-white shadow-card md:grid-cols-2">
             <div className="relative">
-              <img src={assetUrl(lead.featured_image || '/images/placeholders/article.svg')} alt="" className="aspect-[16/10] h-full w-full object-cover" width="800" height="500" />
+              <Img src={lead.featured_image || '/images/placeholders/article.svg'} sizes="(min-width: 768px) 620px, 100vw" alt="" className="aspect-[16/10] h-full w-full object-cover" width="800" height="500" />
               <IllustrativeTag src={lead.featured_image} />
             </div>
             <div className="flex flex-col justify-center p-8">
@@ -93,7 +94,7 @@ export default function InsightsList() {
                 <Link to={`/insights/${lead.slug}`} className="after:absolute after:inset-0 after:content-['']">{lead.title}</Link>
               </h2>
               <p className="mt-3 text-ink/70">{lead.excerpt}</p>
-              <p className="mt-4 text-sm text-ink/50">{formatDate(lead.published_at)} · {lead.author}</p>
+              <p className="mt-4 text-sm text-ink/60">{formatDate(lead.published_at)} · {lead.author}</p>
             </div>
           </article>
         ) : null}
@@ -103,7 +104,7 @@ export default function InsightsList() {
             {rest.map((a) => (
               <article key={a.id} className="group relative overflow-hidden rounded-2xl bg-white shadow-card">
                 <div className="relative">
-                  <img src={assetUrl(a.featured_image || '/images/placeholders/article.svg')} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" width="600" height="375" />
+                  <Img src={a.featured_image || '/images/placeholders/article.svg'} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" width="600" height="375" />
                   <IllustrativeTag src={a.featured_image} />
                 </div>
                 <div className="p-6">
@@ -112,7 +113,7 @@ export default function InsightsList() {
                     <Link to={`/insights/${a.slug}`} className="after:absolute after:inset-0 after:content-['']">{a.title}</Link>
                   </h2>
                   <p className="mt-2 line-clamp-3 text-sm text-ink/70">{a.excerpt}</p>
-                  <p className="mt-4 text-xs text-ink/50">{formatDate(a.published_at)}</p>
+                  <p className="mt-4 text-xs text-ink/60">{formatDate(a.published_at)}</p>
                 </div>
               </article>
             ))}

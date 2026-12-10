@@ -77,7 +77,7 @@ export default function AffordabilityCalculator({ onCta }) {
             ) : null}
           </dl>
           {onCta ? <button type="button" className="btn-primary mt-6" onClick={() => onCta(result.price)}>Show properties in my budget</button> : null}
-          <p className="mt-4 text-[11px] leading-relaxed text-ink/50">
+          <p className="mt-4 text-[11px] leading-relaxed text-ink/60">
             Estimate only. {mode === 'mortgage' ? 'Enter the rate and term your lender actually offers; lenders also apply their own eligibility rules and fees. ' : ''}
             Excludes legal, registration and other buying costs.
           </p>

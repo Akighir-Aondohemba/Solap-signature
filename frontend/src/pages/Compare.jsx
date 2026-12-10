@@ -8,6 +8,7 @@ import { MAX_COMPARE, useShortlist } from '../utils/compare.js';
 import { formatNumber, useCurrency } from '../utils/currency.js';
 import { formatDate } from '../components/MilestoneTracker.jsx';
 import IllustrativeTag from '../components/IllustrativeTag.jsx';
+import Img from '../components/Img.jsx';
 
 export default function Compare() {
   const initial = useInitialData();
@@ -77,7 +78,7 @@ export default function Compare() {
                   {items.map((p) => (
                     <th key={p.id} scope="col" className="p-4 align-top">
                       <div className="relative">
-                        <img src={assetUrl(p.featured_image)} alt="" className="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy" />
+                        <Img src={p.featured_image} sizes="300px" alt="" className="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy" />
                         <IllustrativeTag src={p.featured_image} />
                       </div>
                       <Link to={`/properties/${p.slug}`} className="mt-3 block font-serif text-lg font-semibold hover:text-gold-dark">{p.title}</Link>

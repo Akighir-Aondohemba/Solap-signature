@@ -4,7 +4,10 @@
  *
  * {
  *   "lead_type": "inspection" | "brochure" | "callback" | "diaspora" | "enquiry"
- *                | "documents" (verification pack) | "alerts" (new listings) | "newsletter",
+ *                | "documents" (verification pack) | "alerts" (new listings) | "newsletter"
+ *                | "quote" (payment-plan PDF) | "partner" (realtor programme application),
+ *   "referral_code": "ADA123",  // from a partner's ?ref= link (optional)
+ *   "company": "", "city": "",  // partner applications
  *   "name": "Ada Obi", "phone": "+2348012345678", "email": "ada@example.com",
  *   "country": "United Kingdom", "property_id": 2,
  *   "preferred_date": "2026-12-12", "inspection_mode": "physical" | "virtual",
@@ -72,7 +75,7 @@ run_api(function (): void {
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Please enter a valid email address.';
     }
-    if (in_array($leadType, ['brochure', 'newsletter', 'documents'], true) && $email === '') {
+    if (in_array($leadType, ['brochure', 'newsletter', 'documents', 'partner'], true) && $email === '') {
         $errors['email'] = 'Please enter your email address.';
     }
     if ($leadType === 'alerts' && $phone === '' && $email === '') {
@@ -106,6 +109,8 @@ run_api(function (): void {
     $mode = $field('inspection_mode', 10);
     $mode = in_array($mode, ['physical', 'virtual'], true) ? $mode : null;
 
+    $referral = strtoupper(preg_replace('/[^A-Za-z0-9\-]/', '', $field('referral_code', 40)) ?? '');
+
     if ($errors) {
         json_error('Please correct the highlighted fields.', 422, ['errors' => $errors]);
     }
@@ -120,15 +125,24 @@ run_api(function (): void {
 
     $stmt = db()->prepare(
         'INSERT INTO leads (lead_type, name, email, phone, country, property_id, preferred_date, inspection_mode,
-                            budget, message, utm_source, utm_medium, utm_campaign, page_url, ip_address, user_agent)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                            budget, message, utm_source, utm_medium, utm_campaign, referral_code, page_url, ip_address, user_agent)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
     $stmt->execute([
         $leadType, $name, $email, $phone, $field('country', 80), $propertyId, $preferredDate, $mode,
         $field('budget', 60), $field('message', 2000), $field('utm_source', 100), $field('utm_medium', 100),
-        $field('utm_campaign', 150), $field('page_url', 500), $ip, mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255),
+        $field('utm_campaign', 150), $referral, $field('page_url', 500), $ip, mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255),
     ]);
     $leadId = (int) db()->lastInsertId();
+
+    if ($leadType === 'partner') {
+        db()->prepare('INSERT INTO partners (name, company, phone, email, city) VALUES (?, ?, ?, ?, ?)')
+            ->execute([$name, $field('company', 150), $phone, $email, $field('city', 80)]);
+    }
+
+    if (LEAD_CONFIRMATION_EMAIL && $email !== '' && $leadType !== 'newsletter') {
+        confirm_to_lead($email, $name, $leadType, $property, $preferredDate, $mode);
+    }
 
     notify_sales($leadId, $leadType, $name, $phone, $email, $property, $preferredDate, $mode, $field('country', 80), $field('message', 2000));
 
@@ -139,6 +153,7 @@ run_api(function (): void {
             'inspection' => 'an inspection request', 'brochure' => 'a brochure request', 'callback' => 'a call-back request',
             'diaspora' => 'a diaspora call request', 'enquiry' => 'an enquiry', 'documents' => 'a document pack request',
             'alerts' => 'a property alert sign-up', 'newsletter' => 'a newsletter sign-up',
+            'quote' => 'a payment schedule request', 'partner' => 'a partner programme application',
         ][$leadType],
         $leadId,
         $property ? ' for ' . $property['title'] : ''
@@ -153,6 +168,8 @@ run_api(function (): void {
         'documents'  => 'Thank you! We will email the verification pack and arrange access for your lawyer.',
         'alerts'     => 'You are on the list. We will tell you as soon as a matching property is released.',
         'newsletter' => 'Thank you for subscribing. Look out for our next investor update.',
+        'quote'      => 'Your payment schedule is ready to download. An advisor will be in touch to answer any questions.',
+        'partner'    => 'Thank you for applying. We will review your application and send your partner code and referral link within 2 business days.',
     ];
 
     json_response([
@@ -198,4 +215,29 @@ function notify_sales(int $id, string $type, string $name, string $phone, string
     if (!@mail($to, $subject, implode("\n", $lines), implode("\r\n", $headers))) {
         error_log("Lead #$id saved but notification email failed.");
     }
+}
+
+/** "We received your request" email to the buyer: sets expectations and gives a direct WhatsApp line. */
+function confirm_to_lead(string $email, string $name, string $type, ?array $property, ?string $date, ?string $mode): void
+{
+    $s = settings();
+    $first = trim(explode(' ', $name)[0]) ?: 'there';
+    $about = $property ? ' for ' . $property['title'] : '';
+    $what = [
+        'inspection' => "We have received your inspection request$about" . ($date ? ' for ' . date('l j F Y', strtotime($date)) . ($mode === 'virtual' ? ' (live video call)' : ' (on-site visit)') : '') . '. An advisor will call you to confirm the time.',
+        'brochure'   => "Thank you for requesting the brochure$about. An advisor will follow up to answer any questions.",
+        'callback'   => 'We have received your call-back request. An advisor will call you shortly.',
+        'diaspora'   => 'We have received your diaspora call request. An advisor will contact you at your preferred time.',
+        'documents'  => "We have received your request for the verification pack$about. We will email the document list and arrange for your lawyer to inspect the full copies.",
+        'alerts'     => 'You are on our alert list. We will contact you when a matching property is released.',
+        'quote'      => "Here is a copy of your payment schedule request$about. An advisor will be in touch to answer any questions.",
+        'partner'    => 'Thank you for applying to the Solap partner programme. We will review your application and send your partner code within 2 business days.',
+        'enquiry'    => 'We have received your enquiry and will respond shortly.',
+    ][$type] ?? 'We have received your request.';
+    $body = "Hello $first,\n\n$what\n\n"
+        . 'Need us sooner? Chat with us on WhatsApp: https://wa.me/' . $s['whatsapp_number'] . "\n"
+        . 'Or call: ' . $s['sales_phone'] . "\n\n"
+        . "A reminder for your safety: we will only ever ask you to pay into the company's corporate bank account, and your lawyer is welcome to inspect every title document first.\n\n"
+        . SITE_NAME . "\n" . SITE_URL . "\n";
+    send_mail($email, SITE_NAME . ': we received your request', $body, $s['sales_email']);
 }

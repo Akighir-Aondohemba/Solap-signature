@@ -16,6 +16,10 @@ import Compare from './pages/Compare.jsx';
 import AreasIndex from './pages/AreasIndex.jsx';
 import AreaPage from './pages/AreaPage.jsx';
 import CompareTray from './components/CompareTray.jsx';
+import CookieConsent from './components/CookieConsent.jsx';
+import Partners from './pages/Partners.jsx';
+import InspectionDays from './pages/InspectionDays.jsx';
+import { PrivacyPolicy, Terms } from './pages/Legal.jsx';
 import FloatingWhatsApp from './components/FloatingWhatsApp.jsx';
 import { ShortlistProvider } from './utils/compare.js';
 import { AREAS } from './data/areas.js';
@@ -33,6 +37,10 @@ export const PRERENDER_ROUTES = [
   { path: '/about-solap-signature', file: 'about-solap-signature.html' },
   { path: '/areas', file: 'areas.html' },
   { path: '/compare', file: 'compare.html' },
+  { path: '/partners', file: 'partners.html' },
+  { path: '/inspection-days', file: 'inspection-days.html' },
+  { path: '/privacy-policy', file: 'privacy-policy.html' },
+  { path: '/terms', file: 'terms.html' },
   // Flat names on cPanel (.htaccess maps /areas/x → area-x.html); folders on GitHub Pages.
   ...AREAS.map((a) => ({ path: `/areas/${a.slug}`, file: `area-${a.slug}.html` })),
 ];
@@ -75,6 +83,10 @@ export default function App({ initialData = {} }) {
                   <Route path="/areas" element={<AreasIndex />} />
                   <Route path="/areas/:slug" element={<AreaPage />} />
                   <Route path="/compare" element={<Compare />} />
+                  <Route path="/partners" element={<Partners />} />
+                  <Route path="/inspection-days" element={<InspectionDays />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route path="/terms" element={<Terms />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
@@ -82,6 +94,7 @@ export default function App({ initialData = {} }) {
               <StickyMobileBar />
               <FloatingWhatsApp />
               <CompareTray />
+              <CookieConsent />
             </div>
           </InspectionProvider>
           </ShortlistProvider>

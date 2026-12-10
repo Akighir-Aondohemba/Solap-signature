@@ -27,7 +27,8 @@
   .btn-accent { @apply btn-gold; }
   .btn-outline { @apply btn border border-ink/20 bg-transparent text-ink hover:border-ink hover:bg-white; }
   .btn-outline-light { @apply btn border border-white/40 text-white hover:border-white hover:bg-white/10; }
-  .btn-whatsapp { @apply btn bg-[#25D366] text-white hover:bg-[#1ebe5b]; }
+  /* Dark text on WhatsApp green: white on #25D366 fails WCAG contrast. */
+  .btn-whatsapp { @apply btn bg-[#25D366] text-ink hover:bg-[#1ebe5b]; }
 
   .footer-heading { @apply mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold; }
   .footer-link { @apply text-white/80 transition hover:text-gold-light; }

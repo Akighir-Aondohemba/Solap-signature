@@ -146,7 +146,7 @@ admin_header('Dashboard', 'dashboard');
       </td>
       <td><?= e($l['property_title'] ?? '—') ?></td>
       <td><?= e($l['preferred_date'] ?? '—') ?><?= $l['inspection_mode'] ? '<br><span class="hint">' . e($l['inspection_mode']) . '</span>' : '' ?></td>
-      <td class="hint"><?= e(trim($l['utm_source'] . ' ' . $l['utm_campaign']) ?: 'direct') ?></td>
+      <td class="hint"><?= e(trim($l['utm_source'] . ' ' . $l['utm_campaign']) ?: 'direct') ?><?= $l['referral_code'] ? '<br><span class="badge">ref ' . e($l['referral_code']) . '</span>' : '' ?></td>
       <td>
         <form method="post" class="inline">
           <?= csrf_field() ?><input type="hidden" name="action" value="lead_status"><input type="hidden" name="id" value="<?= (int) $l['id'] ?>">

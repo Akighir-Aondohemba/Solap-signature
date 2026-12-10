@@ -44,6 +44,11 @@ define('SALES_PHONE', $env('SALES_PHONE', '+234 800 000 0000'));
 define('SALES_EMAIL', $env('SALES_EMAIL', 'sales@solapsignature.com'));   // receives lead notifications
 define('MAIL_FROM', $env('MAIL_FROM', 'no-reply@solapsignature.com'));    // must be a mailbox on your domain
 
+// ---------------------------------------------------------------- Lead follow-up
+define('LEAD_CONFIRMATION_EMAIL', true); // email every lead who gives an address a "we received your request" reply
+define('FOLLOWUP_AFTER_DAYS', (int) $env('FOLLOWUP_AFTER_DAYS', 3)); // cron: follow-up email to leads still "new" after N days (0 = off)
+define('SALES_DIGEST_AFTER_HOURS', 24); // cron: daily digest to sales of leads still "new" after this many hours
+
 // ---------------------------------------------------------------- Social profiles (used in structured data)
 // Full URLs, e.g. 'https://www.instagram.com/yourhandle'. Leave empty to omit.
 define('SOCIAL_LINKS', array_values(array_filter([

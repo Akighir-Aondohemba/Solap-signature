@@ -3,6 +3,7 @@ import { STATUS_LABELS, assetUrl } from '../data/site.js';
 import { formatNumber, useCurrency } from '../utils/currency.js';
 import { useShortlist } from '../utils/compare.js';
 import IllustrativeTag from './IllustrativeTag.jsx';
+import Img from './Img.jsx';
 
 const STATUS_STYLES = {
   'off-plan': 'bg-gold text-ink',
@@ -21,8 +22,9 @@ export default function PropertyCard({ property: p, priority = false }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-card transition hover:-translate-y-1 hover:shadow-xl focus-within:ring-2 focus-within:ring-gold">
       <div className="relative aspect-[4/3] overflow-hidden bg-cream-dark">
-        <img
-          src={assetUrl(p.featured_image || '/images/placeholders/villa.svg')}
+        <Img
+          src={p.featured_image || '/images/placeholders/villa.svg'}
+          sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
           alt=""
           width="640"
           height="480"
@@ -68,9 +70,9 @@ export default function PropertyCard({ property: p, priority = false }) {
 
         <div className="mt-auto flex items-end justify-between border-t border-ink/10 pt-4">
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-ink/50">From</p>
+            <p className="text-[11px] uppercase tracking-wider text-ink/60">From</p>
             <p className="font-serif text-2xl font-semibold text-ink">{price.primary}</p>
-            <p className="text-xs text-ink/50">{price.secondary}</p>
+            <p className="text-xs text-ink/60">{price.secondary}</p>
           </div>
           <span className="text-sm font-semibold text-gold-dark transition group-hover:translate-x-1" aria-hidden="true">
             View →

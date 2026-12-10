@@ -4,6 +4,7 @@ import { AREAS, areaImage } from '../data/areas.js';
 import { assetUrl } from '../data/site.js';
 import IllustrativeTag from '../components/IllustrativeTag.jsx';
 import { getProperties, useApiData, useInitialData } from '../utils/api.js';
+import Img from '../components/Img.jsx';
 
 export default function AreasIndex() {
   const initial = useInitialData();
@@ -34,7 +35,7 @@ export default function AreasIndex() {
               {AREAS.filter((a) => a.city === city).map((a) => (
                 <article key={a.slug} className="relative overflow-hidden rounded-2xl bg-white shadow-card transition hover:-translate-y-1">
                   <div className="relative">
-                    <img src={assetUrl(areaImage(a))} alt="" width="600" height="400" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                    <Img src={areaImage(a)} alt="" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" width="600" height="400" loading="lazy" className="aspect-[3/2] w-full object-cover" />
                     <IllustrativeTag src={areaImage(a)} />
                   </div>
                   <div className="p-6">

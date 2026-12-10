@@ -83,7 +83,7 @@ export default function LandmarkMap({ latitude, longitude, title, area, city, la
               ))}
             </ul>
           ) : null}
-          <p className="mt-3 text-xs text-ink/50">Drive times are approximate and depend on traffic.</p>
+          <p className="mt-3 text-xs text-ink/60">Drive times are approximate and depend on traffic.</p>
           {hasCoords ? (
             <a href={directions} target="_blank" rel="noopener" className="btn-outline mt-4 w-full">
               Open in Google Maps

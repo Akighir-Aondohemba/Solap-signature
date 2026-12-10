@@ -143,6 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'gallery'           => json_encode(array_values(array_unique($gallery)), JSON_UNESCAPED_SLASHES),
         'brochure_url'      => $brochure,
         'video_url'         => filter_var(post_str('video_url', 255), FILTER_VALIDATE_URL) ?: '',
+        'tour_url'          => preg_match('#^https://#i', post_str('tour_url', 255)) ? post_str('tour_url', 255) : '',
         'appreciation_pct'  => post_float('appreciation_pct'),
         'rental_yield_pct'  => post_float('rental_yield_pct'),
         'completion_date'   => post_date('completion_date'),
@@ -188,7 +189,7 @@ $p = $property ?? [
     'title' => '', 'slug' => '', 'area' => '', 'city' => 'Abuja', 'state' => 'FCT', 'address' => '', 'property_type' => 'Terrace Duplex',
     'status' => 'off-plan', 'price_ngn' => '', 'bedrooms' => 4, 'bathrooms' => 4, 'size_sqm' => '', 'title_document' => 'FCDA C of O',
     'short_description' => '', 'description' => '', 'features' => [], 'payment_plans' => [], 'landmarks' => [], 'documents' => [], 'latitude' => '',
-    'longitude' => '', 'featured_image' => '', 'gallery' => [], 'brochure_url' => '', 'video_url' => '', 'appreciation_pct' => 12,
+    'longitude' => '', 'featured_image' => '', 'gallery' => [], 'brochure_url' => '', 'video_url' => '', 'tour_url' => '', 'appreciation_pct' => 12,
     'rental_yield_pct' => 6, 'completion_date' => '', 'is_featured' => 0, 'is_active' => 1, 'sort_order' => 0,
     'meta_title' => '', 'meta_description' => '', 'focus_keyword' => '',
 ];
@@ -286,6 +287,7 @@ admin_header($property ? 'Edit property' : 'Add property', 'properties');
         <?php if ($p['brochure_url']): ?><p><a href="<?= e($p['brochure_url']) ?>" target="_blank" rel="noopener">Current brochure</a> <label class="inline"><input type="checkbox" name="remove_brochure" value="1"> remove</label></p><?php endif; ?>
         <input type="file" name="brochure" accept="application/pdf"></div>
       <div><label>Video tour URL <span class="hint">YouTube / Vimeo</span></label><input type="url" name="video_url" value="<?= e((string) $p['video_url']) ?>"></div>
+      <div><label>360° tour URL <span class="hint">Kuula, Matterport or Momento360 share link</span></label><input type="url" name="tour_url" value="<?= e((string) ($p['tour_url'] ?? '')) ?>" placeholder="https://kuula.co/share/…"></div>
     </div>
   </div>
 

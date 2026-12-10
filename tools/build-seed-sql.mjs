@@ -40,6 +40,8 @@ DROP TABLE IF EXISTS \`milestones\`;
 DROP TABLE IF EXISTS \`insights\`;
 DROP TABLE IF EXISTS \`properties\`;
 DROP TABLE IF EXISTS \`settings\`;
+DROP TABLE IF EXISTS \`partners\`;
+DROP TABLE IF EXISTS \`inspection_days\`;
 DROP TABLE IF EXISTS \`admin_login_attempts\`;
 
 CREATE TABLE \`properties\` (
@@ -69,6 +71,7 @@ CREATE TABLE \`properties\` (
   \`gallery\`           JSON NULL,
   \`brochure_url\`      VARCHAR(255) NOT NULL DEFAULT '',
   \`video_url\`         VARCHAR(255) NOT NULL DEFAULT '',
+  \`tour_url\`          VARCHAR(255) NOT NULL DEFAULT '' COMMENT '360° tour embed (Kuula, Matterport, Momento360)',
   \`appreciation_pct\`  DECIMAL(5,2) NOT NULL DEFAULT 0 COMMENT 'Projected annual capital appreciation',
   \`rental_yield_pct\`  DECIMAL(5,2) NOT NULL DEFAULT 0 COMMENT 'Projected gross rental yield',
   \`completion_date\`   DATE NULL,
@@ -127,7 +130,7 @@ CREATE TABLE \`insights\` (
 
 CREATE TABLE \`leads\` (
   \`id\`              INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  \`lead_type\`       ENUM('inspection','brochure','callback','diaspora','enquiry','documents','alerts','newsletter') NOT NULL,
+  \`lead_type\`       ENUM('inspection','brochure','callback','diaspora','enquiry','documents','alerts','newsletter','quote','partner') NOT NULL,
   \`name\`            VARCHAR(120) NOT NULL,
   \`email\`           VARCHAR(190) NOT NULL DEFAULT '',
   \`phone\`           VARCHAR(40)  NOT NULL DEFAULT '',
@@ -140,16 +143,48 @@ CREATE TABLE \`leads\` (
   \`utm_source\`      VARCHAR(100) NOT NULL DEFAULT '',
   \`utm_medium\`      VARCHAR(100) NOT NULL DEFAULT '',
   \`utm_campaign\`    VARCHAR(150) NOT NULL DEFAULT '',
+  \`referral_code\`   VARCHAR(40)  NOT NULL DEFAULT '' COMMENT 'Partner code from ?ref=',
   \`page_url\`        VARCHAR(500) NOT NULL DEFAULT '',
   \`ip_address\`      VARCHAR(45)  NOT NULL DEFAULT '',
   \`user_agent\`      VARCHAR(255) NOT NULL DEFAULT '',
   \`status\`          ENUM('new','contacted','inspected','negotiating','won','lost') NOT NULL DEFAULT 'new',
+  \`followup_sent_at\` DATETIME NULL,
   \`created_at\`      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (\`id\`),
   KEY \`idx_leads_created\` (\`created_at\`),
   KEY \`idx_leads_ip\` (\`ip_address\`, \`created_at\`),
   KEY \`idx_leads_property\` (\`property_id\`),
+  KEY \`idx_leads_referral\` (\`referral_code\`),
   CONSTRAINT \`fk_leads_property\` FOREIGN KEY (\`property_id\`) REFERENCES \`properties\` (\`id\`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE \`partners\` (
+  \`id\`              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  \`name\`            VARCHAR(120) NOT NULL,
+  \`company\`         VARCHAR(150) NOT NULL DEFAULT '',
+  \`phone\`           VARCHAR(40)  NOT NULL DEFAULT '',
+  \`email\`           VARCHAR(190) NOT NULL DEFAULT '',
+  \`city\`            VARCHAR(80)  NOT NULL DEFAULT '',
+  \`code\`            VARCHAR(40)  NULL COMMENT 'Referral code, issued on approval',
+  \`commission_note\` VARCHAR(255) NOT NULL DEFAULT '',
+  \`status\`          ENUM('pending','active','inactive') NOT NULL DEFAULT 'pending',
+  \`created_at\`      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (\`id\`),
+  UNIQUE KEY \`uq_partners_code\` (\`code\`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE \`inspection_days\` (
+  \`id\`            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  \`event_date\`    DATE NOT NULL,
+  \`start_time\`    VARCHAR(20)  NOT NULL DEFAULT '10:00',
+  \`city\`          VARCHAR(60)  NOT NULL,
+  \`meeting_point\` VARCHAR(255) NOT NULL,
+  \`developments\`  VARCHAR(255) NOT NULL DEFAULT '' COMMENT 'Developments visited, comma separated',
+  \`capacity\`      SMALLINT UNSIGNED NOT NULL DEFAULT 20,
+  \`notes\`         VARCHAR(500) NOT NULL DEFAULT '',
+  \`is_active\`     TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (\`id\`),
+  KEY \`idx_inspection_days_date\` (\`is_active\`, \`event_date\`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE \`settings\` (
@@ -178,7 +213,7 @@ const propertyCols = [
   'id', 'slug', 'title', 'area', 'city', 'state', 'address', 'property_type', 'status', 'price_ngn',
   'bedrooms', 'bathrooms', 'size_sqm', 'title_document', 'short_description', 'description', 'features',
   'payment_plans', 'landmarks', 'documents', 'latitude', 'longitude', 'featured_image', 'gallery', 'brochure_url',
-  'video_url', 'appreciation_pct', 'rental_yield_pct', 'completion_date', 'is_featured', 'is_active',
+  'video_url', 'tour_url', 'appreciation_pct', 'rental_yield_pct', 'completion_date', 'is_featured', 'is_active',
   'sort_order', 'meta_title', 'meta_description', 'focus_keyword', 'updated_at',
 ];
 const properties = SEED.properties.map((p, i) => ({ ...p, is_active: 1, sort_order: i + 1 }));
@@ -191,6 +226,8 @@ const insightCols = [
 ];
 const insights = SEED.insights.map((a) => ({ ...a, status: 'published' }));
 
+const inspectionCols = ['id', 'event_date', 'start_time', 'city', 'meeting_point', 'developments', 'capacity', 'notes'];
+
 const settings = Object.entries(SEED.settings).map(([setting_key, setting_value]) => ({
   setting_key,
   setting_value: String(setting_value),
@@ -201,6 +238,8 @@ const sql =
   '\n' + insert('properties', properties, propertyCols) +
   '\n' + insert('milestones', SEED.milestones, milestoneCols) +
   '\n' + insert('insights', insights, insightCols) +
+  '\n-- Sample group inspection days (manage in /admin → Inspection days).\n' +
+  insert('inspection_days', SEED.inspectionDays, inspectionCols) +
   '\n-- Admin-editable overrides for config.php defaults (USD rate is NGN per 1 USD).\n' +
   insert('settings', settings, ['setting_key', 'setting_value']);
 

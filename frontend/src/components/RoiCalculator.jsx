@@ -137,7 +137,7 @@ function Slider({ id, label, value, min, max, step, suffix, onChange }) {
 function Stat({ label, value, highlight }) {
   return (
     <div className={`rounded-xl p-3 ${highlight ? 'bg-gold text-ink' : 'bg-white/5'}`}>
-      <dt className={`text-xs ${highlight ? 'text-ink/70' : 'text-white/60'}`}>{label}</dt>
+      <dt className={`text-xs ${highlight ? 'font-medium text-ink' : 'text-white/70'}`}>{label}</dt>
       <dd className="mt-0.5 text-lg font-semibold">{value}</dd>
     </div>
   );

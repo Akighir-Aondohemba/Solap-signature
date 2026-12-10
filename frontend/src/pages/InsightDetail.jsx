@@ -10,6 +10,7 @@ import { trackEvent } from '../utils/tracking.js';
 import NotFound from './NotFound.jsx';
 import { ShareButtons } from '../components/SocialIcons.jsx';
 import IllustrativeTag from '../components/IllustrativeTag.jsx';
+import Img from '../components/Img.jsx';
 
 export default function InsightDetail() {
   const { slug } = useParams();
@@ -104,7 +105,7 @@ function InsightDetailView({ slug }) {
             </nav>
             <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight sm:text-5xl">{a.title}</h1>
             <p className="mt-4 text-lg text-ink/70">{a.excerpt}</p>
-            <p className="mt-6 text-sm text-ink/50">
+            <p className="mt-6 text-sm text-ink/60">
               By {a.author} · <time dateTime={published}>{formatDate(a.published_at)}</time>
             </p>
           </div>
@@ -113,7 +114,7 @@ function InsightDetailView({ slug }) {
         <div className="container-site max-w-3xl">
           {a.featured_image ? (
             <div className="relative mt-10">
-              <img src={assetUrl(a.featured_image)} alt={a.title} width="1200" height="675" className="aspect-video w-full rounded-2xl object-cover" />
+              <Img src={a.featured_image} sizes="(min-width: 768px) 720px, 100vw" alt={a.title} width="1200" height="675" className="aspect-video w-full rounded-2xl object-cover" />
               <IllustrativeTag src={a.featured_image} className="bottom-3 left-3" />
             </div>
           ) : null}

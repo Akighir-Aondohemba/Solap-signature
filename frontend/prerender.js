@@ -38,24 +38,25 @@ async function loadData() {
       if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
       return (await res.json()).data;
     };
-    const [properties, insights, settings] = await Promise.all([
+    const [properties, insights, settings, inspectionDays] = await Promise.all([
       get('properties.php?limit=200'),
       get('insights.php?limit=100'),
       get('settings.php'),
+      get('inspection-days.php').catch(() => []),
     ]);
     console.log(`prerender: live data from ${api} (${properties.length} properties, ${insights.length} insights)`);
-    return { properties, insights: stripContent(insights), settings };
+    return { properties, insights: stripContent(insights), settings, inspectionDays };
   }
 
   if (STATIC) {
     console.log('prerender: static (GitHub Pages) mode, using bundled sample data');
-    return { properties: SEED.properties, insights: SEED.insights, milestones: SEED.milestones, settings: SEED.settings };
+    return { properties: SEED.properties, insights: SEED.insights, milestones: SEED.milestones, inspectionDays: SEED.inspectionDays, settings: SEED.settings };
   }
   console.warn(
     '\n⚠  prerender: PRERENDER_API_URL not set, using SAMPLE seed data from src/data/seed.js.\n' +
       '   Run `PRERENDER_API_URL=https://your-domain/api npm run build` once your API is live.\n'
   );
-  return { properties: SEED.properties, insights: stripContent(SEED.insights), settings: SEED.settings };
+  return { properties: SEED.properties, insights: stripContent(SEED.insights), inspectionDays: SEED.inspectionDays, settings: SEED.settings };
 }
 
 // U+2028/2029 are valid in JS string literals since ES2019; only '<' needs escaping inside <script>.

@@ -31,7 +31,7 @@ AddDefaultCharset UTF-8
   RewriteRule ^ https://www.solapsignature.com%{REQUEST_URI} [L,R=301]
 
   # ---- 2. Never expose internals
-  RewriteRule ^(config|lib)(/|$) - [F,L]
+  RewriteRule ^(config|lib|cron|migrations)(/|$) - [F,L]
   RewriteRule \.(sql|md|log|ini|sh|lock)$ - [F,L,NC]
   RewriteRule (^|/)\.(?!well-known/) - [F,L]
   RewriteRule ^admin/_bootstrap\.php$ - [F,L]

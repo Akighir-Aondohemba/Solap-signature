@@ -32,7 +32,7 @@ export default function StickyMobileBar() {
           target="_blank"
           rel="noopener"
           onClick={() => trackWhatsApp('sticky-bar')}
-          className="flex flex-col items-center justify-center rounded-xl bg-[#25D366] py-2 text-xs font-semibold text-white"
+          className="flex flex-col items-center justify-center rounded-xl bg-[#25D366] py-2 text-xs font-semibold text-ink"
         >
           <WhatsAppIcon />
           WhatsApp

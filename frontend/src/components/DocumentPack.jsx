@@ -38,7 +38,7 @@ export default function DocumentPack({ property }) {
                 View redacted preview
               </a>
             ) : (
-              <span className="text-xs text-ink/50">Full copy on request</span>
+              <span className="text-xs text-ink/60">Full copy on request</span>
             )}
           </li>
         ))}

@@ -1,6 +1,7 @@
 import { getMilestones, useApiData, useInitialData } from '../utils/api.js';
 import { assetUrl } from '../data/site.js';
 import IllustrativeTag from './IllustrativeTag.jsx';
+import Img from './Img.jsx';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const formatDate = (iso) => {
@@ -69,7 +70,7 @@ export default function MilestoneTracker({ propertyId, status }) {
                 {m.image_url ? (
                   <a href={assetUrl(m.image_url)} target="_blank" rel="noopener" className="relative block overflow-hidden rounded-lg">
                     <IllustrativeTag src={m.image_url} className="bottom-1.5 left-1.5" />
-                    <img src={assetUrl(m.image_url)} alt={`Site photo: ${m.title}, ${formatDate(m.milestone_date)}`} loading="lazy"
+                    <Img src={m.image_url} sizes="160px" alt={`Site photo: ${m.title}, ${formatDate(m.milestone_date)}`} loading="lazy"
                       width="320" height="213" className="aspect-[3/2] w-full object-cover" />
                   </a>
                 ) : null}

@@ -6,6 +6,8 @@ import { useInspection } from '../components/InspectionModal.jsx';
 import { CITIES, STATUS_LABELS, absoluteUrl } from '../data/site.js';
 import { getProperties, useApiData, useInitialData } from '../utils/api.js';
 import AlertSignup from '../components/AlertSignup.jsx';
+import PropertyMap from '../components/PropertyMap.jsx';
+import { useCurrency } from '../utils/currency.js';
 import { formatNGN } from '../utils/currency.js';
 
 const BUDGETS = [
@@ -27,6 +29,8 @@ const FILTER_KEYS = ['city', 'area', 'type', 'status', 'title', 'budget', 'bedro
 export default function AllProperties() {
   const initial = useInitialData();
   const { openLead } = useInspection();
+  const { format } = useCurrency();
+  const view = useView();
   const [params, setParams] = useSearchParams();
   // Filters from the URL apply after mount, so hydration matches the pre-rendered (unfiltered) HTML.
   const [mounted, setMounted] = useState(false);
@@ -144,12 +148,22 @@ export default function AllProperties() {
             <h2 id="results-heading" className="text-sm text-ink/70" aria-live="polite">
               {loading && !all.length ? 'Loading properties…' : `${results.length} ${results.length === 1 ? 'property' : 'properties'} found`}
             </h2>
+            <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex rounded-full bg-white p-1 text-sm font-semibold shadow-card" role="group" aria-label="View">
+              {[['list', 'List'], ['map', 'Map']].map(([v, label]) => (
+                <button key={v} type="button" aria-pressed={view.value === v} onClick={() => view.set(v)}
+                  className={`rounded-full px-4 py-1.5 ${view.value === v ? 'bg-ink text-white' : 'text-ink/70'}`}>{label}</button>
+              ))}
+            </div>
             <Select id="f-sort" label="Sort by" inline value={filters.sort || 'featured'} onChange={(v) => setFilter('sort', v === 'featured' ? '' : v)}
               options={SORTS} />
+            </div>
           </div>
 
           {error && !all.length ? (
             <EmptyState title="We couldn't load listings right now." onCta={() => openLead({ type: 'callback' })} />
+          ) : results.length && view.value === 'map' ? (
+            <PropertyMap properties={results} format={format} />
           ) : results.length ? (
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
               {results.map((p, i) => <PropertyCard key={p.id} property={p} priority={i < 3} />)}
@@ -162,6 +176,12 @@ export default function AllProperties() {
       </div>
     </>
   );
+}
+
+/** List/map toggle; map is client-only, so it starts as list for hydration. */
+function useView() {
+  const [value, set] = useState('list');
+  return { value, set };
 }
 
 function Select({ id, label, value, onChange, options, inline = false }) {

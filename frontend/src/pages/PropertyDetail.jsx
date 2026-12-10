@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
 import RoiCalculator from '../components/RoiCalculator.jsx';
@@ -20,6 +19,9 @@ import AffordabilityCalculator from '../components/AffordabilityCalculator.jsx';
 import RecentlyViewed from '../components/RecentlyViewed.jsx';
 import { useShortlist } from '../utils/compare.js';
 import { ShareButtons } from '../components/SocialIcons.jsx';
+import VirtualTour from '../components/VirtualTour.jsx';
+import QuoteModal from '../components/QuoteModal.jsx';
+import { useEffect, useState } from 'react';
 import { areaSlug } from '../data/areas.js';
 import { getProperties } from '../utils/api.js';
 
@@ -39,6 +41,7 @@ function PropertyDetailView({ slug }) {
   const { data, loading, error } = useApiData((s) => getProperty(slug, s), [slug], cached ? { data: cached } : undefined);
   const p = data?.data;
   const { addRecent, isCompared, toggleCompare } = useShortlist();
+  const [quotePlan, setQuotePlan] = useState(null); // index of the plan for the PDF modal, or null
   const { data: allJson } = useApiData((s) => getProperties({}, s), [], initial.properties ? { data: initial.properties } : undefined);
   const allProperties = allJson?.data || [];
   useEffect(() => {
@@ -148,7 +151,7 @@ function PropertyDetailView({ slug }) {
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {facts.map(([k, v]) => (
               <div key={k} className="rounded-xl bg-white p-4 shadow-card">
-                <dt className="text-xs uppercase tracking-wider text-ink/50">{k}</dt>
+                <dt className="text-xs uppercase tracking-wider text-ink/60">{k}</dt>
                 <dd className="mt-1 font-semibold">{v}</dd>
               </div>
             ))}
@@ -167,6 +170,8 @@ function PropertyDetailView({ slug }) {
               </>
             ) : null}
           </section>
+
+          <VirtualTour url={p.tour_url} title={p.title} />
 
           <VideoTour url={p.video_url} title={p.title} />
 
@@ -194,8 +199,8 @@ function PropertyDetailView({ slug }) {
                         ) : <li>Single payment</li>}
                         {plan.note ? <li className="text-xs">{plan.note}</li> : null}
                       </ul>
-                      <button type="button" className="btn-outline mt-auto !mt-5" onClick={() => openLead({ type: 'inspection', property: p })}>
-                        Choose this plan
+                      <button type="button" className="btn-outline mt-auto !mt-5" onClick={() => setQuotePlan(i)}>
+                        Get payment schedule (PDF)
                       </button>
                     </div>
                   );
@@ -231,9 +236,9 @@ function PropertyDetailView({ slug }) {
         {/* Conversion sidebar */}
         <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Book or enquire">
           <div className="rounded-2xl bg-white p-6 shadow-card">
-            <p className="text-xs uppercase tracking-wider text-ink/50">{plans.some((x) => x.duration_months > 0) ? 'From' : 'Price'}</p>
+            <p className="text-xs uppercase tracking-wider text-ink/60">{plans.some((x) => x.duration_months > 0) ? 'From' : 'Price'}</p>
             <p className="font-serif text-4xl font-semibold">{price.primary}</p>
-            <p className="text-sm text-ink/50">{price.secondary}</p>
+            <p className="text-sm text-ink/60">{price.secondary}</p>
             <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
               ✓ {p.title_document}
             </p>
@@ -248,6 +253,11 @@ function PropertyDetailView({ slug }) {
               <button type="button" className="btn-outline w-full" onClick={() => openLead({ type: 'brochure', property: p })}>
                 Download brochure &amp; price list
               </button>
+              {plans.length ? (
+                <button type="button" className="btn-outline w-full" onClick={() => setQuotePlan(plans.findIndex((x) => x.duration_months > 0) >= 0 ? plans.findIndex((x) => x.duration_months > 0) : 0)}>
+                  Payment schedule (PDF)
+                </button>
+              ) : null}
               {settings.booking_url ? (
                 <a href={settings.booking_url} target="_blank" rel="noopener" className="btn-outline w-full"
                   onClick={() => trackEvent('booking_link_click', { context: `property:${p.slug}` })}>
@@ -259,11 +269,13 @@ function PropertyDetailView({ slug }) {
                 {isCompared(p.slug) ? '✓ Added to comparison' : '+ Add to comparison'}
               </button>
             </div>
-            <p className="mt-4 text-center text-xs text-ink/50">On-site or live video inspection · No obligation</p>
+            <p className="mt-4 text-center text-xs text-ink/60">On-site or live video inspection · No obligation</p>
             <ShareButtons url={url} title={p.title} className="mt-6 border-t border-ink/10 pt-5" />
           </div>
         </aside>
       </div>
+
+      {quotePlan !== null ? <QuoteModal property={p} initialPlan={quotePlan} onClose={() => setQuotePlan(null)} /> : null}
 
       <RecentlyViewed properties={allProperties} exclude={p.slug} className="!pb-0" />
 

@@ -12,7 +12,7 @@ rm -rf build && mkdir -p "$OUT"
 (cd frontend && { [ -d node_modules ] || npm ci || npm install; } && npm run build)
 
 cp -R frontend/dist/. "$OUT/"
-cp -R backend/api backend/admin backend/config backend/lib backend/uploads "$OUT/"
+cp -R backend/api backend/admin backend/config backend/lib backend/cron backend/uploads "$OUT/"
 cp backend/seo-bridge.php backend/sitemap.php .htaccess "$OUT/"
 rm -f "$OUT/uploads/.gitkeep"
 

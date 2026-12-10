@@ -59,6 +59,8 @@ jobs:
           VITE_TIKTOK_URL: ${{ vars.TIKTOK_URL }}
           # Optional: 'true' / 'false' to force sample team, testimonials and placeholder links on or off.
           VITE_SHOW_SAMPLES: ${{ vars.SHOW_SAMPLES }}
+          VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          VITE_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
           VITE_GA_ID: ${{ vars.GA_ID }}
           VITE_META_PIXEL_ID: ${{ vars.META_PIXEL_ID }}
         run: npm run build

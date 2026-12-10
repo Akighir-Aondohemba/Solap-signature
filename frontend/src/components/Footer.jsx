@@ -5,6 +5,7 @@ import { trackCall, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
 import { Logo } from './Navbar.jsx';
 import LeadInlineForm from './LeadInlineForm.jsx';
 import { SocialLinks } from './SocialIcons.jsx';
+import { ANALYTICS_CONFIGURED } from '../utils/tracking.js';
 import { areaSlug } from '../data/areas.js';
 
 export default function Footer() {
@@ -38,6 +39,8 @@ export default function Footer() {
             <li><Link className="footer-link" to="/properties?type=Land">Land for sale</Link></li>
             <li><Link className="footer-link" to="/areas">Area guides</Link></li>
             <li><Link className="footer-link" to="/compare">Compare properties</Link></li>
+            <li><Link className="footer-link" to="/inspection-days">Group inspection days</Link></li>
+            <li><Link className="footer-link" to="/partners">Partner programme</Link></li>
             <li><Link className="footer-link" to="/diaspora-investors">Diaspora investors</Link></li>
             <li><Link className="footer-link" to="/insights">Insights & guides</Link></li>
             <li><Link className="footer-link" to="/about-solap-signature">About Solap Signature</Link></li>
@@ -85,6 +88,11 @@ export default function Footer() {
       <div className="container-site mt-12 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/50">
         <p>
           © {year} {SITE.legalName}{SITE.rcNumber ? ` · RC ${SITE.rcNumber}` : ''}. All rights reserved.
+          {' · '}<Link className="underline hover:text-white" to="/privacy-policy">Privacy policy</Link>
+          {' · '}<Link className="underline hover:text-white" to="/terms">Terms of use</Link>
+          {ANALYTICS_CONFIGURED ? (
+            <>{' · '}<button type="button" className="underline hover:text-white" onClick={() => window.dispatchEvent(new Event('solap:cookie-settings'))}>Cookie settings</button></>
+          ) : null}
         </p>
         <p className="mt-2">
           Prices, payment plans and availability can change without notice. Projected appreciation and rental yields are
