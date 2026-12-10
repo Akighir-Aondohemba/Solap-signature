@@ -32,18 +32,15 @@ export default function PropertyCard({ property: p, priority = false }) {
           decoding="async"
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
-        <IllustrativeTag src={p.featured_image} />
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <span className={`badge ${STATUS_STYLES[p.status] || 'bg-white text-ink'}`}>{STATUS_LABELS[p.status] || p.status}</span>
-          {hasPlan && p.status !== 'sold-out' ? <span className="badge bg-white/95 text-ink">Payment plan</span> : null}
-        </div>
+        <IllustrativeTag src={p.featured_image} compact />
+        <span className={`badge absolute left-3 top-3 ${STATUS_STYLES[p.status] || 'bg-white text-ink'}`}>{STATUS_LABELS[p.status] || p.status}</span>
         <button
           type="button"
           onClick={() => toggleCompare(p.slug)}
           aria-pressed={compared}
           aria-label={compared ? `Remove ${p.title} from comparison` : `Add ${p.title} to comparison`}
-          className={`absolute right-3 top-3 z-10 rounded-full px-3 py-1.5 text-[11px] font-semibold shadow transition ${
-            compared ? 'bg-gold text-ink' : 'bg-white/95 text-ink hover:bg-white'
+          className={`absolute right-3 top-3 z-10 rounded-full px-2.5 py-1 text-[11px] font-semibold shadow-sm transition ${
+            compared ? 'bg-gold text-ink' : 'bg-white/85 text-ink/80 hover:bg-white hover:text-ink'
           }`}
         >
           {compared ? '✓ Comparing' : '+ Compare'}
@@ -66,6 +63,7 @@ export default function PropertyCard({ property: p, priority = false }) {
           {p.bedrooms > 0 ? <li>{p.bedrooms} bed</li> : null}
           {p.size_sqm > 0 ? <li>{formatNumber(p.size_sqm)} sqm</li> : null}
           <li className="font-semibold text-emerald-800">✓ {p.title_document}</li>
+          {hasPlan && p.status !== 'sold-out' ? <li className="font-semibold text-gold-dark">Payment plan</li> : null}
         </ul>
 
         <div className="mt-auto flex items-end justify-between border-t border-ink/10 pt-4">

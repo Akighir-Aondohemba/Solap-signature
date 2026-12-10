@@ -2,15 +2,12 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import SeoHead, { faqSchema } from '../components/SeoHead.jsx';
 import PropertyCard from '../components/PropertyCard.jsx';
-import RoiCalculator from '../components/RoiCalculator.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
 import { CITIES, SITE, assetUrl, organizationSchema } from '../data/site.js';
 import { getInsights, getProperties, useApiData, useInitialData, useSettings } from '../utils/api.js';
 import { formatDate } from '../components/MilestoneTracker.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import RecentlyViewed from '../components/RecentlyViewed.jsx';
-import AffordabilityCalculator from '../components/AffordabilityCalculator.jsx';
-import AlertSignup from '../components/AlertSignup.jsx';
 import { AREAS } from '../data/areas.js';
 import IllustrativeTag from '../components/IllustrativeTag.jsx';
 import Img from '../components/Img.jsx';
@@ -63,7 +60,6 @@ export default function Home() {
   const insights = (insightsJson?.data || []).slice(0, 3);
   const developmentCount = properties.length;
   const areaCount = new Set(properties.map((p) => p.area)).size;
-  const calcProperty = featured.find((p) => p.status !== 'ready' && p.payment_plans?.length) || featured[0];
 
   const [search, setSearch] = useState({ city: '', type: '', budget: '' });
   const submitSearch = (e) => {
@@ -104,11 +100,12 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink text-white">
-        <div className="absolute inset-0 opacity-40" aria-hidden="true">
+        <div className="absolute inset-0" aria-hidden="true">
           <Img src="/images/stock/exterior-detached.jpg" sizes="100vw" alt="" className="h-full w-full object-cover" fetchpriority="high" />
         </div>
         <IllustrativeTag src="/images/stock/exterior-detached.jpg" className="bottom-3 left-3" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" aria-hidden="true" />
+        {/* Photo stays visible: dark only where the text sits (full overlay on phones, left side on desktop). */}
+        <div className="absolute inset-0 bg-ink/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/65 lg:to-ink/0" aria-hidden="true" />
         <div className="container-site relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-28">
           <div>
             <p className="eyebrow !text-gold-light">Abuja · Lagos · Diaspora-ready</p>
@@ -216,14 +213,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PILLARS */}
-      <section className="section bg-white" aria-labelledby="why-heading">
+      {/* WHY + HOW */}
+      <section className="section" aria-labelledby="why-heading">
         <div className="container-site">
           <p className="eyebrow">Why Solap Signature</p>
           <h2 id="why-heading" className="section-title max-w-2xl">Real estate you can verify, not just admire</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PILLARS.map(([title, text, icon]) => (
-              <div key={title} className="rounded-2xl border border-ink/10 p-6">
+              <div key={title} className="rounded-2xl bg-white p-6 shadow-card">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#005200" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={icon} />
                 </svg>
@@ -232,53 +229,18 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* PROCESS */}
-      <section className="section" aria-labelledby="process-heading">
-        <div className="container-site">
-          <p className="eyebrow">How buying works</p>
-          <h2 id="process-heading" className="section-title">From first inspection to keys in hand</h2>
-          <ol className="mt-10 grid gap-4 md:grid-cols-5">
+          <h3 className="mt-14 text-sm font-semibold uppercase tracking-wider text-ink/60">How buying works</h3>
+          <ol className="mt-4 grid gap-3 sm:grid-cols-5">
             {STEPS.map(([title, text], i) => (
-              <li key={title} className="rounded-2xl bg-white p-5 shadow-card">
-                <span className="font-serif text-3xl font-semibold text-gold-dark">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-2 font-semibold">{title}</h3>
-                <p className="mt-1 text-sm text-ink/70">{text}</p>
+              <li key={title} className="flex gap-3 rounded-xl border border-ink/10 bg-white/60 p-4 sm:block">
+                <span className="font-serif text-2xl font-semibold text-gold-dark">{i + 1}</span>
+                <span>
+                  <span className="block font-semibold sm:mt-1">{title}</span>
+                  <span className="block text-sm text-ink/70">{text}</span>
+                </span>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* ROI */}
-      {calcProperty ? (
-        <section className="section bg-white" aria-labelledby="roi-heading">
-          <div className="container-site">
-            <p className="eyebrow">Investment calculator</p>
-            <h2 id="roi-heading" className="section-title">See what your investment could be worth</h2>
-            <p className="mt-3 max-w-2xl text-ink/70">
-              Pre-filled with {calcProperty.title}. Adjust the price, plan and assumptions to model your own scenario.
-            </p>
-            <div className="mt-8">
-              <RoiCalculator
-                price={calcProperty.price_ngn}
-                appreciation={calcProperty.appreciation_pct}
-                rentalYield={calcProperty.rental_yield_pct}
-                paymentPlans={calcProperty.payment_plans}
-                propertyTitle={calcProperty.title}
-                onCta={() => openLead({ type: 'inspection', property: calcProperty })}
-              />
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* AFFORDABILITY */}
-      <section className="section" aria-label="Affordability calculator">
-        <div className="container-site">
-          <AffordabilityCalculator onCta={(price) => navigate(`/properties?budget=0-${Math.round(price)}`)} />
         </div>
       </section>
 
@@ -334,28 +296,6 @@ export default function Home() {
         </section>
       ) : null}
 
-      {/* INSPECTION DAYS + PARTNERS */}
-      <section className="section !pt-0" aria-label="Inspection days and partner programme">
-        <div className="container-site grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl bg-white p-8 shadow-card">
-            <p className="eyebrow">Inspection days</p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold">See several developments in one morning</h2>
-            <p className="mt-2 text-ink/70">Join a free guided group inspection with our engineers and documentation team. Transport from the meeting point.</p>
-            <Link to="/inspection-days" className="btn-gold mt-6">See dates &amp; reserve a seat</Link>
-          </div>
-          <div className="rounded-2xl bg-white p-8 shadow-card">
-            <p className="eyebrow">For realtors</p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold">Refer buyers, earn on completed sales</h2>
-            <p className="mt-2 text-ink/70">Join the partner programme: your own referral link, marketing material and a team that closes with you.</p>
-            <Link to="/partners" className="btn-outline mt-6">Become a partner</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section !pt-0" aria-label="Property alerts">
-        <div className="container-site"><AlertSignup /></div>
-      </section>
-
       {/* FAQ */}
       <section className="section bg-white" aria-labelledby="faq-heading">
         <div className="container-site max-w-3xl">
@@ -385,6 +325,10 @@ export default function Home() {
               <button type="button" className="btn-primary" onClick={() => openLead({ type: 'inspection' })}>Book inspection</button>
               <button type="button" className="btn-outline !border-ink" onClick={() => openLead({ type: 'callback' })}>Request a call back</button>
             </div>
+            <p className="mt-6 text-sm text-ink/80">
+              Prefer a group visit? <Link to="/inspection-days" className="font-semibold underline">Join an inspection day</Link>
+              {' · '}Realtor? <Link to="/partners" className="font-semibold underline">Become a partner</Link>
+            </p>
           </div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import { ANALYTICS_CONFIGURED, getConsent, setConsent } from '../utils/tracking.
 /**
  * Asks before loading Google Analytics / Meta Pixel. Hidden entirely when neither is configured.
  * Reopen from the footer's "Cookie settings" link (dispatches 'solap:cookie-settings').
+ * Placed top (phones) / bottom-left (desktop) so it never covers the contact bar, compare tray or WhatsApp button.
  */
 export default function CookieConsent() {
   const [open, setOpen] = useState(false);
@@ -22,7 +23,7 @@ export default function CookieConsent() {
   };
   return (
     <div role="dialog" aria-live="polite" aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-[88px] z-50 mx-auto max-w-xl rounded-2xl bg-ink p-5 text-sm text-white shadow-2xl md:bottom-6">
+      className="fixed inset-x-3 top-3 z-50 rounded-2xl bg-ink p-5 text-sm text-white shadow-2xl md:inset-x-auto md:bottom-6 md:left-6 md:top-auto md:max-w-md">
       <p>
         We use analytics cookies to understand which pages help buyers, and only if you agree. Forms work either way.{' '}
         <Link to="/privacy-policy" className="font-semibold text-gold underline">Privacy policy</Link>

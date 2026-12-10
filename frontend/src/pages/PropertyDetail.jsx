@@ -20,6 +20,7 @@ import RecentlyViewed from '../components/RecentlyViewed.jsx';
 import { useShortlist } from '../utils/compare.js';
 import { ShareButtons } from '../components/SocialIcons.jsx';
 import VirtualTour from '../components/VirtualTour.jsx';
+import SectionNav from '../components/SectionNav.jsx';
 import QuoteModal from '../components/QuoteModal.jsx';
 import { useEffect, useState } from 'react';
 import { areaSlug } from '../data/areas.js';
@@ -157,7 +158,9 @@ function PropertyDetailView({ slug }) {
             ))}
           </dl>
 
-          <section aria-labelledby="about-heading" className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
+          <SectionNav items={[['overview', 'Overview'], ['plans', 'Payment plans'], ['documents', 'Documents'], ['progress', 'Progress'], ['location', 'Location']]} />
+
+          <section id="overview" aria-labelledby="about-heading" className="scroll-mt-36 rounded-2xl bg-white p-6 shadow-card sm:p-8">
             <h2 id="about-heading" className="font-serif text-2xl font-semibold">About this property</h2>
             <p className="mt-3 text-lg text-ink/80">{p.short_description}</p>
             <div className="prose-article mt-4" dangerouslySetInnerHTML={{ __html: p.description || '' }} />
@@ -175,53 +178,67 @@ function PropertyDetailView({ slug }) {
 
           <VideoTour url={p.video_url} title={p.title} />
 
-          <DocumentPack property={p} />
+          <div id="plans" className="scroll-mt-36 space-y-8">
+            {plans.length ? (
+              <section aria-labelledby="plans-heading" className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
+                <p className="eyebrow">Flexible payment</p>
+                <h2 id="plans-heading" className="mt-1 font-serif text-2xl font-semibold">Payment plans</h2>
+                <div className="mt-6 grid gap-4 md:grid-cols-3">
+                  {plans.map((plan, i) => {
+                    const total = plan.total_price_ngn || p.price_ngn;
+                    const deposit = Math.round((total * (plan.deposit_pct || 0)) / 100);
+                    const monthly = plan.duration_months > 0 ? Math.round((total - deposit) / plan.duration_months) : 0;
+                    return (
+                      <div key={plan.name + i} className={`flex flex-col rounded-xl border p-5 ${i === 1 ? 'border-gold bg-gold/5' : 'border-ink/10'}`}>
+                        <h3 className="font-semibold">{plan.name}</h3>
+                        <p className="mt-2 font-serif text-2xl font-semibold">{format(total, { compact: true })}</p>
+                        <ul className="mt-3 space-y-1 text-sm text-ink/70">
+                          {plan.duration_months > 0 ? (
+                            <>
+                              <li>{plan.deposit_pct}% deposit: {format(deposit, { compact: true })}</li>
+                              <li>{plan.duration_months} × {format(monthly, { compact: true })}/month</li>
+                            </>
+                          ) : <li>Single payment</li>}
+                          {plan.note ? <li className="text-xs">{plan.note}</li> : null}
+                        </ul>
+                        <button type="button" className="btn-outline mt-auto !mt-5" onClick={() => setQuotePlan(i)}>
+                          Get payment schedule (PDF)
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            ) : null}
 
-          {plans.length ? (
-            <section aria-labelledby="plans-heading" className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
-              <p className="eyebrow">Flexible payment</p>
-              <h2 id="plans-heading" className="mt-1 font-serif text-2xl font-semibold">Payment plans</h2>
-              <div className="mt-6 grid gap-4 md:grid-cols-3">
-                {plans.map((plan, i) => {
-                  const total = plan.total_price_ngn || p.price_ngn;
-                  const deposit = Math.round((total * (plan.deposit_pct || 0)) / 100);
-                  const monthly = plan.duration_months > 0 ? Math.round((total - deposit) / plan.duration_months) : 0;
-                  return (
-                    <div key={plan.name + i} className={`flex flex-col rounded-xl border p-5 ${i === 1 ? 'border-gold bg-gold/5' : 'border-ink/10'}`}>
-                      <h3 className="font-semibold">{plan.name}</h3>
-                      <p className="mt-2 font-serif text-2xl font-semibold">{format(total, { compact: true })}</p>
-                      <ul className="mt-3 space-y-1 text-sm text-ink/70">
-                        {plan.duration_months > 0 ? (
-                          <>
-                            <li>{plan.deposit_pct}% deposit: {format(deposit, { compact: true })}</li>
-                            <li>{plan.duration_months} × {format(monthly, { compact: true })}/month</li>
-                          </>
-                        ) : <li>Single payment</li>}
-                        {plan.note ? <li className="text-xs">{plan.note}</li> : null}
-                      </ul>
-                      <button type="button" className="btn-outline mt-auto !mt-5" onClick={() => setQuotePlan(i)}>
-                        Get payment schedule (PDF)
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
+            {p.status !== 'sold-out' ? (
+              <section aria-labelledby="roi-heading">
+                <h2 id="roi-heading" className="mb-4 font-serif text-2xl font-semibold">Investment projection</h2>
+                <RoiCalculator price={p.price_ngn} appreciation={p.appreciation_pct} rentalYield={p.rental_yield_pct} paymentPlans={plans}
+                  propertyTitle={p.title} onCta={() => openLead({ type: 'inspection', property: p })} />
+              </section>
+            ) : null}
+
+            <details className="group rounded-2xl bg-white shadow-card">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 font-semibold sm:px-8">
+                <span>What can I afford? <span className="font-normal text-ink/60">Instalment and mortgage calculator</span></span>
+                <span className="text-gold-dark transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <div className="px-2 pb-2 sm:px-4 sm:pb-4"><AffordabilityCalculator /></div>
+            </details>
+          </div>
+
+          <div id="documents" className="scroll-mt-36">
+            <DocumentPack property={p} />
+          </div>
+
+          {p.status !== 'ready' || p.property_type !== 'Land' ? (
+            <div id="progress" className="scroll-mt-36"><MilestoneTracker propertyId={p.id} status={p.status} /></div>
           ) : null}
 
-          {p.status !== 'sold-out' ? (
-            <section aria-labelledby="roi-heading">
-              <h2 id="roi-heading" className="mb-4 font-serif text-2xl font-semibold">Investment projection</h2>
-              <RoiCalculator price={p.price_ngn} appreciation={p.appreciation_pct} rentalYield={p.rental_yield_pct} paymentPlans={plans}
-                propertyTitle={p.title} onCta={() => openLead({ type: 'inspection', property: p })} />
-            </section>
-          ) : null}
-
-          <AffordabilityCalculator />
-
-          {p.status !== 'ready' || p.property_type !== 'Land' ? <MilestoneTracker propertyId={p.id} status={p.status} /> : null}
-
-          <LandmarkMap latitude={p.latitude} longitude={p.longitude} title={p.title} area={p.area} city={p.city} landmarks={p.landmarks} />
+          <div id="location" className="scroll-mt-36">
+            <LandmarkMap latitude={p.latitude} longitude={p.longitude} title={p.title} area={p.area} city={p.city} landmarks={p.landmarks} />
+          </div>
 
           <section className="rounded-2xl border border-ink/10 bg-cream-dark/50 p-6 text-sm text-ink/80">
             <h2 className="font-semibold text-ink">Buy with confidence</h2>
@@ -250,6 +267,17 @@ function PropertyDetailView({ slug }) {
                 onClick={() => trackWhatsApp(`property:${p.slug}`)} className="btn-whatsapp w-full">
                 <WhatsAppIcon /> Chat on WhatsApp
               </a>
+            </div>
+            <p className="mt-4 text-center text-xs text-ink/60">On-site or live video inspection · No obligation</p>
+            <details className="group mt-5 border-t border-ink/10 pt-4">
+              <summary className="cursor-pointer list-none text-sm font-semibold text-ink">
+                <span className="flex items-center justify-between">
+                  More options
+                  <span className="text-lg leading-none text-gold-dark transition group-open:rotate-45" aria-hidden="true">+</span>
+                </span>
+                <span className="mt-0.5 block text-xs font-normal text-ink/60">Brochure, payment schedule (PDF), compare, share</span>
+              </summary>
+              <div className="mt-4 space-y-3">
               <button type="button" className="btn-outline w-full" onClick={() => openLead({ type: 'brochure', property: p })}>
                 Download brochure &amp; price list
               </button>
@@ -268,9 +296,9 @@ function PropertyDetailView({ slug }) {
                 className="w-full text-center text-sm font-semibold text-gold-dark underline">
                 {isCompared(p.slug) ? '✓ Added to comparison' : '+ Add to comparison'}
               </button>
-            </div>
-            <p className="mt-4 text-center text-xs text-ink/60">On-site or live video inspection · No obligation</p>
-            <ShareButtons url={url} title={p.title} className="mt-6 border-t border-ink/10 pt-5" />
+              <ShareButtons url={url} title={p.title} className="pt-2" />
+              </div>
+            </details>
           </div>
         </aside>
       </div>
