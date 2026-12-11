@@ -50,14 +50,14 @@ define('FOLLOWUP_AFTER_DAYS', (int) $env('FOLLOWUP_AFTER_DAYS', 3)); // cron: fo
 define('SALES_DIGEST_AFTER_HOURS', 24); // cron: daily digest to sales of leads still "new" after this many hours
 
 // ---------------------------------------------------------------- Social profiles (used in structured data)
-// Full URLs, e.g. 'https://www.instagram.com/yourhandle'. Leave empty to omit.
+// Full URLs. Leave empty to omit.
 define('SOCIAL_LINKS', array_values(array_filter([
-    $env('INSTAGRAM_URL', ''),
-    $env('FACEBOOK_URL', ''),
-    $env('X_URL', ''),
+    $env('INSTAGRAM_URL', 'https://www.instagram.com/solapsignature'),
+    $env('FACEBOOK_URL', 'https://www.facebook.com/share/1KtTrnBG3a/'),
+    $env('X_URL', 'https://x.com/solapgroup'),
     $env('LINKEDIN_URL', ''),
-    $env('YOUTUBE_URL', ''),
-    $env('TIKTOK_URL', ''),
+    $env('YOUTUBE_URL', 'https://www.youtube.com/@solapsignature'),
+    $env('TIKTOK_URL', 'https://www.tiktok.com/@solapsignature'),
 ])));
 
 // ---------------------------------------------------------------- Currency (default; editable in /admin)

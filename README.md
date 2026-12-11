@@ -179,9 +179,8 @@ Every image slot has a labelled sample in `frontend/public/images/placeholders/`
 | Team, testimonials | `avatar.svg` with "Sample" badges | Real people, in `TEAM` / `TESTIMONIALS` in `site.js` |
 | About page office | `office.svg` | `SITE.officePhoto` in `site.js` |
 | Video tour | "Video tour coming soon" panel | A YouTube/Vimeo link in the property's *Video tour URL* |
-| Social links | `…/your-handle` | Real profile URLs (repository variables or `SITE.social`) |
 
-Sample team members, testimonials, placeholder social links and the video placeholder appear only on the preview site. On a live site (`ALLOW_INDEXING=true`, or any cPanel build) they are hidden automatically until replaced, so a placeholder never goes public.
+Sample team members, testimonials and the video placeholder appear only on the preview site. On a live site (`ALLOW_INDEXING=true`, or any cPanel build) they are hidden automatically until replaced, so a placeholder never goes public.
 
 ## GitHub Pages edition (static preview)
 
@@ -245,7 +244,7 @@ All content shipped in this repository is **sample content**. Before going live:
 
 - [ ] Replace every sample property, price, payment plan, milestone and landmark in `/admin` with real, verified data. Delete the ones that don't exist.
 - [ ] Upload real photos. Placeholder images are marked "Sample image" (see *Sample images and placeholders*).
-- [ ] Replace the sample team and testimonials in `frontend/src/data/site.js`, and set your social profile links.
+- [ ] Replace the sample team and testimonials in `frontend/src/data/site.js`. (Social links are set: Instagram, Facebook, X, YouTube, TikTok.)
 - [ ] Set the real phone, WhatsApp number and sales email (*Site settings* on cPanel, repository variables on GitHub Pages), and the office addresses, RC number and social links in `frontend/src/data/site.js`.
 - [ ] Make sure enquiries reach you: Web3Forms key or Google Sheet on GitHub Pages; `MAIL_FROM`/`SALES_EMAIL` on cPanel. Send a test enquiry from each form.
 - [ ] Set current exchange rates (₦ per $, £, €, C$).

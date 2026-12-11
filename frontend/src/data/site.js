@@ -36,15 +36,15 @@ export const SITE = {
   rcNumber: '',
   hours: 'Mon–Sat, 8:00am – 6:00pm WAT',
   officePhoto: '/images/placeholders/office.svg', // replace with a real photo of your office
-  // Social profiles. Placeholders contain "your-handle"; set real URLs here or, on GitHub Pages,
-  // as repository variables (INSTAGRAM_URL, FACEBOOK_URL, X_URL, LINKEDIN_URL, YOUTUBE_URL, TIKTOK_URL).
+  // Solap Signature's social profiles (shown in the footer, mobile menu, About page and structured data).
+  // Empty = hidden. Repository variables (INSTAGRAM_URL, FACEBOOK_URL, …) override these on GitHub Pages.
   social: {
-    instagram: ENV.VITE_INSTAGRAM_URL || 'https://www.instagram.com/your-handle',
-    facebook: ENV.VITE_FACEBOOK_URL || 'https://www.facebook.com/your-handle',
-    x: ENV.VITE_X_URL || 'https://x.com/your-handle',
-    linkedin: ENV.VITE_LINKEDIN_URL || 'https://www.linkedin.com/company/your-handle',
-    youtube: ENV.VITE_YOUTUBE_URL || 'https://www.youtube.com/@your-handle',
-    tiktok: ENV.VITE_TIKTOK_URL || 'https://www.tiktok.com/@your-handle',
+    instagram: ENV.VITE_INSTAGRAM_URL || 'https://www.instagram.com/solapsignature',
+    facebook: ENV.VITE_FACEBOOK_URL || 'https://www.facebook.com/share/1KtTrnBG3a/',
+    x: ENV.VITE_X_URL || 'https://x.com/solapgroup',
+    linkedin: ENV.VITE_LINKEDIN_URL || '',
+    youtube: ENV.VITE_YOUTUBE_URL || 'https://www.youtube.com/@solapsignature',
+    tiktok: ENV.VITE_TIKTOK_URL || 'https://www.tiktok.com/@solapsignature',
   },
 };
 
