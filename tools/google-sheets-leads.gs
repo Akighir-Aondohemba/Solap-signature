@@ -15,10 +15,10 @@
  * Each lead becomes a row. Change the "status" column from "new" to "contacted" (or anything else)
  * once someone has replied, and the daily reminder stops listing it.
  */
-const SALES_EMAIL = '';          // e.g. 'sales@yourdomain.com' — gets a copy of every lead and the daily reminder
+const SALES_EMAIL = 'solapsignature@gmail.com'; // — gets a copy of every lead and the daily reminder
 const SEND_CONFIRMATION = true;  // email the buyer "we received your request" when they give an email address
 const COMPANY = 'Solap Signature';
-const WHATSAPP = '';             // e.g. '2348031234567' — shown in the confirmation email
+const WHATSAPP = '2349122650173';  // — shown in the confirmation email
 
 const COLUMNS = [
   'submitted_at', 'lead_type', 'name', 'phone', 'email', 'country', 'property', 'preferred_date',

@@ -457,8 +457,8 @@ function site_chrome(string $main): string
         . '<nav aria-label="Main"><a href="/properties">Properties</a> · <a href="/diaspora-investors">Diaspora Investors</a> · '
         . '<a href="/insights">Insights</a> · <a href="/about-solap-signature">About</a></nav></header>'
         . $main
-        . '<footer><p>' . e(LEGAL_NAME) . ' · Abuja &amp; Lagos, Nigeria · Tel: ' . e($s['sales_phone'])
-        . ' · Email: ' . e($s['sales_email']) . '</p></footer>';
+        . '<footer><p>' . e(LEGAL_NAME) . ' · ' . e(OFFICE_ADDRESS) . ' · Tel: ' . e(implode(', ', $s['phones']))
+        . ' · WhatsApp: +' . e($s['whatsapp_number']) . ' · Email: ' . e($s['sales_email']) . '</p></footer>';
 }
 
 function whatsapp_link(string $text): string
@@ -494,6 +494,7 @@ function organization_schema(): array
         'email'     => $s['sales_email'],
         'areaServed' => ['Abuja', 'Lagos'],
         'sameAs'    => SOCIAL_LINKS,
-        'address'   => ['@type' => 'PostalAddress', 'addressLocality' => 'Abuja', 'addressRegion' => 'FCT', 'addressCountry' => 'NG'],
+        'address'   => ['@type' => 'PostalAddress', 'streetAddress' => OFFICE_ADDRESS, 'addressLocality' => 'Abuja', 'addressRegion' => 'FCT', 'addressCountry' => 'NG'],
+        'contactPoint' => array_map(fn($ph) => ['@type' => 'ContactPoint', 'telephone' => $ph, 'contactType' => 'sales', 'areaServed' => 'NG', 'availableLanguage' => 'English'], $s['phones']),
     ];
 }

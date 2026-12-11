@@ -251,9 +251,10 @@ export const DEFAULT_SETTINGS = {
   eur_rate: 1700,
   cad_rate: 1080,
   booking_url: '',
-  whatsapp_number: import.meta.env.VITE_WHATSAPP_NUMBER || '2348000000000',
-  sales_phone: '+234 800 000 0000',
-  sales_email: 'sales@solapsignature.com',
+  whatsapp_number: import.meta.env.VITE_WHATSAPP_NUMBER || '2349122650173',
+  sales_phone: '+234 708 232 6409',
+  phones: ['+234 708 232 6409', '+234 703 350 1954', '+234 912 265 0173'],
+  sales_email: 'solapsignature@gmail.com',
 };
 
 const BOOKING_URL_ENV = import.meta.env.VITE_BOOKING_URL || '';

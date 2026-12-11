@@ -50,6 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'booking_url'     => $booking,
                     'whatsapp_number' => $whatsapp,
                     'sales_phone'     => post_str('sales_phone', 40),
+                    'phones'          => post_str('phones', 255),
                     'sales_email'     => $email,
                 ] as $key => $value) {
                     $stmt->execute([$key, $value]);
@@ -198,7 +199,8 @@ admin_header('Dashboard', 'dashboard');
     </div>
     <div class="row">
       <div><label>WhatsApp number <span class="hint">country code, digits only</span></label><input type="text" name="whatsapp_number" value="<?= e($s['whatsapp_number']) ?>" required></div>
-      <div><label>Sales phone</label><input type="text" name="sales_phone" value="<?= e($s['sales_phone']) ?>"></div>
+      <div><label>Main phone <span class="hint">used by "Call" buttons</span></label><input type="text" name="sales_phone" value="<?= e($s['sales_phone']) ?>"></div>
+      <div><label>All phone numbers <span class="hint">comma separated, shown on the site</span></label><input type="text" name="phones" value="<?= e(implode(', ', $s['phones'])) ?>"></div>
       <div><label>Lead notification email</label><input type="email" name="sales_email" value="<?= e($s['sales_email']) ?>" required></div>
       <div><label>Booking link <span class="hint">Calendly / Cal.com, optional</span></label><input type="url" name="booking_url" value="<?= e($s['booking_url']) ?>" placeholder="https://calendly.com/…"></div>
     </div>

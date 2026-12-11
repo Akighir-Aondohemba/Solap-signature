@@ -62,7 +62,7 @@ solap-signature/
      ```bash
      php -r "echo password_hash('a-long-unique-password', PASSWORD_DEFAULT), PHP_EOL;"
      ```
-   - `MAIL_FROM` must be a mailbox on your domain so lead notifications are delivered.
+   - `MAIL_FROM` must be a mailbox on your domain (e.g. `no-reply@yourdomain.com`), not Gmail, so lead emails aren't marked as spam. Lead notifications still go to `SALES_EMAIL` (solapsignature@gmail.com).
 5. **Permissions:** `uploads/` must be writable by PHP (755 is enough on most cPanel hosts running PHP as your user).
 6. **PHP version:** cPanel → *MultiPHP Manager* → PHP 8.2 or later, with `pdo_mysql`, `fileinfo` and `mbstring` enabled.
 7. Visit `/admin/`, log in, and set the USD rate, WhatsApp number, sales phone and notification email under *Site settings*.
@@ -245,7 +245,7 @@ All content shipped in this repository is **sample content**. Before going live:
 - [ ] Replace every sample property, price, payment plan, milestone and landmark in `/admin` with real, verified data. Delete the ones that don't exist.
 - [ ] Upload real photos. Placeholder images are marked "Sample image" (see *Sample images and placeholders*).
 - [ ] Replace the sample team and testimonials in `frontend/src/data/site.js`. (Social links are set: Instagram, Facebook, X, YouTube, TikTok.)
-- [ ] Set the real phone, WhatsApp number and sales email (*Site settings* on cPanel, repository variables on GitHub Pages), and the office addresses, RC number and social links in `frontend/src/data/site.js`.
+- [x] Phone numbers, business WhatsApp, email and Abuja head office address are set (editable in */admin → Site settings* on cPanel). Still to add: RC number in `frontend/src/data/site.js`.
 - [ ] Make sure enquiries reach you: Web3Forms key or Google Sheet on GitHub Pages; `MAIL_FROM`/`SALES_EMAIL` on cPanel. Send a test enquiry from each form.
 - [ ] Set current exchange rates (₦ per $, £, €, C$).
 - [ ] Only upload **redacted** document previews; full copies go to buyers' lawyers on request.

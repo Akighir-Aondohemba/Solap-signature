@@ -686,17 +686,18 @@ export const SEED_SETTINGS = {
   eur_rate: 1700,
   cad_rate: 1080,
   booking_url: ENV.VITE_BOOKING_URL || '',
-  whatsapp_number: ENV.VITE_WHATSAPP_NUMBER || '2348000000000',
-  sales_phone: ENV.VITE_SALES_PHONE || '+234 800 000 0000',
-  sales_email: ENV.VITE_SALES_EMAIL || 'sales@solapsignature.com',
+  whatsapp_number: ENV.VITE_WHATSAPP_NUMBER || '2349122650173', // business WhatsApp
+  sales_phone: ENV.VITE_SALES_PHONE || '+234 708 232 6409', // main number for "Call" buttons
+  phones: ['+234 708 232 6409', '+234 703 350 1954', '+234 912 265 0173'],
+  sales_email: ENV.VITE_SALES_EMAIL || 'solapsignature@gmail.com',
 };
 
 /** Sample group inspection days ("Inspection Saturdays"). Past dates are hidden automatically. */
 export const SEED_INSPECTION_DAYS = [
-  { id: 1, event_date: '2027-01-09', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, Abuja (address to be confirmed)', developments: 'Guzape Hills Terraces, Katampe Extension Semi-Detached Homes', capacity: 20, notes: 'Transport provided from the meeting point. Allow about 3 hours.' },
+  { id: 1, event_date: '2027-01-09', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, No. 50 Mambolo Street, Wuse Zone 2, Abuja', developments: 'Guzape Hills Terraces, Katampe Extension Semi-Detached Homes', capacity: 20, notes: 'Transport provided from the meeting point. Allow about 3 hours.' },
   { id: 2, event_date: '2027-01-16', start_time: '10:00', city: 'Lagos', meeting_point: 'Lekki Phase 1 site office (address to be confirmed)', developments: 'Lekki Phase 1 Smart Apartments, Ikoyi Signature Penthouse', capacity: 15, notes: 'Meet at the site office. Allow about 2 hours.' },
-  { id: 3, event_date: '2027-02-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, Abuja (address to be confirmed)', developments: 'Kaura Courtyard Homes, Dakwo Garden Estate Plots, Lugbe Starter Homes', capacity: 20, notes: 'Transport provided from the meeting point.' },
-  { id: 4, event_date: '2027-03-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, Abuja (address to be confirmed)', developments: 'Maitama Signature Residences, Guzape Hills Terraces', capacity: 20, notes: 'Transport provided from the meeting point.' },
+  { id: 3, event_date: '2027-02-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, No. 50 Mambolo Street, Wuse Zone 2, Abuja', developments: 'Kaura Courtyard Homes, Dakwo Garden Estate Plots, Lugbe Starter Homes', capacity: 20, notes: 'Transport provided from the meeting point.' },
+  { id: 4, event_date: '2027-03-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, No. 50 Mambolo Street, Wuse Zone 2, Abuja', developments: 'Maitama Signature Residences, Guzape Hills Terraces', capacity: 20, notes: 'Transport provided from the meeting point.' },
 ];
 
 /** Shape used by the pre-renderer and the dev fallback. */

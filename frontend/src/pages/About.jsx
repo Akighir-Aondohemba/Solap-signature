@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import SeoHead, { breadcrumbSchema } from '../components/SeoHead.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
-import { SITE, STATUS_LABELS, TEAM, assetUrl, organizationSchema, visible } from '../data/site.js';
+import { SITE, STATUS_LABELS, TEAM, assetUrl, directionsUrl, organizationSchema, telHref, visible } from '../data/site.js';
+import { whatsappUrl } from '../utils/tracking.js';
 import { SocialLinks } from '../components/SocialIcons.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import { getProperties, useApiData, useInitialData, useSettings } from '../utils/api.js';
@@ -134,9 +135,20 @@ export default function About() {
             <div className="p-6">
             <h3 className="font-semibold">Visit or call us</h3>
             <ul className="mt-3 space-y-2 text-sm text-ink/80">
-              {SITE.offices.map((o) => <li key={o.city}><strong>{o.city}:</strong> {o.address}</li>)}
-              <li><strong>Phone:</strong> {settings.sales_phone}</li>
-              <li><strong>Email:</strong> {settings.sales_email}</li>
+              {SITE.offices.map((o) => (
+                <li key={o.city}>
+                  <strong>{o.label}:</strong> {o.address}{' '}
+                  <a className="font-semibold text-gold-dark underline" href={directionsUrl(o.address)} target="_blank" rel="noopener">Get directions</a>
+                </li>
+              ))}
+              <li>
+                <strong>Phone:</strong>{' '}
+                {(settings.phones || [settings.sales_phone]).map((ph, i) => (
+                  <span key={ph}>{i ? ', ' : ''}<a className="underline" href={telHref(ph)}>{ph}</a></span>
+                ))}
+              </li>
+              <li><strong>WhatsApp:</strong> <a className="underline" href={whatsappUrl(settings.whatsapp_number, 'Hello Solap Signature, I have an enquiry.')} target="_blank" rel="noopener">+{settings.whatsapp_number.replace(/^(\d{3})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4')}</a></li>
+              <li><strong>Email:</strong> <a className="underline" href={`mailto:${settings.sales_email}`}>{settings.sales_email}</a></li>
               <li><strong>Hours:</strong> {SITE.hours}</li>
             </ul>
             <SocialLinks className="mt-5" />

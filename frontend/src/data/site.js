@@ -28,11 +28,9 @@ export const SITE = {
   defaultDescription:
     'Solap Signature develops and sells verified luxury homes and land in Abuja and Lagos, with title documents open for inspection, flexible payment plans and dated construction updates.',
   defaultOgImage: '/images/og-default.png',
-  // TODO: confirm office addresses, RC number and social handles.
-  offices: [
-    { city: 'Abuja', address: 'Head office address, Abuja, FCT' },
-    { city: 'Lagos', address: 'Lagos office address, Lagos' },
-  ],
+  // Head office (add a Lagos office here if one opens). TODO: RC number.
+  offices: [{ city: 'Abuja', label: 'Head office', address: 'No. 50, Mambolo Street, Wuse Zone 2, Abuja, FCT' }],
+  address: { street: 'No. 50, Mambolo Street, Wuse Zone 2', locality: 'Abuja', region: 'FCT', country: 'NG' },
   rcNumber: '',
   hours: 'Mon–Sat, 8:00am – 6:00pm WAT',
   officePhoto: '/images/placeholders/office.svg', // replace with a real photo of your office
@@ -101,6 +99,11 @@ export const TITLE_DOCUMENTS = [
   'Gazette (Excision)',
 ];
 
+/** tel: link for a displayed number ("+234 708 232 6409" → "tel:+2347082326409"). */
+export const telHref = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`;
+/** Google Maps directions to an address. */
+export const directionsUrl = (address) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
 export const absoluteUrl = (path = '/') =>
   /^https?:\/\//i.test(path) ? path : SITE.url + (path.startsWith('/') ? path : '/' + path);
 
@@ -116,10 +119,13 @@ export const organizationSchema = (settings = {}) => ({
   description: SITE.defaultDescription,
   telephone: settings.sales_phone,
   email: settings.sales_email,
+  contactPoint: (settings.phones || [settings.sales_phone]).filter(Boolean).map((telephone) => ({
+    '@type': 'ContactPoint', telephone, contactType: 'sales', areaServed: 'NG', availableLanguage: 'English',
+  })),
   areaServed: [
     { '@type': 'City', name: 'Abuja' },
     { '@type': 'City', name: 'Lagos' },
   ],
-  address: { '@type': 'PostalAddress', addressLocality: 'Abuja', addressRegion: 'FCT', addressCountry: 'NG' },
+  address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, addressLocality: SITE.address.locality, addressRegion: SITE.address.region, addressCountry: SITE.address.country },
   sameAs: Object.values(SITE.social).filter((u) => !isPlaceholderUrl(u)),
 });

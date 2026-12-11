@@ -42,7 +42,7 @@ export function PrivacyPolicy() {
       <p>{SITE.legalName} ("we", "us") respects your privacy. This policy explains what personal data we collect through this website, why, and the rights you have under the Nigeria Data Protection Act 2023 (NDPA) and, where it applies to you, other data protection laws such as the UK or EU GDPR.</p>
 
       <h2>Who is responsible for your data</h2>
-      <p>{SITE.legalName}{SITE.rcNumber ? `, RC ${SITE.rcNumber}` : ' [RC number]'}, [registered office address], is the data controller. Contact us about privacy at <a href={`mailto:${s.sales_email}`}>{s.sales_email}</a> [or a dedicated privacy / data protection officer email].</p>
+      <p>{SITE.legalName}{SITE.rcNumber ? `, RC ${SITE.rcNumber}` : ' [RC number]'}, with its head office at {SITE.offices[0].address} [and registered office at …, if different], is the data controller. Contact us about privacy at <a href={`mailto:${s.sales_email}`}>{s.sales_email}</a> [or a dedicated privacy / data protection officer email].</p>
 
       <h2>What we collect</h2>
       <ul>

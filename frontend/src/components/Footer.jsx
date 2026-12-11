@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { SITE, CITIES } from '../data/site.js';
+import { SITE, CITIES, directionsUrl, telHref } from '../data/site.js';
 import { useSettings } from '../utils/api.js';
 import { trackCall, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
 import { Logo } from './Navbar.jsx';
@@ -65,21 +65,25 @@ export default function Footer() {
         <div>
           <h2 className="footer-heading">Talk to sales</h2>
           <ul className="space-y-2 text-sm">
-            <li>
-              <a className="footer-link" href={`tel:${settings.sales_phone.replace(/[^\d+]/g, '')}`} onClick={() => trackCall('footer')}>
-                {settings.sales_phone}
-              </a>
-            </li>
+            {(settings.phones || [settings.sales_phone]).map((ph) => (
+              <li key={ph}>
+                <a className="footer-link" href={telHref(ph)} onClick={() => trackCall('footer')}>{ph}</a>
+              </li>
+            ))}
             <li>
               <a className="footer-link" href={whatsappUrl(settings.whatsapp_number, 'Hello Solap Signature, I have an enquiry.')}
                 target="_blank" rel="noopener" onClick={() => trackWhatsApp('footer')}>
-                WhatsApp chat
+                WhatsApp: +{settings.whatsapp_number.replace(/^(\d{3})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4')}
               </a>
             </li>
             <li><a className="footer-link" href={`mailto:${settings.sales_email}`}>{settings.sales_email}</a></li>
             <li className="text-white/60">{SITE.hours}</li>
             {SITE.offices.map((o) => (
-              <li key={o.city} className="text-white/60">{o.address}</li>
+              <li key={o.city}>
+                <a className="footer-link text-white/70" href={directionsUrl(o.address)} target="_blank" rel="noopener">
+                  {o.label}: {o.address}
+                </a>
+              </li>
             ))}
           </ul>
         </div>

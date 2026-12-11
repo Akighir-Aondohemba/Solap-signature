@@ -72,6 +72,7 @@ function settings(): array
         'whatsapp_number' => WHATSAPP_NUMBER,
         'sales_phone'     => SALES_PHONE,
         'sales_email'     => SALES_EMAIL,
+        'phones'          => SALES_PHONES,
     ];
     try {
         foreach (db()->query('SELECT setting_key, setting_value FROM settings') as $row) {
@@ -86,6 +87,10 @@ function settings(): array
         $cache[$rate] = (float) $cache[$rate];
     }
     $cache['whatsapp_number'] = preg_replace('/\D+/', '', (string) $cache['whatsapp_number']);
+    // All phone numbers as a list, main number first.
+    $phones = array_values(array_filter(array_map('trim', explode(',', (string) $cache['phones']))));
+    $cache['phones'] = array_values(array_unique(array_merge([$cache['sales_phone']], $phones)));
+    $cache['office_address'] = OFFICE_ADDRESS;
     return $cache;
 }
 

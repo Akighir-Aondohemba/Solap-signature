@@ -39,10 +39,12 @@ define('ADMIN_USERNAME', $env('ADMIN_USERNAME', 'admin'));
 define('ADMIN_PASSWORD_HASH', $env('ADMIN_PASSWORD_HASH', ''));
 
 // ---------------------------------------------------------------- Sales contact (defaults; editable in /admin)
-define('WHATSAPP_NUMBER', $env('WHATSAPP_NUMBER', '2348000000000'));  // international format, digits only
-define('SALES_PHONE', $env('SALES_PHONE', '+234 800 000 0000'));
-define('SALES_EMAIL', $env('SALES_EMAIL', 'sales@solapsignature.com'));   // receives lead notifications
-define('MAIL_FROM', $env('MAIL_FROM', 'no-reply@solapsignature.com'));    // must be a mailbox on your domain
+define('WHATSAPP_NUMBER', $env('WHATSAPP_NUMBER', '2349122650173'));  // business WhatsApp, international format, digits only
+define('SALES_PHONE', $env('SALES_PHONE', '+234 708 232 6409'));        // main number for "Call" buttons
+define('SALES_PHONES', $env('SALES_PHONES', '+234 708 232 6409, +234 703 350 1954, +234 912 265 0173')); // all numbers shown on the site
+define('SALES_EMAIL', $env('SALES_EMAIL', 'solapsignature@gmail.com'));   // shown on the site and receives lead notifications
+define('OFFICE_ADDRESS', $env('OFFICE_ADDRESS', 'No. 50, Mambolo Street, Wuse Zone 2, Abuja, FCT'));
+define('MAIL_FROM', $env('MAIL_FROM', 'no-reply@solapsignature.com'));    // must be a mailbox on YOUR domain (not Gmail), or emails land in spam
 
 // ---------------------------------------------------------------- Lead follow-up
 define('LEAD_CONFIRMATION_EMAIL', true); // email every lead who gives an address a "we received your request" reply
