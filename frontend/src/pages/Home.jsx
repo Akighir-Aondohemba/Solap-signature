@@ -11,6 +11,7 @@ import RecentlyViewed from '../components/RecentlyViewed.jsx';
 import { AREAS } from '../data/areas.js';
 import IllustrativeTag from '../components/IllustrativeTag.jsx';
 import Img from '../components/Img.jsx';
+import { formatNGN } from '../utils/currency.js';
 
 export const HOME_FAQS = [
   {
@@ -38,6 +39,8 @@ const PILLARS = [
   ['Capital appreciation', 'Prime and emerging districts in Abuja and Lagos selected for long-term value.', 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],
 ];
 
+const CITY_PHOTOS = { Abuja: '/images/stock/city-abuja.jpg', Lagos: '/images/stock/city-lagos-2.jpg' };
+
 const STEPS = [
   ['Inspect', 'Visit in person or join a live video inspection.'],
   ['Verify', 'Your lawyer reviews the title and survey documents.'],
@@ -60,6 +63,15 @@ export default function Home() {
   const insights = (insightsJson?.data || []).slice(0, 3);
   const developmentCount = properties.length;
   const areaCount = new Set(properties.map((p) => p.area)).size;
+  const prices = properties.map((p) => Number(p.price_ngn)).filter((n) => n > 0);
+  const lowestPrice = prices.length ? Math.min(...prices) : 0;
+  const longestPlan = Math.max(0, ...properties.flatMap((p) => (p.payment_plans || []).map((pl) => Number(pl.duration_months) || 0)));
+  const STATS = [
+    ['Active developments', developmentCount],
+    ['Districts in Abuja & Lagos', areaCount],
+    ['Homes & land from', lowestPrice ? formatNGN(lowestPrice, { compact: true }) : 0],
+    ['Interest-free plans up to', longestPlan ? `${longestPlan} months` : 0],
+  ].filter(([, v]) => v);
 
   const [search, setSearch] = useState({ city: '', type: '', budget: '' });
   const submitSearch = (e) => {
@@ -93,7 +105,7 @@ export default function Home() {
         ]}
       >
         <link rel="preload" as="image" type="image/webp" fetchpriority="high" imageSizes="100vw"
-          imageSrcSet={['480', '720', '960', '1600'].map((w) => `${assetUrl(`/images/stock/exterior-detached-${w}.webp`)} ${w}w`).join(', ')} />
+          imageSrcSet={['480', '720', '960', '1600'].map((w) => `${assetUrl(`/images/stock/exterior-tower-${w}.webp`)} ${w}w`).join(', ')} />
         {import.meta.env.VITE_GOOGLE_SITE_VERIFICATION ? <meta name="google-site-verification" content={import.meta.env.VITE_GOOGLE_SITE_VERIFICATION} /> : null}
         {import.meta.env.VITE_BING_SITE_VERIFICATION ? <meta name="msvalidate.01" content={import.meta.env.VITE_BING_SITE_VERIFICATION} /> : null}
       </SeoHead>
@@ -101,18 +113,21 @@ export default function Home() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink text-white">
         <div className="absolute inset-0" aria-hidden="true">
-          <Img src="/images/stock/exterior-detached.jpg" sizes="100vw" alt="" className="h-full w-full object-cover" fetchpriority="high" />
+          <Img src="/images/stock/exterior-tower.jpg" sizes="100vw" alt="" className="h-full w-full object-cover object-right" fetchpriority="high" />
         </div>
-        <IllustrativeTag src="/images/stock/exterior-detached.jpg" className="bottom-3 left-3" />
+        <IllustrativeTag src="/images/stock/exterior-tower.jpg" className="bottom-3 left-3" />
         {/* Photo stays visible: dark only where the text sits (full overlay on phones, left side on desktop). */}
-        <div className="absolute inset-0 bg-ink/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/65 lg:to-ink/0" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/80 to-ink/90 lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/10" aria-hidden="true" />
         <div className="container-site relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-28">
           <div>
             <p className="eyebrow !text-gold-light">Abuja · Lagos · Diaspora-ready</p>
             <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">
-              Verified luxury homes &amp; land, <span className="text-gold">documented before you pay.</span>
+              Verified luxury homes &amp; land, <span className="text-gold-light">documented before you pay.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-white/80">
+            <p className="mt-5 max-w-xl text-base text-white/85 sm:hidden">
+              Homes and land in Abuja and Lagos, with titles open to your lawyer and flexible payment plans.
+            </p>
+            <p className="mt-6 hidden max-w-xl text-lg text-white/85 sm:block">
               Solap Signature builds and sells investor-grade properties in Maitama, Guzape, Katampe Extension, Lekki Phase 1,
               Ikoyi and more, with titles open for inspection, flexible payment plans and dated construction updates.
             </p>
@@ -122,7 +137,7 @@ export default function Home() {
                 Book a free inspection
               </button>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
+            <ul className="mt-8 hidden flex-wrap gap-x-6 gap-y-2 text-sm text-white/80 sm:flex">
               <li>✓ Titles open to your lawyer</li>
               <li>✓ Live video inspections</li>
               <li>✓ Up to 24-month payment plans</li>
@@ -165,14 +180,18 @@ export default function Home() {
       </section>
 
       {/* PROOF BAR */}
-      <section className="border-b border-ink/10 bg-white" aria-label="At a glance">
-        <dl className="container-site grid grid-cols-2 gap-6 py-8 text-center md:grid-cols-4">
-          <div><dt className="text-xs uppercase tracking-wider text-ink/60">Active developments</dt><dd className="font-serif text-3xl font-semibold">{developmentCount || '—'}</dd></div>
-          <div><dt className="text-xs uppercase tracking-wider text-ink/60">Prime districts</dt><dd className="font-serif text-3xl font-semibold">{areaCount || '—'}</dd></div>
-          <div><dt className="text-xs uppercase tracking-wider text-ink/60">Cities</dt><dd className="font-serif text-3xl font-semibold">Abuja &amp; Lagos</dd></div>
-          <div><dt className="text-xs uppercase tracking-wider text-ink/60">Inspections</dt><dd className="font-serif text-3xl font-semibold">On-site &amp; video</dd></div>
-        </dl>
-      </section>
+      {STATS.length ? (
+        <section className="border-b border-ink/10 bg-white" aria-label="At a glance">
+          <dl className={`container-site grid grid-cols-2 gap-y-8 py-10 text-center ${STATS.length > 3 ? 'md:grid-cols-4' : 'md:grid-cols-3'} md:divide-x md:divide-ink/10`}>
+            {STATS.map(([label, value]) => (
+              <div key={label} className="flex flex-col-reverse gap-1 px-4">
+                <dt className="text-xs uppercase tracking-wider text-ink/60">{label}</dt>
+                <dd className="font-serif text-3xl font-semibold text-ink sm:text-4xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
 
       {/* FEATURED */}
       <section className="section" aria-labelledby="featured-heading">
@@ -203,11 +222,24 @@ export default function Home() {
             </div>
             <Link to="/areas" className="btn-outline">All area guides</Link>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {AREAS.map((a) => (
-              <Link key={a.slug} to={`/areas/${a.slug}`} className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium transition hover:border-gold hover:bg-gold/10">
-                {a.name} <span className="text-ink/60">· {a.city}</span>
-              </Link>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {Object.entries(CITY_PHOTOS).map(([city, photo]) => (
+              <div key={city} className="relative isolate overflow-hidden rounded-3xl bg-ink text-white shadow-card">
+                <Img src={photo} sizes="(min-width: 768px) 50vw, 100vw" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" aria-hidden="true" />
+                <div className="flex min-h-[320px] flex-col justify-end p-6 sm:p-8">
+                  <h3 className="font-serif text-3xl font-semibold">{city}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {AREAS.filter((a) => a.city === city).map((a) => (
+                      <li key={a.slug}>
+                        <Link to={`/areas/${a.slug}`} className="inline-block rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-sm transition hover:border-gold-light hover:bg-white/20">
+                          {a.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -318,14 +350,14 @@ export default function Home() {
       {/* FINAL CTA */}
       <section className="section">
         <div className="container-site">
-          <div className="rounded-3xl bg-gold px-6 py-12 text-center sm:px-12">
-            <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">See it for yourself this week</h2>
-            <p className="mx-auto mt-3 max-w-xl text-ink/80">Book a free on-site or video inspection. No obligation, and your lawyer is welcome.</p>
+          <div className="rounded-3xl bg-leaf px-6 py-14 text-center text-white sm:px-12">
+            <h2 className="font-serif text-3xl font-semibold text-white sm:text-4xl">See it for yourself this week</h2>
+            <p className="mx-auto mt-3 max-w-xl text-white/85">Book a free on-site or video inspection. No obligation, and your lawyer is welcome.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button type="button" className="btn-primary" onClick={() => openLead({ type: 'inspection' })}>Book inspection</button>
-              <button type="button" className="btn-outline !border-ink" onClick={() => openLead({ type: 'callback' })}>Request a call back</button>
+              <button type="button" className="btn-gold" onClick={() => openLead({ type: 'inspection' })}>Book inspection</button>
+              <button type="button" className="btn-outline-light" onClick={() => openLead({ type: 'callback' })}>Request a call back</button>
             </div>
-            <p className="mt-6 text-sm text-ink/80">
+            <p className="mt-6 text-sm text-white/85">
               Prefer a group visit? <Link to="/inspection-days" className="font-semibold underline">Join an inspection day</Link>
               {' · '}Realtor? <Link to="/partners" className="font-semibold underline">Become a partner</Link>
             </p>
