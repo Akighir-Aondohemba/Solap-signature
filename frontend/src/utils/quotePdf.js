@@ -9,7 +9,7 @@ import { buildSchedule } from './paymentSchedule.js';
 
 const GREEN = [0, 82, 0];
 const ORANGE = [248, 82, 0];
-const INK = [17, 17, 17];
+const INK = [14, 26, 20];
 const GREY = [110, 110, 110];
 const NGN = (n) => `NGN ${formatNumber(n)}`;
 const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

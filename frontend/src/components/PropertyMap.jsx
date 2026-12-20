@@ -52,7 +52,7 @@ export default function PropertyMap({ properties, format }) {
     pts.forEach((p) => {
       L.marker([p.latitude, p.longitude], { icon, title: p.title })
         .bindPopup(
-          `<a href="${esc(assetUrl(`/properties/${p.slug}`))}" style="font-weight:600;color:#111">${esc(p.title)}</a>` +
+          `<a href="${esc(assetUrl(`/properties/${p.slug}`))}" style="font-weight:600;color:#0E1A14">${esc(p.title)}</a>` +
             `<br><span style="color:#555">${esc(p.area)}, ${esc(p.city)}</span>` +
             `<br><strong>${esc(format(p.price_ngn, { compact: true }))}</strong> · ${esc(p.title_document)}`
         )
