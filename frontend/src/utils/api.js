@@ -30,8 +30,9 @@ async function request(file, { params, method = 'GET', body, signal } = {}) {
   const res = await fetch(`${API_BASE}/${file}${query}`, {
     method,
     signal,
-    headers: body ? { 'Content-Type': 'application/json', Accept: 'application/json' } : { Accept: 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
+    // FormData (file uploads) sets its own multipart Content-Type; everything else is JSON.
+    headers: body && !(body instanceof FormData) ? { 'Content-Type': 'application/json', Accept: 'application/json' } : { Accept: 'application/json' },
+    body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined,
     credentials: 'same-origin',
   });
   let json = null;
@@ -153,6 +154,25 @@ async function sendToSheets(record) {
   }
 }
 
+/** CV uploads for job applications: PDF or Word, up to 5 MB (checked again on the server / in Apps Script). */
+export const CV_MAX_BYTES = 5 * 1024 * 1024;
+export const CV_EXTENSIONS = ['pdf', 'doc', 'docx'];
+export function cvError(file) {
+  if (!file) return 'Please upload your CV (PDF or Word, up to 5 MB).';
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (!CV_EXTENSIONS.includes(ext)) return 'Please upload your CV as a PDF or Word document (.pdf, .doc or .docx).';
+  if (file.size > CV_MAX_BYTES) return 'Your CV is larger than 5 MB. Please save a smaller copy (for example, export it as PDF) and try again.';
+  if (file.size === 0) return 'That file is empty. Please choose your CV again.';
+  return '';
+}
+const fileToBase64 = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
 /**
  * Static edition: there is no server to store leads, so the request is handed to WhatsApp
  * with every detail pre-filled. The visitor taps "Send" in WhatsApp to deliver it.
@@ -168,6 +188,7 @@ async function staticLead(payload) {
   if (['brochure', 'newsletter', 'documents', 'partner', 'career'].includes(type) && !payload.email) errors.email = 'Please enter your email address.';
   if (type === 'alerts' && !payload.phone && !payload.email) errors.email = 'Enter an email or a WhatsApp number for your alerts.';
   if (payload.lead_type === 'inspection' && !payload.preferred_date) errors.preferred_date = 'Please choose an inspection date.';
+  if (type === 'career' && cvError(payload.cv_file)) errors.cv = cvError(payload.cv_file);
   if (Object.keys(errors).length) throw new ApiError('Please correct the highlighted fields.', 422, errors);
   if (payload.website) return { success: true, message: 'Thank you.' };
 
@@ -186,6 +207,7 @@ async function staticLead(payload) {
     payload.city && `City: ${payload.city}`,
     payload.message && `Note: ${payload.message}`,
     payload.referral_code && `Referred by partner: ${payload.referral_code}`,
+    payload.cv_file && `CV: ${payload.cv_file.name} (I will attach it in this chat)`,
   ].filter(Boolean);
   const whatsapp_url = `https://wa.me/${String(SEED.settings.whatsapp_number).replace(/\D/g, '')}?text=${encodeURIComponent(lines.join('\n'))}`;
 
@@ -208,9 +230,27 @@ async function staticLead(payload) {
     company: payload.company || '',
     city: payload.city || '',
     page_url: payload.page_url || '',
+    cv_name: payload.cv_file ? payload.cv_file.name : '',
   };
   const subject = `New ${LEAD_LABELS[type] || 'enquiry'}: ${record.name || record.email}${property ? ` (${property.title})` : ''}`;
-  const [mailed, sheeted] = await Promise.all([sendToWeb3Forms(record, subject), sendToSheets(record)]);
+  // The CV itself goes only to the Google Sheet script, which saves it to a private Drive folder and
+  // attaches it to the notification email. Web3Forms receives the details without the file.
+  const sheetRecord = payload.cv_file
+    ? { ...record, cv_type: payload.cv_file.type || '', cv_base64: await fileToBase64(payload.cv_file) }
+    : record;
+  const [mailed, sheeted] = await Promise.all([sendToWeb3Forms(record, subject), sendToSheets(sheetRecord)]);
+
+  // A CV can only be stored by the Google Sheet script. Without it, ask the applicant to send the file on WhatsApp.
+  if (payload.cv_file && !sheeted) {
+    return {
+      success: true,
+      message: mailed
+        ? 'Your details have been received. To complete your application, tap below and attach your CV in the WhatsApp chat.'
+        : 'Almost done: tap below to send your application on WhatsApp, then attach your CV in the chat.',
+      whatsapp_url,
+      via_whatsapp: true,
+    };
+  }
 
   if (mailed || sheeted) {
     const messages = {
@@ -235,7 +275,21 @@ async function staticLead(payload) {
   };
 }
 
-export const submitLead = (payload) => (STATIC_MODE ? staticLead(payload) : request('leads.php', { method: 'POST', body: payload }));
+/** Payloads with a CV are sent to the PHP API as multipart form data; the rest as JSON. */
+function toFormData(payload) {
+  const data = new FormData();
+  for (const [k, v] of Object.entries(payload)) {
+    if (v === undefined || v === null) continue;
+    if (k === 'cv_file') data.append('cv', v, v.name);
+    else data.append(k, String(v));
+  }
+  return data;
+}
+
+export const submitLead = (payload) =>
+  STATIC_MODE
+    ? staticLead(payload)
+    : request('leads.php', { method: 'POST', body: payload.cv_file ? toFormData(payload) : payload });
 
 // ------------------------------------------------------------------ Initial (pre-rendered) data
 
