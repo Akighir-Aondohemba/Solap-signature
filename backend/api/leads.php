@@ -5,7 +5,8 @@
  * {
  *   "lead_type": "inspection" | "brochure" | "callback" | "diaspora" | "enquiry"
  *                | "documents" (verification pack) | "alerts" (new listings) | "newsletter"
- *                | "quote" (payment-plan PDF) | "partner" (realtor programme application),
+ *                | "quote" (payment-plan PDF) | "partner" (realtor programme application)
+ *                | "career" (job application from /careers; role and CV link are in "message"),
  *   "referral_code": "ADA123",  // from a partner's ?ref= link (optional)
  *   "company": "", "city": "",  // partner applications
  *   "name": "Ada Obi", "phone": "+2348012345678", "email": "ada@example.com",
@@ -75,7 +76,7 @@ run_api(function (): void {
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Please enter a valid email address.';
     }
-    if (in_array($leadType, ['brochure', 'newsletter', 'documents', 'partner'], true) && $email === '') {
+    if (in_array($leadType, ['brochure', 'newsletter', 'documents', 'partner', 'career'], true) && $email === '') {
         $errors['email'] = 'Please enter your email address.';
     }
     if ($leadType === 'alerts' && $phone === '' && $email === '') {
@@ -154,6 +155,7 @@ run_api(function (): void {
             'diaspora' => 'a diaspora call request', 'enquiry' => 'an enquiry', 'documents' => 'a document pack request',
             'alerts' => 'a property alert sign-up', 'newsletter' => 'a newsletter sign-up',
             'quote' => 'a payment schedule request', 'partner' => 'a partner programme application',
+            'career' => 'a job application',
         ][$leadType],
         $leadId,
         $property ? ' for ' . $property['title'] : ''
@@ -170,6 +172,7 @@ run_api(function (): void {
         'newsletter' => 'Thank you for subscribing. Look out for our next investor update.',
         'quote'      => 'Your payment schedule is ready to download. An advisor will be in touch to answer any questions.',
         'partner'    => 'Thank you for applying. We will review your application and send your partner code and referral link within 2 business days.',
+        'career'     => 'Thank you for applying. We read every application and will contact you by phone or email if you are shortlisted.',
     ];
 
     json_response([
@@ -233,6 +236,7 @@ function confirm_to_lead(string $email, string $name, string $type, ?array $prop
         'quote'      => "Here is a copy of your payment schedule request$about. An advisor will be in touch to answer any questions.",
         'partner'    => 'Thank you for applying to the Solap partner programme. We will review your application and send your partner code within 2 business days.',
         'enquiry'    => 'We have received your enquiry and will respond shortly.',
+        'career'     => 'Thank you for applying for a role at Solap Signature. We read every application and will contact you if you are shortlisted. We never charge candidates any fee at any stage of recruitment.',
     ][$type] ?? 'We have received your request.';
     $body = "Hello $first,\n\n$what\n\n"
         . 'Need us sooner? Chat with us on WhatsApp: https://wa.me/' . $s['whatsapp_number'] . "\n"

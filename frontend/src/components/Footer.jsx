@@ -44,6 +44,7 @@ export default function Footer() {
             <li><Link className="footer-link" to="/diaspora-investors">Diaspora investors</Link></li>
             <li><Link className="footer-link" to="/insights">Insights & guides</Link></li>
             <li><Link className="footer-link" to="/about-solap-signature">About Solap Signature</Link></li>
+            <li><Link className="footer-link" to="/careers">Careers</Link></li>
           </ul>
         </div>
 

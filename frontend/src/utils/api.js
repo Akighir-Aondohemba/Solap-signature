@@ -120,6 +120,7 @@ const LEAD_LABELS = {
   newsletter: 'Newsletter sign-up',
   quote: 'Payment schedule request',
   partner: 'Partner programme application',
+  career: 'Job application',
 };
 
 // Static-edition lead destinations (set as GitHub repository variables, see README).
@@ -164,7 +165,7 @@ async function staticLead(payload) {
   if ((payload.phone || !phoneOptional) && !/^\+?[0-9][0-9\s\-().]{6,24}$/.test(payload.phone || ''))
     errors.phone = 'Please enter a valid phone number, with country code if outside Nigeria.';
   if (payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) errors.email = 'Please enter a valid email address.';
-  if (['brochure', 'newsletter', 'documents', 'partner'].includes(type) && !payload.email) errors.email = 'Please enter your email address.';
+  if (['brochure', 'newsletter', 'documents', 'partner', 'career'].includes(type) && !payload.email) errors.email = 'Please enter your email address.';
   if (type === 'alerts' && !payload.phone && !payload.email) errors.email = 'Enter an email or a WhatsApp number for your alerts.';
   if (payload.lead_type === 'inspection' && !payload.preferred_date) errors.preferred_date = 'Please choose an inspection date.';
   if (Object.keys(errors).length) throw new ApiError('Please correct the highlighted fields.', 422, errors);
@@ -219,13 +220,16 @@ async function staticLead(payload) {
       newsletter: 'Thank you for subscribing. Look out for our next investor update.',
       quote: 'Your payment schedule is ready to download. An advisor will be in touch to answer any questions.',
       partner: 'Thank you for applying. We will review your application and send your partner code and referral link within 2 business days.',
+      career: 'Thank you for applying. We read every application and will contact you by phone or email if you are shortlisted.',
     };
     return { success: true, message: messages[type] || 'Thank you! Our team will be in touch shortly.', whatsapp_url, via_whatsapp: false };
   }
   // No lead destination configured (or it failed): hand the request to WhatsApp.
   return {
     success: true,
-    message: 'Almost done: tap the button below to send your request to our sales team on WhatsApp.',
+    message: type === 'career'
+      ? 'Almost done: tap the button below to send your application to our team on WhatsApp.'
+      : 'Almost done: tap the button below to send your request to our sales team on WhatsApp.',
     whatsapp_url,
     via_whatsapp: true,
   };

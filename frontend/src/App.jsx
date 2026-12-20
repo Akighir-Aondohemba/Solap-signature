@@ -18,6 +18,7 @@ import AreaPage from './pages/AreaPage.jsx';
 import CompareTray from './components/CompareTray.jsx';
 import CookieConsent from './components/CookieConsent.jsx';
 import Partners from './pages/Partners.jsx';
+import Careers from './pages/Careers.jsx';
 import InspectionDays from './pages/InspectionDays.jsx';
 import { PrivacyPolicy, Terms } from './pages/Legal.jsx';
 import FloatingWhatsApp from './components/FloatingWhatsApp.jsx';
@@ -38,6 +39,7 @@ export const PRERENDER_ROUTES = [
   { path: '/areas', file: 'areas.html' },
   { path: '/compare', file: 'compare.html' },
   { path: '/partners', file: 'partners.html' },
+  { path: '/careers', file: 'careers.html' },
   { path: '/inspection-days', file: 'inspection-days.html' },
   { path: '/privacy-policy', file: 'privacy-policy.html' },
   { path: '/terms', file: 'terms.html' },
@@ -89,6 +91,7 @@ export default function App({ initialData = {} }) {
                   <Route path="/areas/:slug" element={<AreaPage />} />
                   <Route path="/compare" element={<Compare />} />
                   <Route path="/partners" element={<Partners />} />
+                  <Route path="/careers" element={<Careers />} />
                   <Route path="/inspection-days" element={<InspectionDays />} />
                   <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                   <Route path="/terms" element={<Terms />} />

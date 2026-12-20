@@ -48,7 +48,7 @@ if (FOLLOWUP_AFTER_DAYS > 0) {
         "SELECT l.id, l.name, l.email, l.lead_type, p.title AS property
            FROM leads l LEFT JOIN properties p ON p.id = l.property_id
           WHERE l.status = 'new' AND l.email <> '' AND l.followup_sent_at IS NULL
-            AND l.lead_type NOT IN ('newsletter', 'partner', 'alerts')
+            AND l.lead_type NOT IN ('newsletter', 'partner', 'alerts', 'career')
             AND l.created_at < (NOW() - INTERVAL ? DAY)
           LIMIT 100"
     );
