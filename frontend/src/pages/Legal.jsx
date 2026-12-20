@@ -58,6 +58,7 @@ export function PrivacyPolicy() {
         <li>To respond to your enquiry, arrange inspections, send brochures, payment schedules and documents, and follow up: <em>to take steps at your request before a contract</em>, and our <em>legitimate interest</em> in answering prospective buyers.</li>
         <li>To send property alerts and our newsletter: <em>your consent</em>, which you can withdraw at any time.</li>
         <li>To credit referral partners for introductions: our <em>legitimate interest</em> in running the partner programme.</li>
+        <li>To consider job applications made through our careers page, including the CV link and details you send: <em>your consent</em>, which you can withdraw at any time. Unsuccessful applications are kept for up to [12 months] so we can contact you about future roles, then deleted.</li>
         <li>To measure and improve the website through analytics cookies: <em>your consent</em>.</li>
         <li>To keep records required by law, for example anti-money-laundering and tax rules on property sales: <em>legal obligation</em>.</li>
       </ul>

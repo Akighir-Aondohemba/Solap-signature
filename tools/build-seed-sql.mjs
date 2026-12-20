@@ -130,7 +130,7 @@ CREATE TABLE \`insights\` (
 
 CREATE TABLE \`leads\` (
   \`id\`              INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  \`lead_type\`       ENUM('inspection','brochure','callback','diaspora','enquiry','documents','alerts','newsletter','quote','partner') NOT NULL,
+  \`lead_type\`       ENUM('inspection','brochure','callback','diaspora','enquiry','documents','alerts','newsletter','quote','partner','career') NOT NULL,
   \`name\`            VARCHAR(120) NOT NULL,
   \`email\`           VARCHAR(190) NOT NULL DEFAULT '',
   \`phone\`           VARCHAR(40)  NOT NULL DEFAULT '',

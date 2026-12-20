@@ -17,6 +17,7 @@ $static = [
     ['/areas', 'monthly', '0.7'],
     ['/inspection-days', 'weekly', '0.6'],
     ['/partners', 'monthly', '0.5'],
+    ['/careers', 'weekly', '0.5'],
     ['/privacy-policy', 'yearly', '0.2'],
     ['/terms', 'yearly', '0.2'],
 ];

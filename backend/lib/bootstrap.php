@@ -96,7 +96,7 @@ function settings(): array
 
 const PROPERTY_JSON_FIELDS = ['features', 'payment_plans', 'landmarks', 'gallery', 'documents'];
 
-const LEAD_TYPES = ['inspection', 'brochure', 'callback', 'diaspora', 'enquiry', 'documents', 'alerts', 'newsletter', 'quote', 'partner'];
+const LEAD_TYPES = ['inspection', 'brochure', 'callback', 'diaspora', 'enquiry', 'documents', 'alerts', 'newsletter', 'quote', 'partner', 'career'];
 
 /** Convert a properties row into the API shape (typed numbers, decoded JSON). */
 function present_property(array $row): array
