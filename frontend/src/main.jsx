@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import App from './App.jsx';
 import { initTracking } from './utils/tracking.js';
+import { initReveal } from './utils/reveal.js';
 // Self-hosted fonts (faster, and no visitor data sent to Google Fonts). Latin subset only.
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
@@ -37,3 +38,4 @@ if (container.dataset.prerendered === 'true') {
 }
 
 initTracking();
+initReveal();

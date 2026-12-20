@@ -12,6 +12,7 @@ import { AREAS } from '../data/areas.js';
 import IllustrativeTag from '../components/IllustrativeTag.jsx';
 import Img from '../components/Img.jsx';
 import { formatNGN } from '../utils/currency.js';
+import CountUp from '../components/CountUp.jsx';
 
 export const HOME_FAQS = [
   {
@@ -120,18 +121,18 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/80 to-ink/90 lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/10" aria-hidden="true" />
         <div className="container-site relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-28">
           <div>
-            <p className="eyebrow !text-gold-light">Abuja · Lagos · Diaspora-ready</p>
-            <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">
+            <p className="eyebrow hero-in !text-gold-light">Abuja · Lagos · Diaspora-ready</p>
+            <h1 className="hero-in hero-in-2 mt-4 font-serif text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">
               Verified luxury homes &amp; land, <span className="text-gold-light">documented before you pay.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base text-white/85 sm:hidden">
+            <p className="hero-in hero-in-3 mt-5 max-w-xl text-base text-white/85 sm:hidden">
               Homes and land in Abuja and Lagos, with titles open to your lawyer and flexible payment plans.
             </p>
-            <p className="mt-6 hidden max-w-xl text-lg text-white/85 sm:block">
+            <p className="hero-in hero-in-3 mt-6 hidden max-w-xl text-lg text-white/85 sm:block">
               Solap Signature builds and sells investor-grade properties in Maitama, Guzape, Katampe Extension, Lekki Phase 1,
               Ikoyi and more, with titles open for inspection, flexible payment plans and dated construction updates.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="hero-in hero-in-4 mt-8 flex flex-wrap gap-3">
               <Link to="/properties" className="btn-gold">Browse properties</Link>
               <button type="button" className="btn-outline-light" onClick={() => openLead({ type: 'inspection' })}>
                 Book a free inspection
@@ -144,7 +145,7 @@ export default function Home() {
             </ul>
           </div>
 
-          <form onSubmit={submitSearch} className="rounded-2xl bg-white p-6 text-ink shadow-2xl" aria-label="Find a property">
+          <form onSubmit={submitSearch} className="hero-in hero-in-4 rounded-2xl bg-white p-6 text-ink shadow-2xl" aria-label="Find a property">
             <h2 className="font-serif text-2xl font-semibold">Find your property</h2>
             <div className="mt-5 space-y-4">
               <div>
@@ -186,7 +187,7 @@ export default function Home() {
             {STATS.map(([label, value]) => (
               <div key={label} className="flex flex-col-reverse gap-1 px-4">
                 <dt className="text-xs uppercase tracking-wider text-ink/60">{label}</dt>
-                <dd className="font-serif text-3xl font-semibold text-ink sm:text-4xl">{value}</dd>
+                <dd className="font-serif text-3xl font-semibold text-ink sm:text-4xl"><CountUp value={value} /></dd>
               </div>
             ))}
           </dl>
@@ -196,14 +197,14 @@ export default function Home() {
       {/* FEATURED */}
       <section className="section" aria-labelledby="featured-heading">
         <div className="container-site">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div data-reveal="up" className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Featured portfolio</p>
               <h2 id="featured-heading" className="section-title">Properties investors are booking now</h2>
             </div>
             <Link to="/properties" className="btn-outline">View all properties</Link>
           </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal="stagger" className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((p, i) => <PropertyCard key={p.id} property={p} priority={i < 3} />)}
           </div>
           {!featured.length ? <p className="mt-10 text-ink/60">New listings are being prepared. <Link className="underline" to="/properties">See all properties</Link>.</p> : null}
@@ -215,17 +216,17 @@ export default function Home() {
       {/* AREAS */}
       <section className="section bg-white" aria-labelledby="areas-heading">
         <div className="container-site">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div data-reveal="up" className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Area guides</p>
               <h2 id="areas-heading" className="section-title">Find the right district</h2>
             </div>
             <Link to="/areas" className="btn-outline">All area guides</Link>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div data-reveal="stagger" className="mt-10 grid gap-6 md:grid-cols-2">
             {Object.entries(CITY_PHOTOS).map(([city, photo]) => (
-              <div key={city} className="relative isolate overflow-hidden rounded-3xl bg-ink text-white shadow-card">
-                <Img src={photo} sizes="(min-width: 768px) 50vw, 100vw" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
+              <div key={city} className="group relative isolate overflow-hidden rounded-3xl bg-ink text-white shadow-card">
+                <Img src={photo} sizes="(min-width: 768px) 50vw, 100vw" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105" loading="lazy" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" aria-hidden="true" />
                 <div className="flex min-h-[320px] flex-col justify-end p-6 sm:p-8">
                   <h3 className="font-serif text-3xl font-semibold">{city}</h3>
@@ -248,11 +249,13 @@ export default function Home() {
       {/* WHY + HOW */}
       <section className="section" aria-labelledby="why-heading">
         <div className="container-site">
-          <p className="eyebrow">Why Solap Signature</p>
-          <h2 id="why-heading" className="section-title max-w-2xl">Real estate you can verify, not just admire</h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal="up">
+            <p className="eyebrow">Why Solap Signature</p>
+            <h2 id="why-heading" className="section-title max-w-2xl">Real estate you can verify, not just admire</h2>
+          </div>
+          <div data-reveal="stagger" className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PILLARS.map(([title, text, icon]) => (
-              <div key={title} className="rounded-2xl bg-white p-6 shadow-card">
+              <div key={title} className="rounded-2xl bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#005200" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={icon} />
                 </svg>
@@ -262,7 +265,7 @@ export default function Home() {
             ))}
           </div>
           <h3 className="mt-14 text-sm font-semibold uppercase tracking-wider text-ink/60">How buying works</h3>
-          <ol className="mt-4 grid gap-3 sm:grid-cols-5">
+          <ol data-reveal="stagger" className="mt-4 grid gap-3 sm:grid-cols-5">
             {STEPS.map(([title, text], i) => (
               <li key={title} className="flex gap-3 rounded-xl border border-ink/10 bg-white/60 p-4 sm:block">
                 <span className="font-serif text-2xl font-semibold text-gold-dark">{i + 1}</span>
@@ -281,7 +284,7 @@ export default function Home() {
       {/* DIASPORA */}
       <section className="section bg-ink text-white" aria-labelledby="diaspora-heading">
         <div className="container-site grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
+          <div data-reveal="up">
             <p className="eyebrow !text-gold-light">For Nigerians abroad</p>
             <h2 id="diaspora-heading" className="section-title !text-white">Invest at home without flying home</h2>
             <p className="mt-4 text-white/75">
@@ -293,7 +296,7 @@ export default function Home() {
               <button type="button" className="btn-outline-light" onClick={() => openLead({ type: 'callback' })}>Schedule a call</button>
             </div>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul data-reveal="stagger" className="grid gap-4 sm:grid-cols-2">
             {['Virtual inspections on your schedule', 'Title verification support', 'USD price view', 'Dated progress photos'].map((t) => (
               <li key={t} className="rounded-2xl border border-white/15 p-5 text-sm font-medium">✓ {t}</li>
             ))}
@@ -305,16 +308,16 @@ export default function Home() {
       {insights.length ? (
         <section className="section" aria-labelledby="insights-heading">
           <div className="container-site">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+            <div data-reveal="up" className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="eyebrow">Insights</p>
                 <h2 id="insights-heading" className="section-title">Buy smarter: guides from our research desk</h2>
               </div>
               <Link to="/insights" className="btn-outline">All guides</Link>
             </div>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div data-reveal="stagger" className="mt-10 grid gap-6 md:grid-cols-3">
               {insights.map((a) => (
-                <article key={a.id} className="group relative rounded-2xl bg-white p-6 shadow-card">
+                <article key={a.id} className="group relative rounded-2xl bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                   <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">{a.category}</p>
                   <h3 className="mt-2 font-serif text-xl font-semibold leading-snug">
                     <Link to={`/insights/${a.slug}`} className="after:absolute after:inset-0 after:content-['']">{a.title}</Link>
@@ -330,7 +333,7 @@ export default function Home() {
 
       {/* FAQ */}
       <section className="section bg-white" aria-labelledby="faq-heading">
-        <div className="container-site max-w-3xl">
+        <div data-reveal="up" className="container-site max-w-3xl">
           <p className="eyebrow">Questions</p>
           <h2 id="faq-heading" className="section-title">Frequently asked questions</h2>
           <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
@@ -350,7 +353,7 @@ export default function Home() {
       {/* FINAL CTA */}
       <section className="section">
         <div className="container-site">
-          <div className="rounded-3xl bg-leaf px-6 py-14 text-center text-white sm:px-12">
+          <div data-reveal="up" className="rounded-3xl bg-leaf px-6 py-14 text-center text-white sm:px-12">
             <h2 className="font-serif text-3xl font-semibold text-white sm:text-4xl">See it for yourself this week</h2>
             <p className="mx-auto mt-3 max-w-xl text-white/85">Book a free on-site or video inspection. No obligation, and your lawyer is welcome.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">

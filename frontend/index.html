@@ -7,6 +7,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      /* Scroll animations: on only for visitors who allow motion. Content stays visible if the app never loads. */
+      (function (d) {
+        if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        d.classList.add('motion');
+        setTimeout(function () { if (!window.__reveal) d.classList.remove('motion'); }, 3000);
+      })(document.documentElement);
+    </script>
     <!--seo-head-start--><!--app-head--><!--seo-head-end-->
   </head>
   <body class="bg-cream font-sans text-ink antialiased">
