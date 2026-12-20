@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import SeoHead, { faqSchema } from '../components/SeoHead.jsx';
 import PropertyCard from '../components/PropertyCard.jsx';
 import { useInspection } from '../components/InspectionModal.jsx';
-import { CITIES, SITE, assetUrl, organizationSchema } from '../data/site.js';
+import { DISTRICTS, SITE, assetUrl, organizationSchema } from '../data/site.js';
+import Credentials from '../components/Credentials.jsx';
 import { getInsights, getProperties, useApiData, useInitialData, useSettings } from '../utils/api.js';
 import { formatDate } from '../components/MilestoneTracker.jsx';
 import Testimonials from '../components/Testimonials.jsx';
@@ -17,7 +18,7 @@ import CountUp from '../components/CountUp.jsx';
 export const HOME_FAQS = [
   {
     q: 'How do I know a Solap Signature property title is genuine?',
-    a: 'Title documents for every development are available for your lawyer to inspect before you pay anything. We encourage an independent search at AGIS (Abuja) or the Lagos State Land Registry.',
+    a: 'Title documents for every development are available for your lawyer to inspect before you pay anything. We encourage an independent search at AGIS (Abuja Geographic Information Systems).',
   },
   {
     q: 'Can I buy from abroad without travelling to Nigeria?',
@@ -28,19 +29,17 @@ export const HOME_FAQS = [
     a: 'Most developments offer outright, 12-month and 24-month options. The exact deposit, duration and total price for each plan are shown on every property page.',
   },
   {
-    q: 'What is the difference between C of O, R of O and Governor\'s Consent?',
-    a: "A C of O evidences a statutory right of occupancy. In Abuja an R of O is the earlier grant before a C of O is processed. Governor's Consent perfects a transfer of land that already has a title in states such as Lagos. Our insights guide explains each in detail.",
+    q: 'What is the difference between C of O, R of O and Minister\'s Consent?',
+    a: "A C of O evidences a statutory right of occupancy. In Abuja an R of O is the earlier grant before a C of O is processed. Minister's Consent perfects the transfer of FCT land that already has a title. Our insights guide explains each in detail.",
   },
 ];
 
 const PILLARS = [
-  ['Verifiable titles', 'FCDA C of O, R of O and Governor\'s Consent documents open to your lawyer before you pay.', 'M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z'],
+  ['Verifiable titles', 'FCDA C of O, R of O and Minister\'s Consent documents open to your lawyer before you pay.', 'M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z'],
   ['Fast documentation', 'Contract of sale, receipts and allocation letters issued promptly after each payment.', 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6'],
   ['Transparent progress', 'Dated site photos and milestone updates on every development under construction.', 'M3 17l6-6 4 4 8-8M15 7h6v6'],
-  ['Capital appreciation', 'Prime and emerging districts in Abuja and Lagos selected for long-term value.', 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],
+  ['Capital appreciation', 'Prime and emerging Abuja districts selected for long-term value.', 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],
 ];
-
-const CITY_PHOTOS = { Abuja: '/images/stock/city-abuja.jpg', Lagos: '/images/stock/city-lagos-2.jpg' };
 
 const STEPS = [
   ['Inspect', 'Visit in person or join a live video inspection.'],
@@ -69,12 +68,12 @@ export default function Home() {
   const longestPlan = Math.max(0, ...properties.flatMap((p) => (p.payment_plans || []).map((pl) => Number(pl.duration_months) || 0)));
   const STATS = [
     ['Active developments', developmentCount],
-    ['Districts in Abuja & Lagos', areaCount],
+    ['Abuja districts', areaCount],
     ['Homes & land from', lowestPrice ? formatNGN(lowestPrice, { compact: true }) : 0],
     ['Interest-free plans up to', longestPlan ? `${longestPlan} months` : 0],
   ].filter(([, v]) => v);
 
-  const [search, setSearch] = useState({ city: '', type: '', budget: '' });
+  const [search, setSearch] = useState({ area: '', type: '', budget: '' });
   const submitSearch = (e) => {
     e.preventDefault();
     const params = new URLSearchParams(Object.entries(search).filter(([, v]) => v));
@@ -84,8 +83,8 @@ export default function Home() {
   return (
     <>
       <SeoHead
-        title="Verified Luxury Homes & Land for Sale in Abuja and Lagos | Solap Signature"
-        description="Buy verified luxury homes and land in Maitama, Guzape, Katampe Extension, Lekki Phase 1 and Ikoyi. FCDA C of O & Governor's Consent titles, payment plans and live construction updates."
+        title="Verified Luxury Homes & Land for Sale in Abuja | Solap Signature"
+        description="Buy verified luxury homes and land in Maitama, Guzape, Katampe Extension and across Abuja from a CAC-registered developer (RC 1994384). FCDA titles, payment plans and live construction updates."
         path="/"
         jsonLd={[
           organizationSchema(settings),
@@ -121,16 +120,16 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/80 to-ink/90 lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/10" aria-hidden="true" />
         <div className="container-site relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-28">
           <div>
-            <p className="eyebrow hero-in !text-gold-light">Abuja · Lagos · Diaspora-ready</p>
+            <p className="eyebrow hero-in !text-gold-light">Abuja, FCT · Diaspora-ready</p>
             <h1 className="hero-in hero-in-2 mt-4 font-serif text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">
               Verified luxury homes &amp; land, <span className="text-gold-light">documented before you pay.</span>
             </h1>
             <p className="hero-in hero-in-3 mt-5 max-w-xl text-base text-white/85 sm:hidden">
-              Homes and land in Abuja and Lagos, with titles open to your lawyer and flexible payment plans.
+              Homes and land across Abuja, with titles open to your lawyer and flexible payment plans.
             </p>
             <p className="hero-in hero-in-3 mt-6 hidden max-w-xl text-lg text-white/85 sm:block">
-              Solap Signature builds and sells investor-grade properties in Maitama, Guzape, Katampe Extension, Lekki Phase 1,
-              Ikoyi and more, with titles open for inspection, flexible payment plans and dated construction updates.
+              Solap Signature builds and sells investor-grade properties in Maitama, Guzape, Katampe Extension and across Abuja,
+              with titles open for inspection, flexible payment plans and dated construction updates.
             </p>
             <div className="hero-in hero-in-4 mt-8 flex flex-wrap gap-3">
               <Link to="/properties" className="btn-gold">Browse properties</Link>
@@ -142,6 +141,7 @@ export default function Home() {
               <li>✓ Titles open to your lawyer</li>
               <li>✓ Live video inspections</li>
               <li>✓ Up to 24-month payment plans</li>
+              <li>✓ CAC registered · RC {SITE.rcNumber}</li>
             </ul>
           </div>
 
@@ -149,10 +149,10 @@ export default function Home() {
             <h2 className="font-serif text-2xl font-semibold">Find your property</h2>
             <div className="mt-5 space-y-4">
               <div>
-                <label htmlFor="hs-city" className="label">City</label>
-                <select id="hs-city" className="input" value={search.city} onChange={(e) => setSearch({ ...search, city: e.target.value })}>
-                  <option value="">Abuja &amp; Lagos</option>
-                  {Object.keys(CITIES).map((c) => <option key={c}>{c}</option>)}
+                <label htmlFor="hs-area" className="label">District</label>
+                <select id="hs-area" className="input" value={search.area} onChange={(e) => setSearch({ ...search, area: e.target.value })}>
+                  <option value="">All Abuja districts</option>
+                  {DISTRICTS.map((d) => <option key={d}>{d}</option>)}
                 </select>
               </div>
               <div>
@@ -223,25 +223,23 @@ export default function Home() {
             </div>
             <Link to="/areas" className="btn-outline">All area guides</Link>
           </div>
-          <div data-reveal="stagger" className="mt-10 grid gap-6 md:grid-cols-2">
-            {Object.entries(CITY_PHOTOS).map(([city, photo]) => (
-              <div key={city} className="group relative isolate overflow-hidden rounded-3xl bg-ink text-white shadow-card">
-                <Img src={photo} sizes="(min-width: 768px) 50vw, 100vw" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105" loading="lazy" />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" aria-hidden="true" />
-                <div className="flex min-h-[320px] flex-col justify-end p-6 sm:p-8">
-                  <h3 className="font-serif text-3xl font-semibold">{city}</h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {AREAS.filter((a) => a.city === city).map((a) => (
-                      <li key={a.slug}>
-                        <Link to={`/areas/${a.slug}`} className="inline-block rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-sm transition hover:border-gold-light hover:bg-white/20">
-                          {a.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
+          <div data-reveal="up" className="group relative isolate mt-10 overflow-hidden rounded-3xl bg-ink text-white shadow-card">
+            <Img src="/images/stock/city-abuja.jpg" sizes="(min-width: 1240px) 1240px, 100vw" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105" loading="lazy" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/45 to-ink/5 md:bg-gradient-to-r md:from-ink/90 md:via-ink/55 md:to-transparent" aria-hidden="true" />
+            <div className="flex min-h-[340px] max-w-2xl flex-col justify-end p-6 sm:p-10">
+              <p className="eyebrow !text-gold-light">Federal Capital Territory</p>
+              <h3 className="mt-2 font-serif text-3xl font-semibold sm:text-4xl">Abuja</h3>
+              <p className="mt-2 text-white/80">From established Maitama to fast-growing Katampe Extension and Lugbe: every Solap Signature estate is in Abuja.</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {AREAS.map((a) => (
+                  <li key={a.slug}>
+                    <Link to={`/areas/${a.slug}`} className="inline-block rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-sm transition hover:border-gold-light hover:bg-white/20">
+                      {a.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -279,7 +277,9 @@ export default function Home() {
         </div>
       </section>
 
-      <Testimonials className="bg-white" />
+      <Credentials className="bg-white" />
+
+      <Testimonials />
 
       {/* DIASPORA */}
       <section className="section bg-ink text-white" aria-labelledby="diaspora-heading">

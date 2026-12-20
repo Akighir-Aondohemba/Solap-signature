@@ -8,7 +8,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/_bootstrap.php';
 require_login();
 
-const TITLE_DOCUMENTS = ['FCDA C of O', 'FCDA R of O', "Governor's Consent", "Minister's Consent", 'Area Council R of O', 'Gazette (Excision)', 'Registered Deed of Assignment'];
+const TITLE_DOCUMENTS = ['FCDA C of O', 'FCDA R of O', "Minister's Consent", 'Area Council R of O', 'Gazette (Excision)', 'Registered Deed of Assignment'];
 const PROPERTY_TYPES = ['Fully Detached Duplex', 'Semi-Detached Duplex', 'Terrace Duplex', 'Terrace Bungalow', 'Apartment', 'Penthouse', 'Land', 'Commercial'];
 
 $id = filter_var($_GET['id'] ?? $_POST['id'] ?? null, FILTER_VALIDATE_INT) ?: null;
@@ -218,8 +218,8 @@ admin_header($property ? 'Edit property' : 'Add property', 'properties');
     </div>
     <div class="row">
       <div><label>Area / district *</label><input type="text" name="area" value="<?= e((string) $p['area']) ?>" list="areas" required>
-        <datalist id="areas"><?php foreach (['Maitama', 'Guzape', 'Katampe Extension', 'Kaura', 'Dakwo', 'Lugbe', 'Apo', 'Kuje', 'Asokoro', 'Wuse 2', 'Jahi', 'Lekki Phase 1', 'Ikoyi', 'Victoria Island', 'Epe', 'Ibeju-Lekki'] as $a): ?><option value="<?= e($a) ?>"><?php endforeach; ?></datalist></div>
-      <div><label>City *</label><select name="city"><?php foreach (['Abuja', 'Lagos'] as $c): ?><option <?= $p['city'] === $c ? 'selected' : '' ?>><?= $c ?></option><?php endforeach; ?></select></div>
+        <datalist id="areas"><?php foreach (['Maitama', 'Guzape', 'Katampe Extension', 'Kaura', 'Dakwo', 'Lugbe', 'Apo', 'Kuje', 'Asokoro', 'Wuse 2', 'Jahi'] as $a): ?><option value="<?= e($a) ?>"><?php endforeach; ?></datalist></div>
+      <div><label>City *</label><select name="city"><?php foreach (['Abuja'] as $c): ?><option <?= $p['city'] === $c ? 'selected' : '' ?>><?= $c ?></option><?php endforeach; ?></select></div>
       <div><label>State</label><input type="text" name="state" value="<?= e((string) $p['state']) ?>"></div>
     </div>
     <div class="row"><div><label>Address</label><input type="text" name="address" value="<?= e((string) $p['address']) ?>"></div></div>

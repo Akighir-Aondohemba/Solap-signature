@@ -83,43 +83,12 @@ export const AREAS = [
     suits: ['Long-term land banking', 'Buyers with smaller budgets'],
     consider: 'Titles here are often Area Council documents; have your lawyer explain what each one means before you buy.',
   },
-  {
-    slug: 'lekki-phase-1',
-    name: 'Lekki Phase 1',
-    city: 'Lagos',
-    summary: 'An established Lagos estate around Admiralty Way with strong long-let and short-let demand.',
-    intro:
-      'Lekki Phase 1 is one of the most established estates on the Lekki peninsula, with shops, restaurants and offices along Admiralty Way and quick access to Victoria Island and Ikoyi via the Lekki–Ikoyi Link Bridge.',
-    suits: ['Short-let and long-let investors', 'Young professionals', 'Diaspora buyers wanting rental income'],
-    consider: 'Check drainage on the specific street during the rainy season.',
-  },
-  {
-    slug: 'ikoyi',
-    name: 'Ikoyi',
-    city: 'Lagos',
-    summary: "One of Lagos's most prestigious neighbourhoods, next to Victoria Island and the lagoon.",
-    intro:
-      'Ikoyi is one of the most sought-after addresses in Lagos, close to Victoria Island and the Lagos lagoon, with luxury apartments, embassies and established residential streets.',
-    suits: ['Luxury owner-occupiers', 'Corporate and expatriate lets', 'Capital preservation'],
-    consider: 'Premium pricing means returns rely more on stability and rental quality than fast growth.',
-  },
-  {
-    slug: 'epe',
-    name: 'Epe',
-    city: 'Lagos',
-    summary: 'A town on the Lekki–Epe corridor where buyers secure land early for long-term appreciation.',
-    intro:
-      'Epe sits at the eastern end of the Lekki–Epe corridor. As development along the corridor continues, buyers secure land here at early-stage prices and hold it for the long term.',
-    suits: ['Long-term land banking', 'Buyers with smaller budgets'],
-    consider: 'Confirm the land is dry, gazetted or excised as stated, and not under government acquisition.',
-  },
 ];
 
 /** Sample area photo (labelled); replace /images/placeholders/area-<slug>.svg or set `image` per area. */
-// Illustrative city photos until district photography is ready: Abuja City Gate, Lagos skylines.
-const CITY_PHOTO = { Abuja: '/images/stock/city-abuja.jpg', Lagos: '/images/stock/city-lagos.jpg' };
-export const areaImage = (area) =>
-  area.image || (area.slug === 'ikoyi' ? '/images/stock/city-lagos-2.jpg' : CITY_PHOTO[area.city]) || `/images/placeholders/area-${area.slug}.svg`;
+// Illustrative city photo (Abuja City Gate) until district photography is ready.
+const CITY_PHOTO = { Abuja: '/images/stock/city-abuja.jpg' };
+export const areaImage = (area) => area.image || CITY_PHOTO[area.city] || `/images/placeholders/area-${area.slug}.svg`;
 
 export const areaSlug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const findArea = (slug) => AREAS.find((a) => a.slug === slug);

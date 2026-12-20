@@ -231,7 +231,7 @@ export const SEED_PROPERTIES = [
     appreciation_pct: 14,
     rental_yield_pct: 7.5,
     completion_date: '2027-06-30',
-    is_featured: 0,
+    is_featured: 1,
     meta_title: '3 Bedroom Terrace Duplex for Sale in Kaura District, Abuja',
     meta_description: '3-bedroom terrace duplexes in Kaura, Abuja with instalment plans and published construction milestones.',
     focus_keyword: 'terrace duplex Kaura Abuja',
@@ -314,7 +314,7 @@ export const SEED_PROPERTIES = [
     appreciation_pct: 12,
     rental_yield_pct: 8,
     completion_date: '2028-01-31',
-    is_featured: 0,
+    is_featured: 1,
     meta_title: '3 Bedroom Terrace Bungalow for Sale in Lugbe, Abuja | Off-Plan',
     meta_description: 'Affordable off-plan 3-bedroom terrace bungalows in Lugbe, Abuja with low deposits and up to 24-month instalments.',
     focus_keyword: 'house for sale in Lugbe Abuja',
@@ -400,129 +400,6 @@ export const SEED_PROPERTIES = [
     focus_keyword: 'land for sale in Kuje',
     updated_at: '2026-09-30 10:00:00',
   },
-  {
-    id: 9,
-    slug: 'lekki-phase-1-smart-apartments',
-    title: 'Lekki Phase 1 Smart Apartments',
-    area: 'Lekki Phase 1',
-    city: 'Lagos',
-    state: 'Lagos',
-    address: 'Off Admiralty Way, Lekki Phase 1, Lagos',
-    property_type: 'Apartment',
-    status: 'under-construction',
-    price_ngn: 420000000,
-    bedrooms: 3,
-    bathrooms: 4,
-    size_sqm: 210,
-    title_document: "Governor's Consent",
-    documents: docs("Governor's Consent", BUILD_DOCS),
-    short_description: 'Three-bedroom smart apartments with gym, pool and 24/7 power off Admiralty Way.',
-    description:
-      '<p>Three-bedroom smart apartments off Admiralty Way, built for short-let and long-let investors who want strong rental demand in Lekki Phase 1.</p>',
-    features: ['Swimming pool', 'Gym', 'Smart locks', '24/7 power', 'Elevator', 'Rooftop lounge'],
-    payment_plans: plans(420000000),
-    landmarks: [
-      { name: 'Admiralty Way', category: 'Business', distance_km: 0.8, drive_minutes: 3 },
-      { name: 'Lekki–Ikoyi Link Bridge', category: 'Transport', distance_km: 3, drive_minutes: 8 },
-      { name: 'Victoria Island', category: 'Business', distance_km: 7, drive_minutes: 20 },
-    ],
-    latitude: 6.4474,
-    longitude: 3.4725,
-    featured_image: '/images/stock/exterior-apartment.jpg',
-    gallery: HOME_GALLERY('exterior-apartment', 'living-loft', [S('pool')]),
-    brochure_url: '',
-    video_url: '',
-    tour_url: '',
-    appreciation_pct: 12,
-    rental_yield_pct: 8,
-    completion_date: '2027-12-31',
-    is_featured: 1,
-    meta_title: "3 Bedroom Apartment for Sale in Lekki Phase 1 | Governor's Consent",
-    meta_description: "3-bedroom smart apartments for sale in Lekki Phase 1, Lagos with Governor's Consent, pool, gym and payment plans.",
-    focus_keyword: 'apartment for sale in Lekki Phase 1',
-    updated_at: '2026-11-25 16:00:00',
-  },
-  {
-    id: 10,
-    slug: 'ikoyi-signature-penthouse',
-    title: 'Ikoyi Signature Penthouse',
-    area: 'Ikoyi',
-    city: 'Lagos',
-    state: 'Lagos',
-    address: 'Bourdillon Road axis, Ikoyi, Lagos',
-    property_type: 'Penthouse',
-    status: 'off-plan',
-    price_ngn: 1850000000,
-    bedrooms: 4,
-    bathrooms: 5,
-    size_sqm: 480,
-    title_document: "Governor's Consent",
-    documents: docs("Governor's Consent", BUILD_DOCS),
-    short_description: 'Four-bedroom duplex penthouse with private terrace and lagoon views in Ikoyi.',
-    description: '<p>A limited collection of four-bedroom duplex penthouses with private rooftop terraces and lagoon views on the Bourdillon axis.</p>',
-    features: ['Private terrace', 'Lagoon view', 'Private elevator lobby', 'Concierge', 'Infinity pool', '24/7 power'],
-    payment_plans: plans(1850000000, { outrightDiscount: 0.05, twelve: 0.5, twentyFour: 0.5 }),
-    landmarks: [
-      { name: 'Falomo Shopping Centre', category: 'Shopping', distance_km: 2, drive_minutes: 7 },
-      { name: 'Lekki–Ikoyi Link Bridge', category: 'Transport', distance_km: 2.5, drive_minutes: 6 },
-      { name: 'Victoria Island', category: 'Business', distance_km: 5, drive_minutes: 15 },
-    ],
-    latitude: 6.452,
-    longitude: 3.435,
-    featured_image: '/images/stock/exterior-tower.jpg',
-    gallery: HOME_GALLERY('exterior-tower', 'living', [S('pool')]),
-    brochure_url: '',
-    video_url: '',
-    tour_url: '',
-    appreciation_pct: 10,
-    rental_yield_pct: 6,
-    completion_date: '2028-06-30',
-    is_featured: 1,
-    meta_title: "Luxury Penthouse for Sale in Ikoyi, Lagos | Governor's Consent",
-    meta_description: "Off-plan 4-bedroom duplex penthouses with lagoon views in Ikoyi, Lagos. Governor's Consent. Request the brochure today.",
-    focus_keyword: 'penthouse for sale in Ikoyi',
-    updated_at: '2026-11-18 11:00:00',
-  },
-  {
-    id: 11,
-    slug: 'epe-coastal-gardens-plots',
-    title: 'Epe Coastal Gardens Plots',
-    area: 'Epe',
-    city: 'Lagos',
-    state: 'Lagos',
-    address: 'Lekki–Epe Expressway corridor, Epe, Lagos',
-    property_type: 'Land',
-    status: 'ready',
-    price_ngn: 12500000,
-    bedrooms: 0,
-    bathrooms: 0,
-    size_sqm: 500,
-    title_document: 'Gazette (Excision)',
-    documents: docs('Gazette (Excision)'),
-    short_description: '500 sqm dry plots on the Lekki–Epe corridor for long-term capital appreciation.',
-    description: '<p>Dry, gazetted 500 sqm plots on the Lekki–Epe corridor, positioned for long-term appreciation as infrastructure on the axis expands.</p>',
-    features: ['Dry land', 'Survey plan provided', 'Estate gate & fence', 'Instant allocation'],
-    payment_plans: plans(12500000, { twelve: 0.3, twentyFour: 0.3 }),
-    landmarks: [
-      { name: 'Epe Town', category: 'Residential', distance_km: 5, drive_minutes: 10 },
-      { name: 'Lekki Free Trade Zone', category: 'Business', distance_km: 30, drive_minutes: 40 },
-    ],
-    latitude: 6.584,
-    longitude: 3.983,
-    featured_image: '/images/stock/land.jpg',
-    gallery: LAND_GALLERY(),
-    brochure_url: '',
-    video_url: '',
-    tour_url: '',
-    appreciation_pct: 20,
-    rental_yield_pct: 0,
-    completion_date: null,
-    is_featured: 0,
-    meta_title: 'Land for Sale in Epe, Lagos | 500sqm Gazetted Plots',
-    meta_description: 'Gazetted 500 sqm plots for sale in Epe on the Lekki–Epe corridor, with instalment plans from 30% deposit.',
-    focus_keyword: 'land for sale in Epe',
-    updated_at: '2026-10-05 10:00:00',
-  },
 ];
 
 export const SEED_MILESTONES = [
@@ -532,38 +409,36 @@ export const SEED_MILESTONES = [
   { id: 4, property_id: 2, title: 'Roofing in progress', description: 'Roof trusses installed on block A; block B in progress.', milestone_date: '2026-11-25', progress_pct: 60, image_url: '/images/stock/roofing.jpg' },
   { id: 5, property_id: 4, title: 'Foundations completed', description: 'Foundations completed across the courtyard cluster.', milestone_date: '2026-06-10', progress_pct: 20, image_url: '/images/stock/foundation.jpg' },
   { id: 6, property_id: 4, title: 'Blockwork to roof level', description: 'Blockwork completed to roof level on units 1–6.', milestone_date: '2026-10-28', progress_pct: 50, image_url: '/images/stock/roofing.jpg' },
-  { id: 7, property_id: 9, title: 'Piling completed', description: 'Piling and pile caps completed.', milestone_date: '2026-04-15', progress_pct: 15, image_url: '/images/stock/foundation.jpg' },
-  { id: 8, property_id: 9, title: 'Third-floor slab cast', description: 'Structural frame up to third-floor slab.', milestone_date: '2026-11-20', progress_pct: 40, image_url: '/images/stock/structure.jpg' },
   { id: 9, property_id: 7, title: 'Foundations completed', description: 'Foundations completed for all units.', milestone_date: '2026-08-12', progress_pct: 20, image_url: '/images/stock/foundation.jpg' },
 ];
 
 export const SEED_INSIGHTS = [
   {
     id: 1,
-    slug: 'c-of-o-vs-r-of-o-vs-governors-consent',
-    title: "C of O vs R of O vs Governor's Consent: Which Title Should You Accept?",
+    slug: 'c-of-o-vs-r-of-o-vs-ministers-consent',
+    title: "C of O vs R of O vs Minister's Consent: Which Abuja Title Should You Accept?",
     excerpt:
-      "A plain-English guide to the title documents you will meet when buying property in Abuja and Lagos, and the checks to run before you pay.",
+      "A plain-English guide to the title documents you will meet when buying property in Abuja, and the checks to run before you pay.",
     category: 'Legal & Titles',
-    keywords: 'C of O Abuja, R of O, Governor\'s Consent, title documents Nigeria, AGIS search',
-    meta_title: "C of O vs R of O vs Governor's Consent Explained | Solap Signature",
+    keywords: 'C of O Abuja, R of O Abuja, Minister\'s Consent, title documents Abuja, AGIS search',
+    meta_title: "C of O vs R of O vs Minister's Consent in Abuja Explained | Solap Signature",
     meta_description:
-      "Understand C of O, R of O and Governor's Consent before buying property in Abuja or Lagos, and the searches to run before you pay.",
+      "Understand C of O, R of O and Minister's Consent before buying property in Abuja, and the AGIS searches to run before you pay.",
     featured_image: '/images/placeholders/article-titles.svg',
     author: 'Solap Signature Research Desk',
     related_property_id: 2,
     published_at: '2026-11-02 09:00:00',
     updated_at: '2026-11-02 09:00:00',
     content:
-      '<p>The title document is the single most important thing you buy. The building sits on it. This guide explains the documents you will see most often in Abuja and Lagos. It is general information, not legal advice: always instruct your own property lawyer.</p>' +
+      '<p>The title document is the single most important thing you buy. The building sits on it. This guide explains the documents you will see most often in Abuja. It is general information, not legal advice: always instruct your own property lawyer.</p>' +
       '<h2>Certificate of Occupancy (C of O)</h2>' +
-      '<p>Under the Land Use Act, land is held through a right of occupancy. A C of O is the document that evidences a statutory right of occupancy. In the Federal Capital Territory it is issued through the FCDA and the Abuja Geographic Information Systems (AGIS); in the states it is issued by the state government.</p>' +
+      '<p>Under the Land Use Act, land is held through a right of occupancy. A C of O is the document that evidences a statutory right of occupancy. In the Federal Capital Territory it is issued through the FCDA and the Abuja Geographic Information Systems (AGIS).</p>' +
       '<h2>Right of Occupancy (R of O)</h2>' +
       '<p>In Abuja, an R of O is the offer that grants a right of occupancy before a C of O is processed. It is a genuine stage in the titling process, but it is not the final document. Ask how far the C of O process has gone, who will pay the outstanding fees, and get it in writing.</p>' +
-      "<h2>Governor's Consent</h2>" +
-      "<p>When land that already has a C of O changes hands in a state such as Lagos, the transfer needs the Governor's consent to be perfected. A Governor's Consent shows that a transfer has been approved and registered. In the FCT the equivalent approval is the Minister's consent.</p>" +
+      "<h2>Minister's Consent</h2>" +
+      "<p>When land in the FCT that already has a C of O changes hands, the transfer must be approved by the Minister of the FCT to be perfected. Minister's Consent shows that the transfer has been approved and registered with AGIS, so the buyer's name, not only the seller's, is on record.</p>" +
       '<h2>Checks to run before you pay</h2>' +
-      '<ul><li>Conduct an official search at AGIS (Abuja) or the Lagos State Land Registry.</li><li>Confirm the survey plan and that the land is not under government acquisition.</li><li>Make sure the seller\'s name matches the title, or that there is an unbroken chain of transfers.</li><li>Pay only into the developer\'s corporate bank account, never a personal account.</li></ul>' +
+      '<ul><li>Conduct an official search at AGIS to confirm the title is genuine and free of encumbrances.</li><li>Confirm the survey plan and that the land is not under government acquisition.</li><li>Make sure the seller\'s name matches the title, or that there is an unbroken chain of transfers.</li><li>Pay only into the developer\'s corporate bank account, never a personal account.</li></ul>' +
       '<p>At Solap Signature we make title documents available for your lawyer to inspect before you make any payment.</p>',
   },
   {
@@ -579,13 +454,13 @@ export const SEED_INSIGHTS = [
       'A step-by-step guide for Nigerians abroad: virtual inspections, title verification, safe payments and construction monitoring.',
     featured_image: '/images/placeholders/article-diaspora.svg',
     author: 'Solap Signature Research Desk',
-    related_property_id: 9,
+    related_property_id: 1,
     published_at: '2026-10-20 09:00:00',
     updated_at: '2026-10-20 09:00:00',
     content:
       '<p>Most diaspora property horror stories share the same causes: no independent verification, payments to individuals and no way to see progress. Here is a process that removes those risks.</p>' +
       '<h2>1. Inspect live, not from old photos</h2><p>Ask for a live video inspection where you choose what the camera shows: the plot boundaries, the access road and the neighbourhood.</p>' +
-      '<h2>2. Verify the title independently</h2><p>Instruct your own lawyer in Nigeria to run an official search at AGIS or the state land registry. A trustworthy developer will welcome this.</p>' +
+      '<h2>2. Verify the title independently</h2><p>Instruct your own lawyer in Nigeria to run an official search at AGIS. A trustworthy developer will welcome this.</p>' +
       '<h2>3. Pay the company, not a person</h2><p>Pay only into a corporate account in the developer\'s registered name, and collect a receipt and contract for every payment.</p>' +
       '<h2>4. Monitor construction</h2><p>Insist on dated progress photos and milestones. Every Solap Signature development under construction has a public milestone tracker on its listing.</p>' +
       '<h2>5. Plan for handover</h2><p>Decide early whether a trusted relative or a donated Power of Attorney will receive the keys and documents on your behalf.</p>',
@@ -617,7 +492,7 @@ export const SEED_INSIGHTS = [
     title: 'How Off-Plan Payment Plans Work (and How to Protect Yourself)',
     excerpt: 'Deposits, instalments, price locks and the contract clauses that protect off-plan buyers in Nigeria.',
     category: 'Buying Guide',
-    keywords: 'off-plan property Nigeria, payment plan Abuja, buy house in instalments Lagos',
+    keywords: 'off-plan property Nigeria, payment plan Abuja, buy house in instalments Abuja',
     meta_title: 'Off-Plan Payment Plans in Nigeria Explained | Solap Signature',
     meta_description: 'Learn how off-plan payment plans work in Nigeria, what a fair deposit looks like and the contract clauses that protect you.',
     featured_image: '/images/stock/structure.jpg',
@@ -637,7 +512,7 @@ export const SEED_INSIGHTS = [
     title: 'Beyond the Price Tag: The Costs of Buying Property in Nigeria',
     excerpt: 'The fees and charges that usually come on top of the purchase price, and how to budget for them before you commit.',
     category: 'Buying Guide',
-    keywords: 'cost of buying property Nigeria, legal fees property Abuja, Governor\'s Consent fees, agency fees Lagos',
+    keywords: 'cost of buying property Nigeria, legal fees property Abuja, Minister\'s Consent fees, agency fees Abuja',
     meta_title: 'Costs of Buying Property in Nigeria: Fees to Budget For',
     meta_description: 'Legal fees, agency fees, survey, registration and consent charges: what to budget for on top of the price when buying property in Nigeria.',
     featured_image: '/images/stock/exterior-bungalow.jpg',
@@ -646,33 +521,13 @@ export const SEED_INSIGHTS = [
     published_at: '2026-12-01 09:00:00',
     updated_at: '2026-12-01 09:00:00',
     content:
-      '<p>The listed price is rarely the full cost of a property purchase. Ask for a written breakdown of every charge before you pay, and budget for the items below. Amounts vary by state, property and professional, so get current figures from your lawyer.</p>' +
+      '<p>The listed price is rarely the full cost of a property purchase. Ask for a written breakdown of every charge before you pay, and budget for the items below. Amounts vary by property and professional, so get current figures from your lawyer.</p>' +
       '<h2>Legal fees</h2><p>Your own lawyer carries out searches, reviews the contract and prepares or checks the transfer documents. Instruct a lawyer who acts only for you.</p>' +
       '<h2>Agency or sales fees</h2><p>Some sales include an agency fee. Confirm in writing whether one applies and who pays it.</p>' +
       '<h2>Survey and documentation</h2><p>A registered survey plan, the deed of assignment or contract of sale, and other documents may carry charges.</p>' +
-      "<h2>Registration and consent</h2><p>Perfecting your title, for example obtaining Governor's Consent in Lagos or Minister's Consent in the FCT and registering the transfer, involves government fees and charges.</p>" +
+      "<h2>Registration and consent</h2><p>Perfecting your title, for example obtaining Minister's Consent in the FCT and registering the transfer, involves government fees and charges.</p>" +
       '<h2>Estate and development charges</h2><p>In estates, ask about infrastructure or development levies, service charges and utility connection costs.</p>' +
       '<h2>How to protect yourself</h2><ul><li>Get every charge in writing before you pay.</li><li>Pay only into the developer\'s corporate account and keep every receipt.</li><li>Ask which costs are included in the price and which are not.</li></ul>',
-  },
-  {
-    id: 6,
-    slug: 'lekki-phase-1-vs-ikoyi',
-    title: 'Lekki Phase 1 vs Ikoyi: Where Should You Invest in Lagos?',
-    excerpt: 'Comparing two of Lagos\'s most popular addresses on price, rental demand, lifestyle and long-term value.',
-    category: 'Market Insights',
-    keywords: 'Lekki Phase 1 property, Ikoyi property, best area to invest in Lagos, short let Lekki',
-    meta_title: 'Lekki Phase 1 vs Ikoyi: Best Area to Invest in Lagos',
-    meta_description: 'Compare Lekki Phase 1 and Ikoyi on price, rental demand, lifestyle and long-term value before you invest in Lagos property.',
-    featured_image: '/images/stock/city-lagos-2.jpg',
-    author: 'Solap Signature Research Desk',
-    related_property_id: 9,
-    published_at: '2026-11-24 09:00:00',
-    updated_at: '2026-11-24 09:00:00',
-    content:
-      '<p>Lekki Phase 1 and Ikoyi are connected by the Lekki–Ikoyi Link Bridge but suit different buyers. Use this comparison as a starting point, then inspect both.</p>' +
-      '<h2>Ikoyi: established prestige</h2><p>Ikoyi is one of the most prestigious addresses in Lagos, close to Victoria Island and the lagoon. Prices are at the top of the market, and the appeal is stability, quality tenants and prestige.</p>' +
-      '<h2>Lekki Phase 1: lifestyle and rental demand</h2><p>Lekki Phase 1 combines residential streets with the shops, restaurants and offices of Admiralty Way. Entry prices are lower than Ikoyi, and demand from young professionals and short-let guests is strong.</p>' +
-      '<h2>How to decide</h2><ul><li>Investing for rental income on a smaller budget? Lekki Phase 1 usually offers more options.</li><li>Prioritising prestige and capital preservation? Look at Ikoyi.</li><li>In both, check drainage, access roads and service charges for the specific building.</li></ul>',
   },
 ];
 
@@ -695,7 +550,6 @@ export const SEED_SETTINGS = {
 /** Sample group inspection days ("Inspection Saturdays"). Past dates are hidden automatically. */
 export const SEED_INSPECTION_DAYS = [
   { id: 1, event_date: '2027-01-09', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, No. 50 Mambolo Street, Wuse Zone 2, Abuja', developments: 'Guzape Hills Terraces, Katampe Extension Semi-Detached Homes', capacity: 20, notes: 'Transport provided from the meeting point. Allow about 3 hours.' },
-  { id: 2, event_date: '2027-01-16', start_time: '10:00', city: 'Lagos', meeting_point: 'Lekki Phase 1 site office (address to be confirmed)', developments: 'Lekki Phase 1 Smart Apartments, Ikoyi Signature Penthouse', capacity: 15, notes: 'Meet at the site office. Allow about 2 hours.' },
   { id: 3, event_date: '2027-02-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, No. 50 Mambolo Street, Wuse Zone 2, Abuja', developments: 'Kaura Courtyard Homes, Dakwo Garden Estate Plots, Lugbe Starter Homes', capacity: 20, notes: 'Transport provided from the meeting point.' },
   { id: 4, event_date: '2027-03-06', start_time: '10:00', city: 'Abuja', meeting_point: 'Solap Signature office, No. 50 Mambolo Street, Wuse Zone 2, Abuja', developments: 'Maitama Signature Residences, Guzape Hills Terraces', capacity: 20, notes: 'Transport provided from the meeting point.' },
 ];

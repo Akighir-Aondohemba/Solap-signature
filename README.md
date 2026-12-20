@@ -145,7 +145,7 @@ From the Solap Signature logo, balanced roughly 60% black/white, 30% green, 10% 
 
 ## Illustrative photos
 
-`frontend/public/images/stock/` holds 21 **public-domain / CC0** photos from Wikimedia Commons (houses, interiors, land, construction stages, Abuja and Lagos), listed with their sources in `images/stock/CREDITS.md`. They are used for the sample listings, construction updates, area pages and some guides, and the site tags each one **"Illustrative image"** so buyers never take them for the actual property. The tag disappears automatically when a real photo (any path outside `/images/stock/`) replaces it.
+`frontend/public/images/stock/` holds 19 **public-domain / CC0** photos from Wikimedia Commons (houses, interiors, land, construction stages, Abuja), listed with their sources in `images/stock/CREDITS.md`. They are used for the sample listings, construction updates, area pages and some guides, and the site tags each one **"Illustrative image"** so buyers never take them for the actual property. The tag disappears automatically when a real photo (any path outside `/images/stock/`) replaces it.
 
 ## Automatic follow-up
 

@@ -16,7 +16,7 @@ export default function Partners() {
     <>
       <SeoHead
         title="Realtor & Referral Partner Programme"
-        description={`Refer buyers to verified ${SITE.name} developments in Abuja and Lagos and earn commission. Apply to get your partner code and referral link.`}
+        description={`Refer buyers to verified ${SITE.name} developments in Abuja and earn commission. Apply to get your partner code and referral link.`}
         path="/partners"
         jsonLd={[breadcrumbSchema([['Home', '/'], ['Partners', '/partners']]), faqSchema(FAQS)]}
       />
@@ -114,7 +114,7 @@ function ApplyForm() {
         <div><label htmlFor="pa-phone" className="label">Phone / WhatsApp</label><input id="pa-phone" type="tel" className="input" autoComplete="tel" value={form.phone} onChange={update('phone')} />{fieldErr('phone')}</div>
         <div><label htmlFor="pa-email" className="label">Email</label><input id="pa-email" type="email" className="input" autoComplete="email" value={form.email} onChange={update('email')} />{fieldErr('email')}</div>
       </div>
-      <div><label htmlFor="pa-city" className="label">City / country</label><input id="pa-city" className="input" value={form.city} onChange={update('city')} placeholder="Abuja, Lagos, London…" /></div>
+      <div><label htmlFor="pa-city" className="label">City / country</label><input id="pa-city" className="input" value={form.city} onChange={update('city')} placeholder="Abuja, London, Houston…" /></div>
       <div><label htmlFor="pa-msg" className="label">Tell us about your experience <span className="font-normal text-ink/60">(optional)</span></label><textarea id="pa-msg" className="input min-h-[80px]" value={form.message} onChange={update('message')} /></div>
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} /></div>
       {status.state === 'error' ? <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{status.message}</p> : null}

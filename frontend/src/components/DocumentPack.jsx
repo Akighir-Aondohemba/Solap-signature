@@ -1,4 +1,5 @@
-import { assetUrl } from '../data/site.js';
+import { SITE, assetUrl } from '../data/site.js';
+import { CredentialBadges } from './Credentials.jsx';
 import { useInspection } from './InspectionModal.jsx';
 
 /** "Verify this property": the documents behind the listing, with a request for full copies. */
@@ -47,6 +48,14 @@ export default function DocumentPack({ property }) {
       <button type="button" className="btn-primary mt-6" onClick={() => openLead({ type: 'documents', property })}>
         Request full copies for my lawyer
       </button>
+
+      <div className="mt-6 rounded-xl bg-cream p-4">
+        <p className="text-sm">
+          <span className="font-semibold">You buy from {SITE.legalName}</span>
+          <span className="text-ink/70">, a registered company. Pay only into the corporate account in this name.</span>
+        </p>
+        <CredentialBadges className="mt-3" />
+      </div>
     </section>
   );
 }

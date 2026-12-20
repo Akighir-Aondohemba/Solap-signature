@@ -7,6 +7,7 @@ import { getProperties, submitLead, useApiData, useInitialData, useSettings } fr
 import { formatNGN, useCurrency } from '../utils/currency.js';
 import { getUtm, trackEvent, trackLead, trackWhatsApp, whatsappUrl } from '../utils/tracking.js';
 import Testimonials from '../components/Testimonials.jsx';
+import Credentials from '../components/Credentials.jsx';
 import { assetUrl } from '../data/site.js';
 
 const FAQS = [
@@ -16,7 +17,7 @@ const FAQS = [
   },
   {
     q: 'Can my own lawyer verify the title?',
-    a: 'Yes, and we encourage it. We share copies of the title and survey documents so your lawyer in Nigeria can run an official search at AGIS (Abuja) or the Lagos State Land Registry before you pay.',
+    a: 'Yes, and we encourage it. We share copies of the title and survey documents so your lawyer in Nigeria can run an official search at AGIS (Abuja Geographic Information Systems) before you pay.',
   },
   {
     q: 'How do I pay from abroad?',
@@ -33,7 +34,7 @@ const FAQS = [
 ];
 
 const STEPS = [
-  ['Discovery call', 'Tell us your budget, goals and timeline. We shortlist verified options in Abuja or Lagos.'],
+  ['Discovery call', 'Tell us your budget, goals and timeline. We shortlist verified options across Abuja.'],
   ['Live video inspection', 'Tour the site in real time and ask anything. Record the call for your family.'],
   ['Independent verification', 'Your lawyer reviews the title, survey and contract before any payment.'],
   ['Secure payment', 'Pay outright or by instalments into our corporate account, with receipts for each payment.'],
@@ -52,7 +53,7 @@ export default function DiasporaHub() {
     <>
       <SeoHead
         title="Buy Property in Nigeria from Abroad | Diaspora Investor Hub"
-        description="Nigerians in the UK, US, Canada and beyond: buy verified homes and land in Abuja and Lagos with live video inspections, independent title checks, USD pricing and dated construction updates."
+        description="Nigerians in the UK, US, Canada and beyond: buy verified homes and land in Abuja from a CAC-registered developer, with live video inspections, independent title checks, USD pricing and dated construction updates."
         path="/diaspora-investors"
         jsonLd={[breadcrumbSchema([['Home', '/'], ['Diaspora Investors', '/diaspora-investors']]), faqSchema(FAQS)]}
       />
@@ -136,6 +137,12 @@ export default function DiasporaHub() {
           </ul>
         </div>
       </section>
+
+      <Credentials
+        eyebrow="Check us before you send money"
+        title="Registered with the CAC and the EFCC's SCUML"
+        intro="Fraud is the biggest risk when buying from abroad. Before you pay anything, search our RC number on the Corporate Affairs Commission portal and have your lawyer confirm our registration. Every payment goes only to the corporate account of the company named on these certificates."
+      />
 
       <Testimonials title="Diaspora buyers on buying with us" />
 

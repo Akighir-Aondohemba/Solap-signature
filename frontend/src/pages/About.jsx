@@ -5,6 +5,7 @@ import { SITE, STATUS_LABELS, TEAM, assetUrl, directionsUrl, organizationSchema,
 import { whatsappUrl } from '../utils/tracking.js';
 import { SocialLinks } from '../components/SocialIcons.jsx';
 import Testimonials from '../components/Testimonials.jsx';
+import { CredentialCards } from '../components/Credentials.jsx';
 import { getProperties, useApiData, useInitialData, useSettings } from '../utils/api.js';
 
 const VALUES = [
@@ -27,7 +28,7 @@ export default function About() {
     <>
       <SeoHead
         title="About Solap Signature Properties Limited | Verified Real Estate Developer"
-        description="Solap Signature Properties Limited develops verified luxury homes and land in Abuja and Lagos. Learn about our verification process, track record and commitments to buyers."
+        description="Solap Signature Properties Limited (RC 1994384) is a CAC-registered, SCUML-registered developer of verified luxury homes and land in Abuja. See our certificates, track record and commitments to buyers."
         path="/about-solap-signature"
         jsonLd={[
           { ...organizationSchema(settings), '@type': ['RealEstateAgent', 'Organization'] },
@@ -42,8 +43,8 @@ export default function About() {
             Building trust into every square metre.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/80">
-            {SITE.legalName} is a real estate development and sales company focused on prime and emerging districts of Abuja and
-            Lagos. We exist to make luxury property ownership verifiable, documented and simple, whether you live in Maitama or Manchester.
+            {SITE.legalName} is a real estate development and sales company based in Abuja, with
+            every one of our estates in prime and emerging districts of the FCT. We exist to make luxury property ownership verifiable, documented and simple, whether you live in Maitama or Manchester.
           </p>
         </div>
       </section>
@@ -119,6 +120,21 @@ export default function About() {
 
       <Testimonials />
 
+      <section id="credentials" className="section scroll-mt-24 bg-white" aria-labelledby="credentials-heading">
+        <div className="container-site">
+          <div data-reveal="up" className="max-w-2xl">
+            <p className="eyebrow">Registered &amp; regulated</p>
+            <h2 id="credentials-heading" className="section-title">Our company certificates</h2>
+            <p className="mt-4 text-ink/70">
+              {SITE.legalName} was incorporated in Abuja on 2 November 2022 under the Companies and Allied Matters Act 2020 and is
+              registered with the EFCC's Special Control Unit Against Money Laundering. Tap a certificate to view it in full, search our
+              RC number on the CAC portal, and ask to see the originals when you visit.
+            </p>
+          </div>
+          <CredentialCards className="mt-10" />
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="verify-heading">
         <div className="container-site grid gap-10 lg:grid-cols-2">
           <div>
@@ -128,7 +144,7 @@ export default function About() {
               We want every buyer to check us independently. Ask for our company registration details, visit our office, have your lawyer search the title of any
               development, and ask to speak with existing buyers.
             </p>
-            {SITE.rcNumber ? <p className="mt-4 font-semibold">CAC registration: RC {SITE.rcNumber}</p> : null}
+            {SITE.rcNumber ? <p className="mt-4 font-semibold">CAC registration: RC {SITE.rcNumber} · SCUML registration: {SITE.scumlNumber}</p> : null}
           </div>
           <div className="overflow-hidden rounded-2xl bg-white shadow-card">
             <img src={assetUrl(SITE.officePhoto)} alt={`${SITE.name} office`} width="1200" height="800" loading="lazy" className="aspect-[16/9] w-full object-cover" />

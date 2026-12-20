@@ -47,8 +47,8 @@ try {
     http_response_code(503);
     header('Retry-After: 600');
     render_page([
-        'title'       => SITE_NAME . ' | Verified Luxury Real Estate in Abuja & Lagos',
-        'description' => 'Verified luxury homes and land in Abuja and Lagos.',
+        'title'       => SITE_NAME . ' | Verified Luxury Real Estate in Abuja',
+        'description' => 'Verified luxury homes and land in Abuja from a CAC-registered developer (RC 1994384).',
         'canonical'   => SITE_URL . strtok($_SERVER['REQUEST_URI'] ?? '/', '?'),
         'robots'      => 'noindex',
     ], '<main><h1>' . e(SITE_NAME) . '</h1><p>Please try again shortly.</p></main>');
@@ -327,8 +327,8 @@ function render_property_list(): void
     $items = [];
     ob_start(); ?>
 <main>
-  <h1>Luxury Homes &amp; Land for Sale in Abuja and Lagos</h1>
-  <p>Browse verified Solap Signature developments in Maitama, Guzape, Katampe Extension, Lekki Phase 1, Ikoyi and more, with title documents, payment plans and live construction updates.</p>
+  <h1>Luxury Homes &amp; Land for Sale in Abuja</h1>
+  <p>Browse verified Solap Signature developments in Maitama, Guzape, Katampe Extension, Lugbe and across Abuja, with title documents, payment plans and live construction updates.</p>
   <ul>
   <?php foreach ($rows as $i => $row): $p = present_property($row);
       $items[] = ['@type' => 'ListItem', 'position' => $i + 1, 'url' => SITE_URL . '/properties/' . $p['slug'], 'name' => $p['title']]; ?>
@@ -343,8 +343,8 @@ function render_property_list(): void
 <?php
     $body = site_chrome((string) ob_get_clean());
     render_page([
-        'title'       => 'Properties for Sale in Abuja & Lagos | ' . SITE_NAME,
-        'description' => 'Verified luxury homes, apartments and land for sale in Abuja and Lagos with FCDA C of O, R of O and Governor\'s Consent titles and flexible payment plans.',
+        'title'       => 'Properties for Sale in Abuja | ' . SITE_NAME,
+        'description' => 'Verified luxury homes, apartments and land for sale in Abuja with FCDA C of O, R of O and Minister\'s Consent titles and flexible payment plans.',
         'canonical'   => SITE_URL . '/properties',
         'json_ld'     => [
             ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Solap Signature properties', 'itemListElement' => $items],
@@ -359,7 +359,7 @@ function render_insight_list(): void
     ob_start(); ?>
 <main>
   <h1>Real Estate Insights &amp; Buying Guides</h1>
-  <p>Guides on title documents, diaspora investing, payment plans and Abuja &amp; Lagos neighbourhoods from the Solap Signature research desk.</p>
+  <p>Guides on title documents, diaspora investing, payment plans and Abuja neighbourhoods from the Solap Signature research desk.</p>
   <?php foreach ($rows as $a): ?>
     <article>
       <h2><a href="/insights/<?= e($a['slug']) ?>"><?= e($a['title']) ?></a></h2>
@@ -372,7 +372,7 @@ function render_insight_list(): void
     $body = site_chrome((string) ob_get_clean());
     render_page([
         'title'       => 'Real Estate Insights & Buying Guides | ' . SITE_NAME,
-        'description' => 'Expert guides on buying property in Abuja and Lagos: title documents, diaspora investing, off-plan payment plans and neighbourhood comparisons.',
+        'description' => 'Expert guides on buying property in Abuja: title documents, diaspora investing, off-plan payment plans and neighbourhood comparisons.',
         'canonical'   => SITE_URL . '/insights',
         'json_ld'     => [breadcrumb_schema([['Home', SITE_URL . '/'], ['Insights', SITE_URL . '/insights']])],
     ], $body);
@@ -492,7 +492,11 @@ function organization_schema(): array
         'logo'      => absolute_url('/images/logo-solap-large.png'),
         'telephone' => $s['sales_phone'],
         'email'     => $s['sales_email'],
-        'areaServed' => ['Abuja', 'Lagos'],
+        'areaServed' => ['Abuja'],
+        'identifier' => [
+            ['@type' => 'PropertyValue', 'propertyID' => 'CAC RC number', 'value' => '1994384'],
+            ['@type' => 'PropertyValue', 'propertyID' => 'SCUML registration number', 'value' => 'SC321800705'],
+        ],
         'sameAs'    => SOCIAL_LINKS,
         'address'   => ['@type' => 'PostalAddress', 'streetAddress' => OFFICE_ADDRESS, 'addressLocality' => 'Abuja', 'addressRegion' => 'FCT', 'addressCountry' => 'NG'],
         'contactPoint' => array_map(fn($ph) => ['@type' => 'ContactPoint', 'telephone' => $ph, 'contactType' => 'sales', 'areaServed' => 'NG', 'availableLanguage' => 'English'], $s['phones']),

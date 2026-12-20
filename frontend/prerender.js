@@ -90,8 +90,8 @@ for (const route of routes) {
 // App shell for dynamic routes. Default head tags sit between the SEO markers so
 // seo-bridge.php can swap them for page-specific ones.
 const defaultHead = [
-  '<title>Solap Signature | Verified Luxury Real Estate in Abuja &amp; Lagos</title>',
-  '<meta name="description" content="Verified luxury homes and land in Abuja and Lagos with title documents open for inspection, payment plans and live construction updates.">',
+  '<title>Solap Signature | Verified Luxury Real Estate in Abuja</title>',
+  '<meta name="description" content="Verified luxury homes and land in Abuja with title documents open for inspection, payment plans and live construction updates.">',
 ].join('\n');
 const shell = template
   .replace('<!--app-head-->', defaultHead)

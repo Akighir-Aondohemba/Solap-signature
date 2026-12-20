@@ -21,7 +21,7 @@ $static = [
     ['/terms', 'yearly', '0.2'],
 ];
 // District landing pages (pre-rendered by the frontend build from src/data/areas.js).
-foreach (['maitama', 'guzape', 'katampe-extension', 'kaura', 'dakwo', 'lugbe', 'apo', 'kuje', 'lekki-phase-1', 'ikoyi', 'epe'] as $areaSlug) {
+foreach (['maitama', 'guzape', 'katampe-extension', 'kaura', 'dakwo', 'lugbe', 'apo', 'kuje'] as $areaSlug) {
     $static[] = ['/areas/' . $areaSlug, 'weekly', '0.7'];
 }
 
