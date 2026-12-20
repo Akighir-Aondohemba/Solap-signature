@@ -6,7 +6,8 @@
  *   "lead_type": "inspection" | "brochure" | "callback" | "diaspora" | "enquiry"
  *                | "documents" (verification pack) | "alerts" (new listings) | "newsletter"
  *                | "quote" (payment-plan PDF) | "partner" (realtor programme application)
- *                | "career" (job application from /careers; role and CV link are in "message"),
+ *                | "career" (job application from /careers, sent as multipart/form-data with the CV as file "cv";
+ *                  role and LinkedIn link are in "message"),
  *   "referral_code": "ADA123",  // from a partner's ?ref= link (optional)
  *   "company": "", "city": "",  // partner applications
  *   "name": "Ada Obi", "phone": "+2348012345678", "email": "ada@example.com",
@@ -112,6 +113,12 @@ run_api(function (): void {
 
     $referral = strtoupper(preg_replace('/[^A-Za-z0-9\-]/', '', $field('referral_code', 40)) ?? '');
 
+    // Job applications must include a CV (PDF or Word, checked by real file type, not the name).
+    $cvUpload = null;
+    if ($leadType === 'career') {
+        $cvUpload = validate_cv($_FILES['cv'] ?? null, $errors);
+    }
+
     if ($errors) {
         json_error('Please correct the highlighted fields.', 422, ['errors' => $errors]);
     }
@@ -124,14 +131,19 @@ run_api(function (): void {
         json_error('Too many requests. Please try again in a few minutes or chat with us on WhatsApp.', 429);
     }
 
+    $cvFile = $cvUpload ? store_cv($cvUpload) : '';
+    if ($cvUpload && $cvFile === '') {
+        json_error('We could not save your CV. Please try again, or send it to us on WhatsApp.', 500);
+    }
+
     $stmt = db()->prepare(
         'INSERT INTO leads (lead_type, name, email, phone, country, property_id, preferred_date, inspection_mode,
-                            budget, message, utm_source, utm_medium, utm_campaign, referral_code, page_url, ip_address, user_agent)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                            budget, message, cv_file, utm_source, utm_medium, utm_campaign, referral_code, page_url, ip_address, user_agent)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
     $stmt->execute([
         $leadType, $name, $email, $phone, $field('country', 80), $propertyId, $preferredDate, $mode,
-        $field('budget', 60), $field('message', 2000), $field('utm_source', 100), $field('utm_medium', 100),
+        $field('budget', 60), $field('message', 2000), $cvFile, $field('utm_source', 100), $field('utm_medium', 100),
         $field('utm_campaign', 150), $referral, $field('page_url', 500), $ip, mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255),
     ]);
     $leadId = (int) db()->lastInsertId();
@@ -145,7 +157,7 @@ run_api(function (): void {
         confirm_to_lead($email, $name, $leadType, $property, $preferredDate, $mode);
     }
 
-    notify_sales($leadId, $leadType, $name, $phone, $email, $property, $preferredDate, $mode, $field('country', 80), $field('message', 2000));
+    notify_sales($leadId, $leadType, $name, $phone, $email, $property, $preferredDate, $mode, $field('country', 80), $field('message', 2000), $cvFile);
 
     $settings = settings();
     $waText = sprintf(
@@ -184,7 +196,7 @@ run_api(function (): void {
     ], 201);
 });
 
-function notify_sales(int $id, string $type, string $name, string $phone, string $email, ?array $property, ?string $date, ?string $mode, string $country, string $message): void
+function notify_sales(int $id, string $type, string $name, string $phone, string $email, ?array $property, ?string $date, ?string $mode, string $country, string $message, string $cvFile = ''): void
 {
     $to = settings()['sales_email'];
     if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
@@ -204,6 +216,7 @@ function notify_sales(int $id, string $type, string $name, string $phone, string
         'Message:',
         $message ?: '—',
         '',
+        ...($cvFile !== '' ? ['CV (sign in to download): ' . SITE_URL . '/admin/cv.php?id=' . $id, ''] : []),
         'Export all leads: ' . SITE_URL . '/admin/export-leads.php',
     ];
     $headers = [
@@ -244,4 +257,62 @@ function confirm_to_lead(string $email, string $name, string $type, ?array $prop
         . "A reminder for your safety: we will only ever ask you to pay into the company's corporate bank account, and your lawyer is welcome to inspect every title document first.\n\n"
         . SITE_NAME . "\n" . SITE_URL . "\n";
     send_mail($email, SITE_NAME . ': we received your request', $body, $s['sales_email']);
+}
+
+/**
+ * Checks an uploaded CV: present, within MAX_CV_BYTES, and really a PDF or Word file (by content, via finfo
+ * and magic bytes, not by the name the browser sent). Adds a message to $errors and returns null on failure.
+ *
+ * @return array{tmp: string, ext: string}|null
+ */
+function validate_cv(mixed $file, array &$errors): ?array
+{
+    $limit = (int) round(MAX_CV_BYTES / 1024 / 1024);
+    if (!is_array($file) || !isset($file['error']) || is_array($file['error']) || $file['error'] === UPLOAD_ERR_NO_FILE) {
+        $errors['cv'] = "Please upload your CV (PDF or Word, up to {$limit} MB).";
+        return null;
+    }
+    if (in_array($file['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || (int) $file['size'] > MAX_CV_BYTES) {
+        $errors['cv'] = "Your CV is larger than {$limit} MB. Please upload a smaller copy (for example, export it as PDF).";
+        return null;
+    }
+    if ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name']) || (int) $file['size'] === 0) {
+        $errors['cv'] = 'Your CV did not upload. Please choose the file again.';
+        return null;
+    }
+
+    $allowed = [
+        'pdf'  => ['application/pdf'],
+        'doc'  => ['application/msword', 'application/x-ole-storage', 'application/CDFV2', 'application/vnd.ms-office'],
+        'docx' => ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/zip'],
+    ];
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']) ?: '';
+    $head = (string) file_get_contents($file['tmp_name'], false, null, 0, 8);
+    $ext = match (true) {
+        str_starts_with($head, '%PDF') && in_array($mime, $allowed['pdf'], true) => 'pdf',
+        str_starts_with($head, "PK\x03\x04") && in_array($mime, $allowed['docx'], true) => 'docx',
+        str_starts_with($head, "\xD0\xCF\x11\xE0") && in_array($mime, $allowed['doc'], true) => 'doc',
+        default => '',
+    };
+    if ($ext === '') {
+        $errors['cv'] = 'Please upload your CV as a PDF or Word document (.pdf, .doc or .docx).';
+        return null;
+    }
+    return ['tmp' => $file['tmp_name'], 'ext' => $ext];
+}
+
+/** Moves a validated CV into CV_DIR under a random name; returns the stored file name, or '' on failure. */
+function store_cv(array $cv): string
+{
+    if (!is_dir(CV_DIR) && !@mkdir(CV_DIR, 0750, true)) {
+        error_log('CV directory could not be created: ' . CV_DIR);
+        return '';
+    }
+    $name = date('Ymd') . '-' . bin2hex(random_bytes(12)) . '.' . $cv['ext'];
+    if (!move_uploaded_file($cv['tmp'], CV_DIR . '/' . $name)) {
+        error_log('CV upload could not be moved to ' . CV_DIR);
+        return '';
+    }
+    @chmod(CV_DIR . '/' . $name, 0640);
+    return $name;
 }

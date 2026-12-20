@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead, { breadcrumbSchema, faqSchema } from '../components/SeoHead.jsx';
 import { CredentialBadges } from '../components/Credentials.jsx';
 import { SITE, absoluteUrl, visible } from '../data/site.js';
 import { JOBS, TEAMS } from '../data/careers.js';
-import { submitLead, useSettings } from '../utils/api.js';
+import { CV_EXTENSIONS, cvError, submitLead, useSettings } from '../utils/api.js';
 import { getUtm, trackLead } from '../utils/tracking.js';
 
 const PERKS = [
@@ -26,6 +26,7 @@ const FAQS = [
   { q: 'Can I apply if there is no open role that fits me?', a: 'Yes. Choose "General application" in the form. We keep strong profiles on file and contact you when a suitable role opens.' },
   { q: 'Where are the jobs based?', a: 'Our head office is at No. 50 Mambolo Street, Wuse Zone 2, Abuja, and all our estates are in Abuja. Some roles allow hybrid working; each listing says so.' },
   { q: 'Do you offer internships or NYSC placements?', a: 'When we have places, we list them here. You can also send a general application and mention that you are looking for an internship or NYSC placement.' },
+  { q: 'What format should my CV be in?', a: 'Upload a PDF or Word document (.pdf, .doc or .docx) of up to 5 MB. PDF is best because it looks the same on every device.' },
   { q: 'How will I hear back?', a: 'We contact shortlisted candidates by phone or email, usually within two weeks of the closing date.' },
 ];
 
@@ -210,10 +211,8 @@ export default function Careers() {
             <p className="eyebrow !text-gold-light">Apply</p>
             <h2 id="apply-heading" className="section-title !text-white">Tell us about yourself</h2>
             <p className="mt-4 text-white/75">
-              Choose a role or send a general application, and include a link to your CV (Google Drive, Dropbox, OneDrive or LinkedIn).
-              Prefer email? Send your CV to{' '}
-              <a className="font-semibold text-gold-light underline" href={`mailto:${settings.sales_email}?subject=${encodeURIComponent('Job application')}`}>{settings.sales_email}</a>{' '}
-              with the role in the subject line.
+              Choose a role or send a general application, upload your CV and add your LinkedIn profile if you have one. Your CV is
+              stored privately and seen only by the people reviewing applications.
             </p>
 
             <div className="mt-8 rounded-2xl border border-accent/40 bg-accent/10 p-6">
@@ -256,20 +255,86 @@ export default function Careers() {
 }
 
 const GENERAL = 'General application';
+const LINKEDIN = /^https?:\/\/([a-z]{2,3}\.)?linkedin\.com\/\S+$/i;
+const formatSize = (bytes) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+/** "linkedin.com/in/ada" → "https://linkedin.com/in/ada" */
+const normaliseUrl = (v) => (v && !/^https?:\/\//i.test(v) ? `https://${v}` : v);
+
+/** Drag-and-drop CV picker built on a real file input, so it works with keyboard, screen readers and phones. */
+function CvDropzone({ file, onChange, error }) {
+  const input = useRef(null);
+  const [dragging, setDragging] = useState(false);
+  const pick = (f) => onChange(f || null);
+
+  return (
+    <div>
+      <span id="ca-cv-label" className="label">Your CV</span>
+      {file ? (
+        <div className={`flex items-center justify-between gap-3 rounded-lg border px-4 py-3 ${error ? 'border-red-400 bg-red-50' : 'border-emerald-700/25 bg-emerald-50'}`}>
+          <span className="flex min-w-0 items-center gap-3">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#005200" strokeWidth="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5" /></svg>
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold">{file.name}</span>
+              <span className="block text-xs text-ink/60">{formatSize(file.size)}</span>
+            </span>
+          </span>
+          <span className="flex shrink-0 gap-3 text-sm font-semibold">
+            <button type="button" className="text-gold-dark underline" onClick={() => input.current?.click()}>Change</button>
+            <button type="button" className="text-ink/60 underline" onClick={() => { pick(null); if (input.current) input.current.value = ''; }}>Remove</button>
+          </span>
+        </div>
+      ) : (
+        <label
+          htmlFor="ca-cv"
+          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files?.[0]); }}
+          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-7 text-center transition focus-within:ring-2 focus-within:ring-gold/40 ${
+            dragging ? 'border-leaf bg-emerald-50' : error ? 'border-red-400 bg-red-50/50' : 'border-ink/20 hover:border-leaf hover:bg-cream'
+          }`}
+        >
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#005200" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg>
+          <span className="text-sm"><span className="font-semibold text-gold-dark underline">Choose a file</span> or drag it here</span>
+          <span className="text-xs text-ink/60">PDF or Word (.pdf, .doc, .docx), up to 5 MB</span>
+        </label>
+      )}
+      <input
+        ref={input}
+        id="ca-cv"
+        type="file"
+        accept={CV_EXTENSIONS.map((x) => `.${x}`).join(',') + ',application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document'}
+        className="sr-only"
+        aria-labelledby="ca-cv-label"
+        aria-describedby={error ? 'ca-cv-error' : undefined}
+        aria-invalid={error ? 'true' : undefined}
+        onChange={(e) => pick(e.target.files?.[0])}
+      />
+      {error ? <p id="ca-cv-error" className="mt-1 text-xs text-red-700">{error}</p> : null}
+    </div>
+  );
+}
 
 function ApplicationForm({ jobs, role, setRole }) {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', city: '', cv: '', message: '', consent: false, website: '' });
+  const [form, setForm] = useState({ name: '', phone: '', email: '', city: '', linkedin: '', message: '', consent: false, website: '' });
+  const [cv, setCv] = useState(null);
   const [status, setStatus] = useState({ state: 'idle', message: '', errors: {} });
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
   const chosen = role || GENERAL;
+  const chooseCv = (file) => {
+    setCv(file);
+    // Check the new file straight away so the applicant sees a size/format problem before submitting.
+    setStatus((s) => ({ ...s, errors: { ...s.errors, cv: file ? cvError(file) : '' } }));
+  };
 
   async function submit(e) {
     e.preventDefault();
+    const linkedin = normaliseUrl(form.linkedin.trim());
     const errors = {};
     if (form.name.trim().length < 2) errors.name = 'Please enter your full name.';
     if (!/^\+?[0-9][0-9\s\-().]{6,24}$/.test(form.phone.trim())) errors.phone = 'Please enter a valid phone number, with country code if outside Nigeria.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = 'Please enter a valid email address.';
-    if (form.cv && !/^https?:\/\/\S+\.\S+/i.test(form.cv.trim())) errors.cv = 'Please paste a full link starting with https://';
+    if (cvError(cv)) errors.cv = cvError(cv);
+    if (linkedin && !LINKEDIN.test(linkedin)) errors.linkedin = 'Please paste your LinkedIn profile link, e.g. linkedin.com/in/your-name';
     if (!form.consent) errors.consent = 'Please agree so we can review your application.';
     if (Object.keys(errors).length) {
       setStatus({ state: 'error', message: 'Please correct the highlighted fields.', errors });
@@ -278,14 +343,14 @@ function ApplicationForm({ jobs, role, setRole }) {
     setStatus({ state: 'loading', message: '', errors: {} });
     const message = [
       `Role: ${chosen}`,
-      `CV: ${form.cv.trim() || 'not provided (will email)'}`,
+      `LinkedIn: ${linkedin || 'not provided'}`,
       form.city.trim() && `Lives in: ${form.city.trim()}`,
       form.message.trim() && `\n${form.message.trim()}`,
     ].filter(Boolean).join('\n');
     try {
       const res = await submitLead({
         lead_type: 'career', name: form.name.trim(), phone: form.phone.trim(), email: form.email.trim(),
-        message, website: form.website, page_url: window.location.href, ...getUtm(),
+        message, cv_file: cv, website: form.website, page_url: window.location.href, ...getUtm(),
       });
       trackLead({ leadType: 'career' });
       setStatus({ state: 'success', message: res.message, errors: {}, whatsapp: res.via_whatsapp ? res.whatsapp_url : null });
@@ -297,7 +362,7 @@ function ApplicationForm({ jobs, role, setRole }) {
   if (status.state === 'success') {
     return (
       <div className="rounded-2xl bg-white p-6 text-ink shadow-2xl sm:p-8" role="status">
-        <h3 className="font-serif text-2xl font-semibold">Application received</h3>
+        <h3 className="font-serif text-2xl font-semibold">{status.whatsapp ? 'One more step' : 'Application received'}</h3>
         <p className="mt-2 text-ink/70">{status.message}</p>
         {status.whatsapp ? <a href={status.whatsapp} target="_blank" rel="noopener" className="btn-whatsapp mt-4 w-full">Send my application on WhatsApp</a> : null}
       </div>
@@ -322,11 +387,14 @@ function ApplicationForm({ jobs, role, setRole }) {
         <div><label htmlFor="ca-phone" className="label">Phone / WhatsApp</label><input id="ca-phone" type="tel" className="input" autoComplete="tel" value={form.phone} onChange={update('phone')} />{fieldErr('phone')}</div>
         <div><label htmlFor="ca-email" className="label">Email</label><input id="ca-email" type="email" className="input" autoComplete="email" value={form.email} onChange={update('email')} />{fieldErr('email')}</div>
       </div>
+      <CvDropzone file={cv} onChange={chooseCv} error={status.errors.cv} />
       <div>
-        <label htmlFor="ca-cv" className="label">Link to your CV <span className="font-normal text-ink/60">(Google Drive, Dropbox, OneDrive or LinkedIn)</span></label>
-        <input id="ca-cv" type="url" inputMode="url" className="input" placeholder="https://" value={form.cv} onChange={update('cv')} aria-describedby="ca-cv-hint" />
-        <p id="ca-cv-hint" className="mt-1 text-xs text-ink/60">Make sure the link is shared so anyone with it can view. No link? Leave this empty and email your CV instead.</p>
-        {fieldErr('cv')}
+        <label htmlFor="ca-linkedin" className="label">LinkedIn profile <span className="font-normal text-ink/60">(optional)</span></label>
+        <div className="relative">
+          <svg className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" /></svg>
+          <input id="ca-linkedin" type="url" inputMode="url" autoComplete="url" className="input pl-10" placeholder="linkedin.com/in/your-name" value={form.linkedin} onChange={update('linkedin')} />
+        </div>
+        {fieldErr('linkedin')}
       </div>
       <div>
         <label htmlFor="ca-msg" className="label">Why you'd be great in this role <span className="font-normal text-ink/60">(optional)</span></label>
@@ -335,13 +403,13 @@ function ApplicationForm({ jobs, role, setRole }) {
       <div>
         <label className="flex items-start gap-3 text-sm text-ink/80">
           <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-leaf" checked={form.consent} onChange={update('consent')} />
-          <span>I agree that {SITE.legalName} may use my details to consider me for this and future roles, as described in the <Link to="/privacy-policy" className="underline">privacy policy</Link>.</span>
+          <span>I agree that {SITE.legalName} may use my details and CV to consider me for this and future roles, as described in the <Link to="/privacy-policy" className="underline">privacy policy</Link>.</span>
         </label>
         {fieldErr('consent')}
       </div>
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} /></div>
       {status.state === 'error' ? <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{status.message}</p> : null}
-      <button className="btn-gold w-full" disabled={status.state === 'loading'}>{status.state === 'loading' ? 'Sending…' : 'Submit application'}</button>
+      <button className="btn-gold w-full" disabled={status.state === 'loading'}>{status.state === 'loading' ? 'Uploading your application…' : 'Submit application'}</button>
     </form>
   );
 }

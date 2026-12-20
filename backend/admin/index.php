@@ -144,6 +144,10 @@ admin_header('Dashboard', 'dashboard');
         <?php endif; ?>
         <?php if ($l['email']): ?><br><a href="mailto:<?= e($l['email']) ?>"><?= e($l['email']) ?></a><?php endif; ?>
         <?php if ($l['country']): ?><br><span class="hint"><?= e($l['country']) ?></span><?php endif; ?>
+        <?php if ($l['lead_type'] === 'career'): ?>
+          <br><span class="hint"><?= nl2br(e(mb_strimwidth((string) $l['message'], 0, 300, '…'))) ?></span>
+          <?php if (!empty($l['cv_file'])): ?><br><a class="btn sm" href="cv.php?id=<?= (int) $l['id'] ?>">Download CV</a><?php endif; ?>
+        <?php endif; ?>
       </td>
       <td><?= e($l['property_title'] ?? '—') ?></td>
       <td><?= e($l['preferred_date'] ?? '—') ?><?= $l['inspection_mode'] ? '<br><span class="hint">' . e($l['inspection_mode']) . '</span>' : '' ?></td>

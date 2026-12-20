@@ -78,6 +78,9 @@ define('UPLOAD_DIR', PUBLIC_ROOT . '/uploads');
 define('UPLOAD_URL', '/uploads');
 define('MAX_IMAGE_BYTES', 5 * 1024 * 1024);
 define('MAX_PDF_BYTES', 15 * 1024 * 1024);
+// CVs from /careers: stored outside the public uploads folder, in a directory the web server refuses to serve.
+define('CV_DIR', PUBLIC_ROOT . '/private/cvs');
+define('MAX_CV_BYTES', 5 * 1024 * 1024);
 define('APP_SHELL_FILE', PUBLIC_ROOT . '/app-shell.html'); // written by the frontend build
 
 // ---------------------------------------------------------------- API

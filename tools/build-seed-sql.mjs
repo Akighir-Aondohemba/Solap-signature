@@ -140,6 +140,7 @@ CREATE TABLE \`leads\` (
   \`inspection_mode\` ENUM('physical','virtual') NULL,
   \`budget\`          VARCHAR(60)  NOT NULL DEFAULT '',
   \`message\`         TEXT NULL,
+  \`cv_file\`         VARCHAR(80)  NOT NULL DEFAULT '' COMMENT 'Applicant CV in private/cvs (career leads)',
   \`utm_source\`      VARCHAR(100) NOT NULL DEFAULT '',
   \`utm_medium\`      VARCHAR(100) NOT NULL DEFAULT '',
   \`utm_campaign\`    VARCHAR(150) NOT NULL DEFAULT '',
