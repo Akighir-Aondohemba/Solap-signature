@@ -21,8 +21,8 @@ export default function InspectionDays() {
   return (
     <>
       <SeoHead
-        title="Group Inspection Days in Abuja and Lagos"
-        description="Join a free guided group inspection of Solap developments in Abuja and Lagos. Pick a date, reserve your seat and meet our team on site."
+        title="Group Inspection Days in Abuja"
+        description="Join a free guided group inspection of Solap developments in Abuja. Pick a date, reserve your seat and meet our team on site."
         path="/inspection-days"
         jsonLd={[
           breadcrumbSchema([['Home', '/'], ['Inspection days', '/inspection-days']]),

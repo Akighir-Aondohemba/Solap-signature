@@ -15,20 +15,20 @@ export default function AreasIndex() {
   return (
     <>
       <SeoHead
-        title="Where to Buy Property in Abuja and Lagos: Area Guides"
-        description="Guides to Maitama, Guzape, Katampe Extension, Lugbe, Lekki Phase 1, Ikoyi, Epe and more: who each district suits, what to check and properties for sale."
+        title="Where to Buy Property in Abuja: District Guides"
+        description="Guides to Maitama, Guzape, Katampe Extension, Kaura, Dakwo, Lugbe, Apo and Kuje: who each Abuja district suits, what to check and properties for sale."
         path="/areas"
         jsonLd={breadcrumbSchema([['Home', '/'], ['Areas', '/areas']])}
       />
       <section className="border-b border-ink/10 bg-white">
         <div className="container-site py-10 sm:py-14">
           <p className="eyebrow">Area guides</p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold sm:text-5xl">Where to buy in Abuja and Lagos</h1>
+          <h1 className="mt-2 font-serif text-3xl font-semibold sm:text-5xl">Where to buy in Abuja</h1>
           <p className="mt-3 max-w-2xl text-ink/70">Each district suits a different buyer. Start with the guide, then see what's available there.</p>
         </div>
       </section>
       <div className="container-site space-y-12 py-12">
-        {['Abuja', 'Lagos'].map((city) => (
+        {['Abuja'].map((city) => (
           <section key={city} aria-labelledby={`city-${city}`}>
             <h2 id={`city-${city}`} className="section-title">{city}</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

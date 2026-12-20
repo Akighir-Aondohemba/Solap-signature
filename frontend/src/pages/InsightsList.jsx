@@ -36,8 +36,8 @@ export default function InsightsList() {
   return (
     <>
       <SeoHead
-        title="Real Estate Insights & Buying Guides for Abuja and Lagos"
-        description="Guides on C of O and Governor's Consent, diaspora property investment, off-plan payment plans and the best areas to buy in Abuja and Lagos."
+        title="Real Estate Insights & Buying Guides for Abuja"
+        description="Guides on C of O, R of O and Minister's Consent, diaspora property investment, off-plan payment plans and the best areas to buy in Abuja."
         path="/insights"
         jsonLd={[
           breadcrumbSchema([['Home', '/'], ['Insights', '/insights']]),
@@ -61,7 +61,7 @@ export default function InsightsList() {
           <p className="eyebrow">Insights</p>
           <h1 className="mt-2 font-serif text-3xl font-semibold sm:text-5xl">Real estate guides &amp; market insights</h1>
           <p className="mt-3 max-w-2xl text-ink/70">
-            Plain-English guides to buying safely in Abuja and Lagos, from title documents to payment plans, by the Solap Signature research desk.
+            Plain-English guides to buying safely in Abuja, from title documents to payment plans, by the Solap Signature research desk.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
             {['', ...categories].map((c) => (

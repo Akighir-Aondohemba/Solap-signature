@@ -25,7 +25,7 @@ export default function Footer() {
         <div>
           <span className="inline-block rounded-xl bg-cream px-4 py-3"><Logo className="h-12" /></span>
           <p className="mt-5 text-sm leading-relaxed text-white/70">
-            Verified luxury homes and land in Abuja and Lagos. Title documents open for inspection, flexible payment plans and
+            Verified luxury homes and land in Abuja. Title documents open for inspection, flexible payment plans and
             dated construction updates on every development.
           </p>
           <SocialLinks dark className="mt-6" />
@@ -91,7 +91,8 @@ export default function Footer() {
 
       <div className="container-site mt-12 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/50">
         <p>
-          © {year} {SITE.legalName}{SITE.rcNumber ? ` · RC ${SITE.rcNumber}` : ''}. All rights reserved.
+          © {year} {SITE.legalName}{SITE.rcNumber ? ` · RC ${SITE.rcNumber}` : ''}{SITE.scumlNumber ? ` · SCUML ${SITE.scumlNumber}` : ''}. All rights reserved.
+          {' · '}<Link className="underline hover:text-white" to="/about-solap-signature#credentials">Company certificates</Link>
           {' · '}<Link className="underline hover:text-white" to="/privacy-policy">Privacy policy</Link>
           {' · '}<Link className="underline hover:text-white" to="/terms">Terms of use</Link>
           {ANALYTICS_CONFIGURED ? (

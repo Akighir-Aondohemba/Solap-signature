@@ -117,7 +117,7 @@ export function Terms() {
       <p>We work to keep the website accurate and available but do not guarantee it is error-free or uninterrupted. To the extent the law allows, we are not liable for losses arising from reliance on website content. Nothing in these terms limits liability that cannot be limited by law.</p>
 
       <h2>Governing law</h2>
-      <p>These terms are governed by the laws of the Federal Republic of Nigeria, and the courts of [the Federal Capital Territory / Lagos State] have jurisdiction.</p>
+      <p>These terms are governed by the laws of the Federal Republic of Nigeria, and the courts of the Federal Capital Territory, Abuja have jurisdiction.</p>
       <p><Link to="/privacy-policy">Privacy policy</Link></p>
     </LegalPage>
   );

@@ -46,13 +46,18 @@ export const PRERENDER_ROUTES = [
 ];
 
 function RouteEffects() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
     // Let Helmet update the title first.
     const t = setTimeout(() => trackPageView(pathname, document.title), 0);
     return () => clearTimeout(t);
   }, [pathname]);
+  useEffect(() => {
+    // Links such as /about-solap-signature#credentials scroll to that section; other navigations start at the top.
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 }
 

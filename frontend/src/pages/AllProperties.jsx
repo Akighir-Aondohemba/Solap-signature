@@ -78,16 +78,16 @@ export default function AllProperties() {
 
   const activeCount = FILTER_KEYS.filter((k) => k !== 'sort' && filters[k]).length;
   const heading = filters.area
-    ? `Properties for sale in ${filters.area}, ${filters.city || (CITIES.Lagos.includes(filters.area) ? 'Lagos' : 'Abuja')}`
+    ? `Properties for sale in ${filters.area}, Abuja`
     : filters.city
       ? `Properties for sale in ${filters.city}`
-      : 'Luxury homes & land for sale in Abuja and Lagos';
+      : 'Luxury homes & land for sale in Abuja';
 
   return (
     <>
       <SeoHead
-        title="Properties for Sale in Abuja & Lagos | Homes, Apartments & Land"
-        description="Browse verified Solap Signature homes, apartments and land for sale in Maitama, Guzape, Katampe Extension, Lekki Phase 1, Ikoyi, Epe and more. Filter by price, title and payment plan."
+        title="Properties for Sale in Abuja | Homes, Apartments & Land"
+        description="Browse verified Solap Signature homes, apartments and land for sale in Maitama, Guzape, Katampe Extension, Lugbe and across Abuja. Filter by district, price, title and payment plan."
         path="/properties"
         jsonLd={[
           breadcrumbSchema([['Home', '/'], ['Properties', '/properties']]),
@@ -121,13 +121,11 @@ export default function AllProperties() {
             </div>
             <div>
               <label htmlFor="f-q" className="label">Search</label>
-              <input id="f-q" className="input" type="search" placeholder="e.g. duplex, Lekki" value={filters.q}
+              <input id="f-q" className="input" type="search" placeholder="e.g. duplex, Guzape" value={filters.q}
                 onChange={(e) => setFilter('q', e.target.value)} />
             </div>
-            <Select id="f-city" label="City" value={filters.city} onChange={(v) => setFilter('city', v)}
-              options={[['', 'Abuja & Lagos'], ...Object.keys(CITIES).map((c) => [c, c])]} />
             <Select id="f-area" label="District" value={filters.area} onChange={(v) => setFilter('area', v)}
-              options={[['', 'All districts'], ...areas.map((a) => [a, a])]} />
+              options={[['', 'All Abuja districts'], ...areas.map((a) => [a, a])]} />
             <Select id="f-type" label="Property type" value={filters.type} onChange={(v) => setFilter('type', v)}
               options={[['', 'Any type'], ...types.map((t) => [t, t])]} />
             <Select id="f-budget" label="Budget" value={filters.budget} onChange={(v) => setFilter('budget', v)}

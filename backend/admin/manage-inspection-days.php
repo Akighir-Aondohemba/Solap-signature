@@ -54,7 +54,7 @@ admin_header('Inspection days', 'days');
     <div class="row">
       <div><label>Date *</label><input type="date" name="event_date" value="<?= e($d['event_date']) ?>" required></div>
       <div><label>Start time</label><input type="text" name="start_time" value="<?= e($d['start_time']) ?>" placeholder="10:00"></div>
-      <div><label>City *</label><select name="city"><?php foreach (['Abuja', 'Lagos'] as $c): ?><option <?= $d['city'] === $c ? 'selected' : '' ?>><?= $c ?></option><?php endforeach; ?></select></div>
+      <div><label>City *</label><select name="city"><?php foreach (['Abuja'] as $c): ?><option <?= $d['city'] === $c ? 'selected' : '' ?>><?= $c ?></option><?php endforeach; ?></select></div>
       <div><label>Capacity</label><input type="number" name="capacity" min="1" value="<?= (int) $d['capacity'] ?>"></div>
     </div>
     <div class="row"><div><label>Meeting / pickup point *</label><input type="text" name="meeting_point" value="<?= e($d['meeting_point']) ?>" required></div></div>

@@ -24,14 +24,15 @@ export const SITE = {
   name: 'Solap Signature',
   legalName: 'Solap Signature Properties Limited',
   url: (import.meta.env.VITE_SITE_URL || 'https://www.solapsignature.com').replace(/\/$/, ''),
-  tagline: 'Verified luxury real estate in Abuja & Lagos',
+  tagline: 'Verified luxury real estate in Abuja',
   defaultDescription:
-    'Solap Signature develops and sells verified luxury homes and land in Abuja and Lagos, with title documents open for inspection, flexible payment plans and dated construction updates.',
+    'Solap Signature develops and sells verified luxury homes and land in Abuja, with title documents open for inspection, flexible payment plans and dated construction updates.',
   defaultOgImage: '/images/og-default.png',
-  // Head office (add a Lagos office here if one opens). TODO: RC number.
+  // Head office in Abuja, where all Solap Signature estates are.
   offices: [{ city: 'Abuja', label: 'Head office', address: 'No. 50, Mambolo Street, Wuse Zone 2, Abuja, FCT' }],
   address: { street: 'No. 50, Mambolo Street, Wuse Zone 2', locality: 'Abuja', region: 'FCT', country: 'NG' },
-  rcNumber: '',
+  rcNumber: '1994384', // CAC Certificate of Incorporation
+  scumlNumber: 'SC321800705', // SCUML Certificate of Registration
   hours: 'Mon–Sat, 8:00am – 6:00pm WAT',
   officePhoto: '/images/placeholders/office.svg', // replace with a real photo of your office
   // Solap Signature's social profiles (shown in the footer, mobile menu, About page and structured data).
@@ -60,7 +61,7 @@ export const TESTIMONIALS = [
   // SAMPLES (sample: true) — shown on the preview only. Replace with real, permitted testimonials and delete these.
   { sample: true, quote: 'Your buyer’s testimonial goes here: what they bought, why they trusted Solap, and how the process went.', name: 'Buyer name', detail: 'Diaspora buyer, London · Property name', photo: '/images/placeholders/avatar.svg' },
   { sample: true, quote: 'A second testimonial, ideally about the inspection, documentation or handover experience.', name: 'Buyer name', detail: 'Investor, Abuja · Property name', photo: '/images/placeholders/avatar.svg' },
-  { sample: true, quote: 'A third testimonial. Short video testimonials work even better: add a YouTube link as video_url.', name: 'Buyer name', detail: 'Home owner, Lagos · Property name', photo: '/images/placeholders/avatar.svg' },
+  { sample: true, quote: 'A third testimonial. Short video testimonials work even better: add a YouTube link as video_url.', name: 'Buyer name', detail: 'Home owner, Abuja · Property name', photo: '/images/placeholders/avatar.svg' },
 ];
 
 /**
@@ -78,10 +79,41 @@ export const TEAM = [
 /** Entries to display: real ones always, samples only on the preview site. */
 export const visible = (list) => list.filter((x) => !x.sample || SHOW_SAMPLES);
 
+// Solap Signature operates in Abuja only. Keyed by city so filters and links (?city=Abuja) keep working.
 export const CITIES = {
   Abuja: ['Maitama', 'Guzape', 'Katampe Extension', 'Kaura', 'Dakwo', 'Lugbe', 'Apo', 'Kuje'],
-  Lagos: ['Lekki Phase 1', 'Ikoyi', 'Epe'],
 };
+export const DISTRICTS = CITIES.Abuja;
+
+/**
+ * Company certificates shown on the home, About, Diaspora and property pages (components/Credentials.jsx).
+ * Images live in public/images/credentials/. Add REDAN here once a certificate in the company's own name is issued.
+ */
+export const CREDENTIALS = [
+  {
+    id: 'cac',
+    short: 'CAC registered',
+    title: 'Certificate of Incorporation',
+    issuer: 'Corporate Affairs Commission (CAC)',
+    facts: [['Company', 'Solap Signature Properties Limited'], ['RC number', '1994384'], ['Incorporated', '2 November 2022, Abuja'], ['Law', 'Companies and Allied Matters Act 2020']],
+    image: '/images/credentials/cac-certificate.jpg',
+    thumb: '/images/credentials/cac-certificate-thumb.webp',
+    width: 1206,
+    height: 1600,
+    verify: { label: 'Search RC 1994384 on the CAC portal', url: 'https://search.cac.gov.ng/' },
+  },
+  {
+    id: 'scuml',
+    short: 'SCUML registered',
+    title: 'SCUML Certificate of Registration',
+    issuer: 'Special Control Unit Against Money Laundering (EFCC)',
+    facts: [['Company', 'Solap Signature Properties Limited'], ['Registration no.', 'SC321800705'], ['Issued', '12 January 2023'], ['Law', 'Money Laundering (Prevention and Prohibition) Act 2022']],
+    image: '/images/credentials/scuml-certificate.jpg',
+    thumb: '/images/credentials/scuml-certificate-thumb.webp',
+    width: 1600,
+    height: 1153,
+  },
+];
 
 export const STATUS_LABELS = {
   'off-plan': 'Off-Plan',
@@ -93,7 +125,6 @@ export const STATUS_LABELS = {
 export const TITLE_DOCUMENTS = [
   'FCDA C of O',
   'FCDA R of O',
-  "Governor's Consent",
   "Minister's Consent",
   'Area Council R of O',
   'Gazette (Excision)',
@@ -124,8 +155,11 @@ export const organizationSchema = (settings = {}) => ({
   })),
   areaServed: [
     { '@type': 'City', name: 'Abuja' },
-    { '@type': 'City', name: 'Lagos' },
   ],
   address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, addressLocality: SITE.address.locality, addressRegion: SITE.address.region, addressCountry: SITE.address.country },
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'CAC RC number', value: SITE.rcNumber },
+    { '@type': 'PropertyValue', propertyID: 'SCUML registration number', value: SITE.scumlNumber },
+  ],
   sameAs: Object.values(SITE.social).filter((u) => !isPlaceholderUrl(u)),
 });

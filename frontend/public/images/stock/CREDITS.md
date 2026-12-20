@@ -23,5 +23,3 @@ Illustrative photos used while Solap Signature's own photography is prepared. Al
 | `images/stock/structure.jpg` | Public domain | Gary Todd | [File:View from Roof of Sias University Library- Underground Parking Garage Under Construction 2019.jpg](https://commons.wikimedia.org/wiki/File:View_from_Roof_of_Sias_University_Library-_Underground_Parking_Garage_Under_Construction_2019.jpg) |
 | `images/stock/roofing.jpg` | CC0 | Wikideas1 | [File:Roof truss 2.jpg](https://commons.wikimedia.org/wiki/File:Roof_truss_2.jpg) |
 | `images/stock/city-abuja.jpg` | CC0 | Mr Trinity001 | [File:Abuja City Gate001.jpg](https://commons.wikimedia.org/wiki/File:Abuja_City_Gate001.jpg) |
-| `images/stock/city-lagos.jpg` | CC0 | Wilfredo Rodríguez (Wilfredor) | [File:Ibirapuera Park in São Paulo 2.jpg](https://commons.wikimedia.org/wiki/File:Ibirapuera_Park_in_S%C3%A3o_Paulo_2.jpg) |
-| `images/stock/city-lagos-2.jpg` | Public domain | kopee15 | [File:Lagos skyline with marina.jpg](https://commons.wikimedia.org/wiki/File:Lagos_skyline_with_marina.jpg) |
